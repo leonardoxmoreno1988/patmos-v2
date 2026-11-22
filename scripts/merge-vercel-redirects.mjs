@@ -87,6 +87,14 @@ const trailingSlashRoute = {
   headers: { Location: "/$1", [REDIRECT_MARKER]: "1" },
 };
 
+// Googlebot requested three literal template strings (unexpanded `$locale`, `$slug`, `$capitulo` placeholders).
+// They never existed, so each gets a permanent redirect. Both the percent-encoded (%24) and raw ($) spellings match.
+const literalTemplateRoutes = [
+  { src: "^/(?:\\{|%7B)-(?:\\$|%24)locale(?:\\}|%7D)/leer/(?:\\$|%24)libro/(?:\\$|%24)cap/?$", status: 301, headers: { Location: "/", [REDIRECT_MARKER]: "1" } },
+  { src: "^/estudios/(?:\\$|%24)slug/?$", status: 301, headers: { Location: "/estudios", [REDIRECT_MARKER]: "1" } },
+  { src: "^/libros/muchas-pero-solo-una/(?:\\$|%24)capitulo/?$", status: 301, headers: { Location: "/estudios", [REDIRECT_MARKER]: "1" } },
+];
+
 const removedSeriesRoute = {
   src: "^/estudios/linajes-de-los-illuminati-.*$",
   status: 301,
@@ -99,6 +107,7 @@ routes.splice(
   ...hostRedirectRoutes,
   ...redirectRoutes,
   removedSeriesRoute,
+  ...literalTemplateRoutes,
   trailingSlashRoute,
   ...CACHE_RULES,
 );
