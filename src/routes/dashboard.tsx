@@ -14,12 +14,12 @@ import { getDailyVerse } from "@/data/daily-verses";
 
 import { BOOKS, BOOK_GROUPS, CHAPTER_COUNTS, bookFromSlug, bookName, slugifyBook, type BookInfo } from "@/lib/bible";
 import { SiteHeader } from "@/components/reader/site-header";
-import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_NAME, SITE_URL, seoHead } from "@/lib/seo";
+import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
 import { useI18n } from "@/i18n";
 import { readerLinkProps } from "@/lib/reader-links";
 
 export const Route = createFileRoute('/dashboard')({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   validateSearch: ({ consulta }: { consulta?: unknown }): { consulta?: "chat" | "history" | undefined } => ({
     consulta: consulta === "chat" || consulta === "history" ? consulta : undefined,
   }),
@@ -30,22 +30,7 @@ export const Route = createFileRoute('/dashboard')({
       description:
         "Plataforma de investigación teológica, análisis profético y preservación del texto bíblico Reina Valera 1865.",
       canonical: "/dashboard",
-      jsonLd: [
-        {
-          "@type": "WebSite",
-          "@id": `${SITE_URL}/#website`,
-          name: SITE_NAME,
-          url: `${SITE_URL}/`,
-          inLanguage: "es",
-          publisher: { "@id": `${SITE_URL}/#organization` },
-          potentialAction: {
-            "@type": "SearchAction",
-            target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/buscar?q={search_term_string}` },
-            "query-input": "required name=search_term_string",
-          },
-        },
-        ORGANIZATION,
-      ],
+      noindex: "nofollow",
     }),
   component: Home,
 });

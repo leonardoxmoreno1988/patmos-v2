@@ -1,38 +1,81 @@
-# Buscadores principales permitidos
+# Buscadores tradicionales y de IA que citan contenido público
 User-agent: Googlebot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
 Allow: /
 
 User-agent: Bingbot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
 Allow: /
 
-# Rastreadores de previsualización para compartir enlaces en redes
+User-agent: OAI-SearchBot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
+Allow: /
+
+User-agent: GPTBot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
+Allow: /
+
+User-agent: ClaudeBot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
+Allow: /
+
+User-agent: anthropic-ai
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
+Allow: /
+
+User-agent: PerplexityBot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
+Allow: /
+
+# Previsualizaciones al compartir enlaces
 User-agent: Twitterbot
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
 Allow: /
 
 User-agent: facebookexternalhit
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
 Allow: /
 
-# Bloqueo estricto de scrapers y bots de IA que consumen CPU
+# Bloqueados: scrapers y rastreadores que consumen recursos sin citar
 User-agent: Bytespider
-Disallow: /
-
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: anthropic-ai
-Disallow: /
-
-User-agent: GPTBot
 Disallow: /
 
 User-agent: CCBot
 Disallow: /
 
-User-agent: PerplexityBot
-Disallow: /
-
-# Regla general para el resto de navegadores
+# Resto de rastreadores
 User-agent: *
+Disallow: /dashboard
+Disallow: /admin
+Disallow: /api
+Disallow: /buscar
 Allow: /
 
 Sitemap: https://www.patmosresearch.com/sitemap.xml

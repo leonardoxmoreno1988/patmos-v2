@@ -18,7 +18,7 @@ export interface SeoInput {
  ogImage?: string;
  ogType?: "website" | "article" | "book";
  /** Set true for utility pages that shouldn't be indexed */
- noindex?: boolean;
+ noindex?: boolean | "nofollow";
  /** Structured data for this page */
  jsonLd?: JsonLd | JsonLd[];
  /** Language this URL renders in; defaults to Spanish */
@@ -108,7 +108,7 @@ export function seoHead({
  }
  if (noindex) {
   // "follow" keeps link equity flowing from noindexed pages (e.g. search results) to the pages they link.
-  meta.push({ name: "robots", content: "noindex, follow" });
+  meta.push({ name: "robots", content: noindex === "nofollow" ? "noindex, nofollow" : "noindex, follow" });
  }
 
  // Pages with per-language URLs list every version (Spanish is x-default); the rest only have a

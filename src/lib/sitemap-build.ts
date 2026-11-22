@@ -17,7 +17,8 @@ const CHAPTER_ROUTE = "/leer/$libro/$cap";
 const PAGE_SIZE = 1000;
 
 /** "bookid:chapter" keys of the chapters that have study notes, per language. */
-export type NotesCoverage = Record<SlugLang, Set<string>>;
+/** Per language: "bookid:chapter" -> YYYY-MM-DD of the chapter's latest note edit (undefined if unknown). */
+export type NotesCoverage = Record<SlugLang, Map<string, string | undefined>>;
 
 /** Route paths whose file declares `staticData: { sitemap: true }`. */
 function includedRoutePaths(dir: string = ROUTES_DIR): string[] {
@@ -42,21 +43,25 @@ function includedRoutePaths(dir: string = ROUTES_DIR): string[] {
  */
 export async function fetchNotesCoverage(url: string, anonKey: string): Promise<NotesCoverage> {
   const supabase = createClient(url, anonKey, { auth: { persistSession: false } });
-  const coverage: NotesCoverage = { es: new Set(), en: new Set() };
+  const coverage: NotesCoverage = { es: new Map(), en: new Map() };
   const bookByCode = new Map(BOOKS.map((b) => [b.code, b.bookid]));
   for (const lang of ["es", "en"] as const) {
     for (let from = 0; ; from += PAGE_SIZE) {
       const { data, error } = await supabase
         .from("bible_notes")
-        .select("book_usfm, chapter")
+        .select("book_usfm, chapter, updated_at")
         .eq("lang", lang)
-        .order("book_usfm")
-        .order("chapter")
+        .order("id")
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw new Error(`notes coverage (${lang}): ${error.message}`);
       for (const row of data ?? []) {
         const bookid = bookByCode.get(row.book_usfm as string);
-        if (bookid !== undefined) coverage[lang].add(`${bookid}:${row.chapter}`);
+        if (bookid === undefined) continue;
+        const key = `${bookid}:${row.chapter}`;
+        const day = typeof row.updated_at === "string" ? new Date(row.updated_at).toISOString().slice(0, 10) : undefined;
+        const prev = coverage[lang].get(key);
+        // Keep the most recent edit date among the chapter's notes.
+        if (!coverage[lang].has(key) || (day !== undefined && (prev === undefined || day > prev))) coverage[lang].set(key, day);
       }
       if ((data?.length ?? 0) < PAGE_SIZE) break;
     }
@@ -75,8 +80,8 @@ export function buildSitemapEntries(coverage: NotesCoverage): SitemapEntry[] {
       const chapters = CHAPTER_COUNTS[book.bookid] ?? 0;
       for (let chapter = 1; chapter <= chapters; chapter++) {
         const key = `${book.bookid}:${chapter}`;
-        if (coverage.es.has(key)) entries.push({ path: `/leer/${bookSlug(book.bookid, "es")}/${chapter}` });
-        if (coverage.en.has(key)) entries.push({ path: `/en/read/${bookSlug(book.bookid, "en")}/${chapter}` });
+        if (coverage.es.has(key)) { const lastmod = coverage.es.get(key); entries.push({ path: `/leer/${bookSlug(book.bookid, "es")}/${chapter}`, ...(lastmod ? { lastmod } : {}) }); }
+        if (coverage.en.has(key)) { const lastmod = coverage.en.get(key); entries.push({ path: `/en/read/${bookSlug(book.bookid, "en")}/${chapter}`, ...(lastmod ? { lastmod } : {}) }); }
       }
     }
   }

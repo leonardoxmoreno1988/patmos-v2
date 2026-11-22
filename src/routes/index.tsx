@@ -4,7 +4,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { createClient } from '@supabase/supabase-js';
 
 // Importaciones necesarias para SEO y configuración de página
-import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
+import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_NAME, SITE_URL, seoHead } from "@/lib/seo";
 import { useI18n, type Lang } from "@/i18n";
 import { PatmosWordmark } from "@/components/brand/patmos-wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -439,7 +439,17 @@ export const Route = createFileRoute('/')({
       title: "PATMOS – Exégesis y Biblia Reina Valera 1865",
       description: "Plataforma de investigación teológica, análisis profético y preservación del texto bíblico en español.",
       canonical: "/",
-      jsonLd: [],
+      jsonLd: [
+        {
+          "@type": "WebSite",
+          "@id": `${SITE_URL}/#website`,
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          inLanguage: "es",
+          publisher: { "@id": `${SITE_URL}/#organization` },
+        },
+        ORGANIZATION,
+      ],
     }),
   component: HomePage,
 });

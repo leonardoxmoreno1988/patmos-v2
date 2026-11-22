@@ -23,7 +23,7 @@ interface SearchParams {
 }
 
 export const Route = createFileRoute("/buscar")({
-	staticData: { sitemap: true },
+	staticData: { sitemap: false },
 	headers: () => PUBLIC_PAGE_HEADERS,
 	validateSearch: (search: Record<string, unknown>): SearchParams => {
 		const filter = String(search["filter"] ?? "all");

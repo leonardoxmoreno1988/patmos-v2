@@ -80,6 +80,13 @@ const redirectRoutes = Object.entries({ ...REMOVED_REDIRECTS, ...redirects }).ma
   headers: { Location: to, [REDIRECT_MARKER]: "1" },
 }));
 
+// Trailing slashes (e.g. /leer/genesis/1/) permanently redirect to the canonical path, so crawlers consolidate.
+const trailingSlashRoute = {
+  src: "^/(.+)/$",
+  status: 301,
+  headers: { Location: "/$1", [REDIRECT_MARKER]: "1" },
+};
+
 const removedSeriesRoute = {
   src: "^/estudios/linajes-de-los-illuminati-.*$",
   status: 301,
@@ -92,6 +99,7 @@ routes.splice(
   ...hostRedirectRoutes,
   ...redirectRoutes,
   removedSeriesRoute,
+  trailingSlashRoute,
   ...CACHE_RULES,
 );
 

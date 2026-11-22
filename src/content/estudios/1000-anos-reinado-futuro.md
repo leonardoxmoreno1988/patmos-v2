@@ -39,7 +39,7 @@ Las Escrituras son explícitas respecto a la duración de este período: mil añ
 
 Hacia fines del siglo III d. C., la alegoría de las Escrituras comenzó a infiltrar la teología cristiana. Esta corriente filosófica alteró negativamente el estudio hermenéutico y erosionó la creencia histórica en el reino milenial, junto con otras doctrinas fundamentales de la fe.
 
-Solo después de la Reforma se produjo un renacimiento del estudio del milenio bíblico, consolidando lo que hoy conocemos como la [posición premilenialista](/estudios/premilenialismo). A pesar de los continuos ataques académicos, el premilenialismo sigue siendo la perspectiva más consistente con la literalidad del texto profético, en contraste con las otras dos posturas escatológicas dominantes.
+Solo después de la Reforma se produjo un renacimiento del estudio del milenio bíblico, consolidando lo que hoy conocemos como la posición premilenialista. A pesar de los continuos ataques académicos, el premilenialismo sigue siendo la perspectiva más consistente con la literalidad del texto profético, en contraste con las otras dos posturas escatológicas dominantes.
 
 ![Teólogos debatiendo las posturas escatológicas del milenio](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlpAbzTq5Rb2EnHNMk5f5lprIpwwdrsGHFFv_kj4YP6JWJQkrJvhpQAH9or4JoEkLHyWJPI0Hff-jDHx4E5gg8165Ui8wx3ZEv5wftKXh7CF-J74l98ubFc4I4gmXY_xEyp_n00HcgIA-og29z86fxtKvNNu-Z0tyhyQ1p9HWU3W1WYfTXHh_AI66j/s700/teologos.jpg)
 
