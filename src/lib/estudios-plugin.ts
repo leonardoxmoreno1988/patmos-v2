@@ -97,6 +97,7 @@ function compile(
     readingMinutes: Math.max(1, Math.round(text.split(" ").length / WORDS_PER_MINUTE)),
     tags: meta.tags,
     html,
+    ...(meta.comicPdf ? { comicPdf: meta.comicPdf } : {}),
     ...(image ? { image } : {}),
   };
   return { post, text };

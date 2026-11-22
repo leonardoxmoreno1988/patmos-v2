@@ -16,6 +16,8 @@ export interface EstudioSummary {
 /** A full post: summary plus the rendered article HTML. */
 export interface Estudio extends EstudioSummary {
   html: string;
+  /** Comic PDF under /resources/, rendered inline by the study page. */
+  comicPdf?: string;
 }
 
 /** Author of every post without a guest byline; cards only name guest authors. */

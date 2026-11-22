@@ -7,6 +7,7 @@ slug: "alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-4-la-fuer
 redirectFrom: "/2013/10/alberto-rivera-ex-jesuita-y-su-historia.html"
 description: "Cuarta parte del testimonio de Alberto Rivera: la morada de los demonios de Revelación 18:2, el mito del exorcismo y el poder oculto del Vaticano."
 tags: ["Falsas Doctrinas", "Apologética", "Catolicismo", "Revelación"]
+comicPdf: "/resources/4-la-fuerza-hermano-alberto-rivera-ex-jesuita-contra-illuminati.pdf"
 ---
 
 **\>> [Suscríbete al newsletter semanal](https://ritualypropaganda.ipzmarketing.com/f/R0TgFPyMCUc)**

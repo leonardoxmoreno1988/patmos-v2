@@ -10,6 +10,8 @@ export interface EstudioMeta {
   updated?: string;
   author?: string;
   redirectFrom?: string;
+  /** Public path of a comic PDF shown inline and as a download, e.g. "/resources/1-….pdf". */
+  comicPdf?: string;
   description: string;
   /** Categories shown as filter chips on /estudios. */
   tags: string[];
@@ -52,6 +54,9 @@ export function readEstudioFile(file: string): { meta: EstudioMeta; body: string
       throw new Error(`${name}: "${key}" must be a string`);
     return value;
   };
+  const comicPdf = string("comicPdf");
+  if (comicPdf !== undefined && !/^\/resources\/[\w.-]+\.pdf$/.test(comicPdf))
+    throw new Error(`${name}: "comicPdf" must be a file in /resources/, e.g. "/resources/1-x.pdf"`);
   const [slug, title, date, updated, author, redirectFrom] = (
     ["slug", "title", "date", "updated", "author", "redirectFrom"] as const
   ).map(string);
@@ -69,6 +74,7 @@ export function readEstudioFile(file: string): { meta: EstudioMeta; body: string
     ...(updated ? { updated } : {}),
     ...(author ? { author } : {}),
     ...(redirectFrom ? { redirectFrom } : {}),
+    ...(comicPdf ? { comicPdf } : {}),
   };
   return { meta, body };
 }

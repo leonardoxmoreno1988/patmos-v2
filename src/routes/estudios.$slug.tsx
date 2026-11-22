@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/reader/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { EstudioProse } from "@/components/estudios/estudio-prose";
 import { AuthorBox } from "@/components/estudios/author-box";
+import { ComicPdfViewer } from "@/components/estudios/comic-pdf";
 import { PatmosCta } from "@/components/estudios/patmos-cta";
 import { Button } from "@/components/ui/button";
 import { HOUSE_AUTHOR, formatEstudioDate, type Estudio } from "@/lib/estudios";
@@ -102,6 +103,7 @@ function EstudioPage() {
             </div>
           </header>
 
+          {post.comicPdf ? <ComicPdfViewer src={post.comicPdf} title={post.title} /> : null}
           <EstudioProse className="estudio-prose mt-8" html={post.html} />
         </article>
 

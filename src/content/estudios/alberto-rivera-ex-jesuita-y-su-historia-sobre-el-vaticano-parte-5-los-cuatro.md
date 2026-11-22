@@ -7,6 +7,7 @@ slug: "alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-5-los-cua
 redirectFrom: "/2013/11/alberto-rivera-ex-jesuita-y-su-historia.html"
 description: "Quinta parte: cómo el papado cumple las profecías bíblicas sobre el anticristo, quiénes son los cuatro jinetes de Revelación y qué dijo Lutero al respecto."
 tags: ["Falsas Doctrinas", "Apologética", "Anticristo", "Revelación"]
+comicPdf: "/resources/5-cuatro-jinetes-comics-hermano-alberto-rivera-ex-jesuita-contra-illuminati.pdf"
 ---
 
 **\>> [Suscríbete al newsletter semanal](https://ritualypropaganda.ipzmarketing.com/f/R0TgFPyMCUc)**

@@ -7,6 +7,7 @@ slug: "alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-3-los-pad
 redirectFrom: "/2013/08/alberto-rivera-ex-jesuita-y-su-historia.html"
 description: "¿Fue el Vaticano responsable de las guerras mundiales? Tercera parte del testimonio de Alberto Rivera, con el caso del cardenal Pacelli y Adolfo Hitler."
 tags: ["Falsas Doctrinas", "Apologética", "Catolicismo", "Historia"]
+comicPdf: "/resources/3-los-padrinos-hermano-alberto-rivera-ex-jesuita-contra-illuminati.pdf"
 ---
 
 **\>> [Suscríbete al newsletter semanal](https://ritualypropaganda.ipzmarketing.com/f/R0TgFPyMCUc)**

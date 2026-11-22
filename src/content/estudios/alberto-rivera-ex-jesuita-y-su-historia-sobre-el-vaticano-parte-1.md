@@ -7,6 +7,7 @@ slug: "alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-1"
 redirectFrom: "/2013/05/alberto-rivera-ex-jesuita-y-su-historia.html"
 description: "El testimonio de Alberto Romero Rivera, ex jesuita español, sobre los planes de una conspiración masónica y jesuita para una nueva religión mundial."
 tags: ["Falsas Doctrinas", "Apologética", "Catolicismo", "Jesuitas"]
+comicPdf: "/resources/1-alberto-comics-hermano-alberto-rivera-ex-jesuita-contra-illuminati.pdf"
 ---
 
 **\>> [Suscríbete al newsletter semanal](https://ritualypropaganda.ipzmarketing.com/f/R0TgFPyMCUc)**
