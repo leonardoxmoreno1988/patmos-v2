@@ -74,7 +74,7 @@ function NewsletterPage() {
       <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
        Una exploración de la profecía bíblica y el cristianismo actual
       </h1>
-      <p className="mx-auto mt-4 max-w-xl text-base font-normal text-[#000f37] dark:text-[#BBBECE] sm:text-lg">
+      <p className="mx-auto mt-4 max-w-xl text-base font-normal text-zinc-700 dark:text-zinc-300 sm:text-lg">
        Un informe sobre propaganda anticristiana y otros engaños
        relevantes. Suscríbete aquí:
       </p>

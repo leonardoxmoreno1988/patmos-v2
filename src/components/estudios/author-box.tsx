@@ -46,7 +46,7 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
             if (status !== "loading") setStatus("idle");
           }}
           placeholder="tu@email.com"
-          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-foreground/50"
+          className="min-w-0 flex-1 rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-500 focus:border-zinc-900 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-zinc-400 dark:focus:border-white/40"
         />
         <button
           type="submit"
@@ -62,7 +62,7 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
       <p
         role="status"
         aria-live="polite"
-        className={`mt-2 min-h-5 text-xs ${status === "error" ? "text-red-500" : "text-muted-foreground"}`}
+        className={`mt-2 min-h-5 text-xs ${status === "error" ? "text-red-600 dark:text-red-400" : "text-zinc-700 dark:text-zinc-300"}`}
       >
         {status === "success" || status === "error" ? message : ""}
       </p>
@@ -73,10 +73,11 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
 /** Author bio paragraph, shared by the study footer card and /newsletter. */
 export function AuthorBio() {
   return (
-    <p className="text-[15px] leading-relaxed text-muted-foreground">
-      <strong className="font-semibold text-foreground">Leonardo Moreno</strong> es teólogo graduado
-      con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI), con una
-      especialización en escatología por el Instituto Teológico Internacional (ITI). A través de su{" "}
+    <p className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+      <strong className="font-semibold text-zinc-950 dark:text-white">Leonardo Moreno</strong> es
+      teólogo graduado con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI),
+      con una especialización en escatología por el Instituto Teológico Internacional (ITI). A
+      través de su{" "}
       <a
         href="https://www.patmosresearch.com/estudios"
         className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
@@ -116,7 +117,7 @@ export function AuthorBox() {
 
         <div className="min-w-0 flex-1">
           <AuthorBio />
-          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
             Recibe mis estudios semanales directamente en tu correo.{" "}
             <Link
               to="/newsletter"

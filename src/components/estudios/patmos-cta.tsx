@@ -35,8 +35,8 @@ export function PatmosCta({
           />
         ) : null}
         <div className="min-w-0">
-          <p className="text-base font-semibold text-foreground">{title}</p>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <p className="text-base font-semibold text-zinc-950 dark:text-white">{title}</p>
+          <p className="mt-1 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">{description}</p>
         </div>
       </div>
       <div className="mt-4 flex shrink-0 flex-wrap gap-2 sm:mt-0">
