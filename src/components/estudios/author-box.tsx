@@ -21,10 +21,10 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
     }
     setStatus("loading");
     try {
-      await subscribeToNewsletter(email);
-      setStatus("success");
-      setMessage("¡Gracias! Ya estás suscrito.");
-      setEmail("");
+      const result = await subscribeToNewsletter({ data: { email } });
+      setStatus(result.ok ? "success" : "error");
+      setMessage(result.message);
+      if (result.ok) setEmail("");
     } catch {
       setStatus("error");
       setMessage("No pudimos suscribirte. Inténtalo de nuevo.");
