@@ -77,26 +77,8 @@ export function AuthorBio() {
       <strong className="font-semibold text-zinc-950 dark:text-white">Leonardo Moreno</strong> es
       teólogo graduado con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI),
       con una especialización en escatología por el Instituto Teológico Internacional (ITI). A
-      través de su{" "}
-      <a
-        href="https://www.patmosresearch.com/estudios"
-        className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        sitio web
-      </a>{" "}
-      y su{" "}
-      <a
-        href="https://t.me/rvnotas"
-        className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        canal de Telegram
-      </a>
-      , comparte análisis bíblicos, exégesis y estudio profético orientados al entendimiento de las
-      Escrituras.
+      través de su newsletter, comparte análisis bíblicos, exégesis y estudio profético orientados
+      al entendimiento de las Escrituras.
     </p>
   );
 }
