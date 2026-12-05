@@ -70,6 +70,36 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
   );
 }
 
+/** Author bio paragraph, shared by the study footer card and /newsletter. */
+export function AuthorBio() {
+  return (
+    <p className="text-[15px] leading-relaxed text-muted-foreground">
+      <strong className="font-semibold text-foreground">Leonardo Moreno</strong> es teólogo graduado
+      con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI), con una
+      especialización en escatología por el Instituto Teológico Internacional (ITI). A través de su{" "}
+      <a
+        href="https://www.patmosresearch.com/estudios"
+        className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        sitio web
+      </a>{" "}
+      y su{" "}
+      <a
+        href="https://t.me/rvnotas"
+        className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        canal de Telegram
+      </a>
+      , comparte análisis bíblicos, exégesis y estudio profético orientados al entendimiento de las
+      Escrituras.
+    </p>
+  );
+}
+
 /** Author bio shown at the end of house-authored studies. Guest posts do not render it. */
 export function AuthorBox() {
   return (
@@ -85,31 +115,7 @@ export function AuthorBox() {
         />
 
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] leading-relaxed text-muted-foreground">
-            <strong className="font-semibold text-foreground">Leonardo Moreno</strong> es teólogo
-            graduado con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI), con
-            una especialización en escatología por el Instituto Teológico Internacional (ITI). A
-            través de su{" "}
-            <a
-              href="https://www.patmosresearch.com/estudios"
-              className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              sitio web
-            </a>{" "}
-            y su{" "}
-            <a
-              href="https://t.me/rvnotas"
-              className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              canal de Telegram
-            </a>
-            , comparte análisis bíblicos, exégesis y estudio profético orientados al entendimiento
-            de las Escrituras.
-          </p>
+          <AuthorBio />
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
             Recibe mis estudios semanales directamente en tu correo.{" "}
             <Link

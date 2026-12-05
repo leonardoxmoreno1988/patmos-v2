@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Star } from "lucide-react";
 
-import { NewsletterForm } from "@/components/estudios/author-box";
+import { AuthorBio, NewsletterForm } from "@/components/estudios/author-box";
 import { SiteHeader } from "@/components/reader/site-header";
 import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
 
@@ -91,16 +91,7 @@ function NewsletterPage() {
        className="h-20 w-20 shrink-0 rounded-[2rem] object-cover sm:h-24 sm:w-24"
       />
       <div className="text-center sm:text-left">
-       <h2 className="text-xl font-bold text-foreground dark:text-white">
-        Leonardo Moreno
-       </h2>
-       <p className="text-base font-normal leading-relaxed text-[#000f37] dark:text-[#BBBECE]">
-        Estudiante de teología en TBDI, premilenialista, pretribulacionista,
-        amante de la profecía bíblica y seguidor de Jesús. Escribo sobre los
-        66 libros de la Biblia, las falsas doctrinas y el gnosticismo en el
-        cine.
-       </p>
-
+       <AuthorBio />
       </div>
      </div>
 
