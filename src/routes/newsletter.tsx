@@ -1,10 +1,9 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, Star } from "lucide-react";
 
+import { NewsletterForm } from "@/components/estudios/author-box";
 import { SiteHeader } from "@/components/reader/site-header";
 import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
-import profileAsset from "@/assets/leonardo-moreno.png.asset.json";
 
 
 export const Route = createFileRoute("/newsletter")({
@@ -64,9 +63,6 @@ const reviews = [
 ];
 
 function NewsletterPage() {
- const [email, setEmail] = useState("");
- const [sent, setSent] = useState(false);
-
  return (
   <div className="min-h-screen bg-background">
    <SiteHeader rightLink={{ to: "/", label: <><ArrowLeft className="inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" /> Volver al lector</> }} />
@@ -84,34 +80,13 @@ function NewsletterPage() {
       </p>
 
 
-      <form
-       onSubmit={(e) => {
-        e.preventDefault();
-        if (email.trim()) setSent(true);
-       }}
-       className="mx-auto mt-8 flex w-full max-w-md flex-col items-center gap-3 sm:flex-row sm:gap-2 sm:rounded-full sm:border sm:border-neutral-900 sm:bg-transparent sm:p-1.5 sm:dark:border-neutral-400"
-      >
-       <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="tu@email.com"
-        className="w-full rounded-full border border-neutral-900 bg-transparent px-5 py-3.5 text-sm font-normal text-foreground outline-none placeholder:text-muted-foreground dark:border-neutral-400 sm:border-none sm:bg-transparent sm:py-2.5"
-       />
-       <button
-        type="submit"
-        className="w-full whitespace-nowrap rounded-lg bg-white px-6 py-3.5 text-sm font-bold text-neutral-900 transition-opacity hover:opacity-90 sm:w-auto sm:bg-primary sm:py-3 sm:text-primary-foreground"
-       >
-        {sent ? "¡Gracias!" : "Suscribirme"}
-       </button>
-      </form>
+      <NewsletterForm className="mx-auto mt-8 text-left" />
 
      </div>
 
      <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
       <img
-       src={profileAsset.url}
+       src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqEX3Ykv5bd2B31M5dsKH5XWIUaYIPcsbeeKKcsx-RgA1R4aSjK6y5SOxXeWW_XVmh0EmvyfSdNPW2I0eNf_C6s3vzVwMoFD2wV_M9EMtHPzM0MRRByfkblJaV_jCyRp2E9HFRwGBwEJZhUSpTdvsHbgeQkN7KOKexKuoUz_KKD678KOH5ZavnrWvSGUk/s1600/me-rp.png"
        alt="Leonardo Moreno"
        className="h-20 w-20 shrink-0 rounded-[2rem] object-cover sm:h-24 sm:w-24"
       />
