@@ -75,10 +75,10 @@ export function AuthorBio() {
   return (
     <p className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
       <strong className="font-semibold text-zinc-950 dark:text-white">Leonardo Moreno</strong> es
-      teólogo graduado con un Bachelor of Divinity (BDiv) por The Bible Doctrine Institute (TBDI),
-      con una especialización en escatología por el Instituto Teológico Internacional (ITI). A
-      través de su newsletter, comparte análisis bíblicos, exégesis y estudio profético orientados
-      al entendimiento de las Escrituras.
+      teólogo graduado con un Bachelor of Divinity por The Bible Doctrine Institute (TBDI), con un
+      diplomado en escatología por el Instituto Teológico Internacional (ITI). A través de su
+      newsletter, comparte análisis bíblicos, exégesis y estudio profético orientados al
+      entendimiento de las Escrituras.
     </p>
   );
 }
