@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, Star } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 import { AuthorBio, NewsletterForm } from "@/components/estudios/author-box";
 import { SiteHeader } from "@/components/reader/site-header";
@@ -62,6 +62,20 @@ const reviews = [
  },
 ];
 
+/** Regular five-point star with straight edges and mitered tips (Lucide's Star has rounded corners). */
+function SharpStar({ className }: { className?: string }) {
+ return (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+   <path
+    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+    stroke="currentColor"
+    strokeWidth="1"
+    strokeLinejoin="miter"
+   />
+  </svg>
+ );
+}
+
 function NewsletterPage() {
  return (
   <div className="min-h-screen bg-background">
@@ -105,12 +119,7 @@ function NewsletterPage() {
          >
          <div className="flex gap-0.5">
           {Array.from({ length: 5 }).map((_, i) => (
-           <Star
-            key={i}
-            className="h-4 w-4 fill-amber-400 text-amber-400"
-            strokeLinejoin="miter"
-            strokeLinecap="square"
-           />
+           <SharpStar key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
           ))}
          </div>
          <p className="text-sm font-normal leading-relaxed text-foreground/80 dark:text-white">
