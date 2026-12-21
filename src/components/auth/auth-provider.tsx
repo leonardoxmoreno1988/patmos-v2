@@ -62,6 +62,36 @@ function nameFromUser(user: User | null): string {
   return user.email ? user.email.split("@")[0]! : "Cuenta";
 }
 
+const DASHBOARD_INTENT_KEY = "patmos:auth-intent";
+
+/** Marks that the sign-in being started should end on /dashboard (landing page "Ingresar"). */
+export function setDashboardIntent() {
+  try {
+    window.sessionStorage.setItem(DASHBOARD_INTENT_KEY, "dashboard");
+  } catch {
+    /* storage blocked: the new-account welcome redirect may win, harmless */
+  }
+}
+
+/** Cancels a pending dashboard intent (the sign-in modal was dismissed). */
+export function clearDashboardIntent() {
+  try {
+    window.sessionStorage.removeItem(DASHBOARD_INTENT_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+function consumeDashboardIntent(): boolean {
+  try {
+    const set = window.sessionStorage.getItem(DASHBOARD_INTENT_KEY) !== null;
+    window.sessionStorage.removeItem(DASHBOARD_INTENT_KEY);
+    return set;
+  } catch {
+    return false;
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
@@ -79,9 +109,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(nextSession?.user ?? null);
       setLoading(false);
       const u = nextSession?.user;
-      // First sign-in on this device: brand-new accounts land in the Bible reader.
+      // First sign-in on this device: brand-new accounts land in the Bible reader, unless the sign-in
+      // was started from the landing page's "Ingresar" button (it sends them to the dashboard itself).
       if (event === "SIGNED_IN" && u && !hasSeenWelcome(u.id)) {
         markWelcomeSeen(u.id);
+        if (consumeDashboardIntent()) return;
         const created = u.created_at ? Date.parse(u.created_at) : 0;
         const isNew = Date.now() - created < 7 * 24 * 60 * 60 * 1000;
         if (isNew && !isDemoUser(u)) {
@@ -140,7 +172,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         options: {
           data: displayName ? { display_name: displayName } : {},
           ...(typeof window !== "undefined"
-            ? { emailRedirectTo: `${window.location.origin}/` }
+            ? { emailRedirectTo: `${window.location.origin}/dashboard` }
             : {}),
         },
       });

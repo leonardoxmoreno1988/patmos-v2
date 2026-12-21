@@ -1,11 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import { useEffect, useState } from 'react';
-import { createFileRoute } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { createClient } from '@supabase/supabase-js';
 
 // Importaciones necesarias para SEO y configuración de página
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_NAME, SITE_URL, seoHead } from "@/lib/seo";
 import { useI18n, type Lang } from "@/i18n";
+import { AuthModal } from "@/components/auth/auth-modal";
+import { clearDashboardIntent, setDashboardIntent, useAuth } from "@/components/auth/auth-provider";
 import { PatmosWordmark } from "@/components/brand/patmos-wordmark";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -25,6 +27,29 @@ function HomePage() {
   // Shared language state: follows the saved choice or, on a first visit, the browser language.
   const { t, lang, setLang } = useI18n();
   const [userId, setUserId] = useState<string | null>(null);
+  const { user: authUser, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const [authOpen, setAuthOpen] = useState(false);
+  const wantsDashboard = useRef(false);
+
+  // Signed in from the header modal (email or already-confirmed account): continue to the dashboard.
+  // Google sign-in leaves the page and returns to /dashboard on its own.
+  useEffect(() => {
+    if (authUser && wantsDashboard.current) {
+      wantsDashboard.current = false;
+      void navigate({ to: "/dashboard" });
+    }
+  }, [authUser, navigate]);
+
+  const onHeaderCta = () => {
+    if (authUser) {
+      void navigate({ to: "/dashboard" });
+      return;
+    }
+    wantsDashboard.current = true;
+    setDashboardIntent();
+    setAuthOpen(true);
+  };
 
   useEffect(() => {
     const script = document.createElement('script');
@@ -105,14 +130,16 @@ function HomePage() {
 
           <ThemeToggle className="border border-[#000f37] text-[#000f37] rounded-full h-8 w-8 sm:h-9 sm:w-9 md:h-7 md:w-7 transition-all duration-300 hover:bg-[#000f37] hover:text-[#f9fafb] dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground dark:hover:text-background" />
 
-          {/* Botón Ir al Lector redondeado (etiqueta corta en móvil) */}
-          <a 
-            href="/dashboard" 
-            className="text-[10px] font-bold uppercase tracking-wider sm:tracking-widest border border-[#000f37] text-[#000f37] px-3 sm:px-4 py-1.5 sm:py-2.5 md:py-1 rounded-lg transition-all duration-300 hover:bg-[#000f37] hover:text-[#f9fafb] flex items-center justify-center whitespace-nowrap min-h-[32px] sm:min-h-[36px] md:min-h-[28px] dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground dark:hover:text-background"
+          {/* Ingresar: abre el modal de acceso; con sesión activa va directo al panel */}
+          <button
+            type="button"
+            onClick={onHeaderCta}
+            className="text-[10px] font-bold uppercase tracking-wider sm:tracking-widest border border-[#000f37] text-[#000f37] px-3 sm:px-4 py-1.5 sm:py-2.5 md:py-1 rounded-lg transition-all duration-300 hover:bg-[#000f37] hover:text-[#f9fafb] flex items-center justify-center whitespace-nowrap min-h-[32px] sm:min-h-[36px] md:min-h-[28px] cursor-pointer dark:border-foreground/40 dark:text-foreground dark:hover:bg-foreground dark:hover:text-background"
           >
-            <span className="sm:hidden">{lang === 'es' ? "Panel de control" : "Dashboard"}</span>
-            <span className="hidden sm:inline">{lang === 'es' ? "Ir al panel de control" : "Go to Dashboard"}</span>
-          </a>
+            {!authLoading && authUser
+              ? (lang === 'es' ? "Panel de control" : "Dashboard")
+              : (lang === 'es' ? "Ingresar" : "Sign in")}
+          </button>
         </div>
       </header>
 
@@ -427,6 +454,17 @@ function HomePage() {
           {lang === 'es' ? "Todos los derechos reservados." : "All rights reserved."}
         </p>
       </footer>
+      <AuthModal
+        open={authOpen}
+        onOpenChange={(open) => {
+          setAuthOpen(open);
+          // Dismissed without signing in: forget the "go to dashboard" intent.
+          if (!open && !authUser) {
+            wantsDashboard.current = false;
+            clearDashboardIntent();
+          }
+        }}
+      />
     </div>
   );
 }
