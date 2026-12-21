@@ -288,7 +288,7 @@ function AdminNotes() {
             target="_blank"
             className="inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline"
           >
-            Ver en el lector <ExternalLink className="h-3.5 w-3.5" />
+            Ver en la Biblia de Estudio <ExternalLink className="h-3.5 w-3.5" />
           </Link>
 
           <div className="ml-auto flex items-center gap-3">

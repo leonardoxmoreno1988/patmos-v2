@@ -52,7 +52,7 @@ export const Route = createFileRoute("/estudios/$slug")({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Estudios", item: `${SITE_URL}/estudios` },
+            { "@type": "ListItem", position: 2, name: "Artículos", item: `${SITE_URL}/estudios` },
             { "@type": "ListItem", position: 3, name: post.title, item: url },
           ],
         },
@@ -76,7 +76,7 @@ function EstudioPage() {
           to="/estudios"
           className="mb-8 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Estudios
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Artículos
         </Link>
 
         <article ref={articleRef}>
@@ -109,7 +109,7 @@ function EstudioPage() {
 
         <div className="mt-14">
           <PatmosCta
-            title="Sigue estudiando en el Lector Bíblico"
+            title="Sigue estudiando en la Biblia de Estudio"
             description="La Reina-Valera 1865 completa, con notas de estudio capítulo por capítulo y referencias cruzadas."
             showIcon
           />

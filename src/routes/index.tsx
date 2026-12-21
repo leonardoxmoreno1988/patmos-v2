@@ -127,11 +127,11 @@ function HomePage() {
         <p className="text-lg md:text-xl leading-relaxed text-[#000f37] max-w-2xl font-normal dark:text-foreground">
           {lang === 'es' ? (
             <>
-              Estudia la Palabra pura (<span className="font-bold">Reina Valera 1865</span>) con herramientas avanzadas, notas personales y asistencia doctrinal en un solo ecosistema bilingüe.
+              Lee la <span className="font-bold">Reina Valera 1865</span> y la <span className="font-bold">KJV</span> acompañadas de comentario exegético versículo a versículo, tipología, referencias cruzadas y un enfoque dispensacional claro.
             </>
           ) : (
             <>
-              Study the pure Word of God (<span className="font-bold">King James Version</span>) with advanced research tools, personal notes, and doctrinal assistance in a unified bilingual ecosystem.
+              Read the <span className="font-bold">King James Version</span> and <span className="font-bold">Reina Valera 1865</span> alongside verse-by-verse exegetical commentary, typology, cross-references, and clear dispensational study.
             </>
           )}
         </p>
@@ -142,12 +142,12 @@ function HomePage() {
             href="/dashboard" 
             className="inline-flex items-center justify-center bg-[#000f37] text-[#f9fafb] text-base font-semibold px-8 py-3.5 rounded-lg hover:bg-black transition-all dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100"
           >
-            {lang === 'es' ? "Usar Patmos Gratis" : "Use Patmos for Free"}<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            {lang === 'es' ? "Comenzar a Leer Gratis" : "Start Reading Free"}<ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
         <p className="text-sm text-gray-500 mt-4 dark:text-muted-foreground">
-          {lang === 'es' ? "Lectura 100% gratuita • Consultas y Notas Ilimitadas por $9/mes" : "100% Free Reading • Unlimited Questions & Notes for $9/month"}
+          {lang === 'es' ? "Texto bíblico y notas de estudio 100 % gratuitos • Herramientas avanzadas por $9/mes" : "100% free Bible text and study notes • Advanced tools for $9/mo"}
         </p>
 
         <div className="w-full mt-8 mb-0 rounded-xl overflow-hidden border border-[#e5e7eb] shadow-sm dark:border-border">
@@ -165,11 +165,11 @@ function HomePage() {
        {/* BENEFITS SECTION */}
        <section className="mt-0 border-t border-[#e5e7eb] pt-12 dark:border-border">
           <h3 className="text-xs font-bold uppercase tracking-widest text-[#6b7280] mb-8 dark:text-muted-foreground">
-            {lang === 'es' ? "Todo en un solo ecosistema" : "All in One Ecosystem"}
+            {lang === 'es' ? "El comentario y sus herramientas" : "The Commentary & Its Tools"}
           </h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
-            {/* Feature 1: Lector Dual (Icono de Libro/Páginas) */}
+            {/* Feature 1: Notas exegéticas */}
             <div className="flex items-start gap-4">
               <div className="mt-1 shrink-0 p-2.5 bg-[#f3f4f6] rounded-lg dark:bg-secondary">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -177,28 +177,29 @@ function HomePage() {
                 </svg>
               </div>
               <div>
-                <h4 className="font-semibold text-lg">{lang === 'es' ? "Lector Dual (RV1865 / KJV)" : "Dual Reader (KJV / RV1865)"}</h4>
+                <h4 className="font-semibold text-lg">{lang === 'es' ? "Notas Exegéticas por Capítulo" : "Chapter-by-Chapter Exegetical Notes"}</h4>
                 <p className="text-[#4b5563] mt-2 leading-relaxed dark:text-muted-foreground">
-                  {lang === 'es' ? "Lee los 1,189 capítulos con navegación rápida y sincronización bilingüe perfecta, sin interrupciones." : "Read all 1,189 chapters with fast navigation and perfect bilingual synchronization, without interruptions."}
+                  {lang === 'es' ? "Profundiza en cada pasaje con comentarios versículo a versículo enfocados en sana doctrina, tipología bíblica, contexto histórico y distinción dispensacional." : "Go deeper into every passage with verse-by-verse commentary focused on sound doctrine, biblical typology, historical context, and dispensational distinctions."}
                 </p>
               </div>
             </div>
             
-            {/* Feature 2: IA (Icono de Cerebro/Chispa) */}
+            {/* Feature 2: Texto en paralelo */}
             <div className="flex items-start gap-4">
               <div className="mt-1 shrink-0 p-2.5 bg-[#f3f4f6] rounded-lg dark:bg-secondary">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M12 3v18" />
                 </svg>
               </div>
               <div>
-                <h4 className="font-semibold text-lg">{lang === 'es' ? "Panel Exegético Asistido" : "Assisted Exegetical Panel"}</h4>
+                <h4 className="font-semibold text-lg">{lang === 'es' ? "Texto Puro en Paralelo (RV1865 / KJV)" : "Pure Parallel Text (KJV / RV1865)"}</h4>
                 <p className="text-[#4b5563] mt-2 leading-relaxed dark:text-muted-foreground">
-                  {lang === 'es' ? "Consulta dudas proféticas, analiza tipos del Antiguo Testamento y recibe respuestas sustentadas con una postura pretribulacional firme." : "Ask prophetic questions, analyze Old Testament types, and get answers backed by a firm pre-tribulational stance."}
+                  {lang === 'es' ? "Lee los 1,189 capítulos sobre el texto preservado en español e inglés, con navegación rápida y sincronización bilingüe sin distracciones." : "Read all 1,189 chapters on the preserved text in English and Spanish, with fast navigation and distraction-free bilingual synchronization."}
                 </p>
               </div>
             </div>
-
+            
             {/* Feature 3: Referencias Cruzadas (Icono de Enlaces/Red) */}
             <div className="flex items-start gap-4">
               <div className="mt-1 shrink-0 p-2.5 bg-[#f3f4f6] rounded-lg dark:bg-secondary">
@@ -210,12 +211,12 @@ function HomePage() {
               <div>
                 <h4 className="font-semibold text-lg">{lang === 'es' ? "Red de Referencias Cruzadas" : "Cross-Reference Network"}</h4>
                 <p className="text-[#4b5563] mt-2 leading-relaxed dark:text-muted-foreground">
-                  {lang === 'es' ? "Navega a través de las Escrituras y descubre conexiones doctrinales con un sistema de referencias integrado en cada versículo." : "Navigate through the Scriptures and discover doctrinal connections with an integrated reference system for every verse."}
+                  {lang === 'es' ? "Compara Escritura con Escritura al instante: cada nota y versículo enlaza directamente con pasajes paralelos para confirmar cada enseñanza doctrinal." : "Compare Scripture with Scripture instantly: every note and verse links directly to parallel passages to confirm each doctrinal teaching."}
                 </p>
               </div>
             </div>
 
-            {/* Feature 4: Subrayado y Notas (Icono de Marcador/Lápiz) */}
+            {/* Feature 4: Cuaderno personal y asistencia */}
             <div className="flex items-start gap-4">
               <div className="mt-1 shrink-0 p-2.5 bg-[#f3f4f6] rounded-lg dark:bg-secondary">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -226,9 +227,9 @@ function HomePage() {
                 </svg>
               </div>
               <div>
-                <h4 className="font-semibold text-lg">{lang === 'es' ? "Subrayado y Notas Personales" : "Highlighting & Personal Notes"}</h4>
+                <h4 className="font-semibold text-lg">{lang === 'es' ? "Cuaderno Personal y Asistencia Doctrinal" : "Personal Notebook & Doctrinal Assistance"}</h4>
                 <p className="text-[#4b5563] mt-2 leading-relaxed dark:text-muted-foreground">
-                  {lang === 'es' ? "Organiza tu estudio sistemático marcando textos con distintos colores temáticos y guarda tus propias anotaciones de forma segura en la nube." : "Organize your systematic study by highlighting texts with different thematic colors and securely save your own annotations in the cloud."}
+                  {lang === 'es' ? "Subraya pasajes por colores temáticos, guarda tus propios apuntes en la nube y consulta dudas proféticas o doctrinales con el panel exegético asistido." : "Highlight passages in thematic colors, save your own notes in the cloud, and ask prophetic or doctrinal questions with the assisted exegetical panel."}
                 </p>
               </div>
             </div>
@@ -284,30 +285,30 @@ function HomePage() {
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
     {/* Free Plan */}
-    <div className="bg-white border border-[#cbd5e1] p-8 rounded-xl flex flex-col justify-between dark:bg-card dark:border-border">
-      <div>
-        <h4 className="text-xl font-semibold">{lang === 'es' ? "Lector Básico" : "Basic Reader"}</h4>
+    <div className="bg-white border border-[#cbd5e1] p-8 rounded-xl flex flex-col dark:bg-card dark:border-border">
+      <div className="mb-8">
+        <h4 className="text-xl font-semibold">{lang === 'es' ? "Lector Gratuito" : "Free Reader"}</h4>
         <div className="mt-4 flex items-baseline">
           <span className="text-5xl font-bold">$0</span>
           <span className="ml-2 text-gray-500 dark:text-muted-foreground">{lang === 'es' ? "/ para siempre" : "/ forever"}</span>
         </div>
-        <p className="mt-6 text-[#4b5563] dark:text-muted-foreground">
-          {lang === 'es' ? "Acceso completo a las Escrituras con límite en herramientas avanzadas." : "Full access to the Scriptures with limits on advanced tools."}
+        <p className="mt-4 text-sm leading-relaxed text-[#4b5563] dark:text-muted-foreground">
+          {lang === 'es' ? "Acceso completo a la Reina Valera 1865, KJV y todas las notas de estudio exegéticas publicadas, con límite en consultas asistidas y apuntes personales." : "Full access to the King James Version, Reina Valera 1865, and every published exegetical study note, with limits on assisted questions and personal notes."}
         </p>
       </div>
       {/* Reducido mt-10 a mt-8 y py-4 a py-2.5 con text-sm */}
-      <a href="/dashboard" className="block w-full text-center mt-8 border border-[#000f37] py-2.5 text-sm font-semibold rounded-lg hover:bg-gray-50 transition-colors dark:border-foreground/40 dark:hover:bg-accent">
+      <a href="/dashboard" className="block w-full text-center mt-auto border border-[#000f37] py-2.5 text-sm font-semibold rounded-lg hover:bg-gray-50 transition-colors dark:border-foreground/40 dark:hover:bg-accent">
         {lang === 'es' ? "Comenzar a Leer" : "Start Reading"}
       </a>
     </div>
 
     {/* Pro Plan */}
-    <div className="bg-white border-2 border-[#000f37] p-8 rounded-xl relative flex flex-col justify-between dark:bg-card dark:border-foreground/70">
+    <div className="bg-white border-2 border-[#000f37] p-8 rounded-xl relative flex flex-col dark:bg-card dark:border-foreground/70">
       <div className="absolute -top-3 right-6 bg-[#2d65f6] text-white text-xs px-3 py-1 rounded-sm font-medium">
         {lang === 'es' ? "PATMOS PRO" : "PATMOS PRO"}
       </div>
       
-      <div>
+      <div className="mb-8">
         <h4 className="text-xl font-semibold">{lang === 'es' ? "Apoya Patmos" : "Support Patmos"}</h4>
         <div className="mt-4 flex items-baseline">
           <span className="text-5xl font-bold">$9</span>
@@ -315,12 +316,12 @@ function HomePage() {
         </div>
         
         <p className="mt-4 text-sm leading-relaxed text-[#4b5563] dark:text-muted-foreground">
-          {lang === 'es' ? "Usa todas las herramientas de Patmos y apoya el desarrollo continuo de software bíblico independiente." : "Use all of Patmos's tools and support the continuous development of independent biblical software."}
+          {lang === 'es' ? "Desbloquea consultas doctrinales y apuntes personales ilimitados mientras apoyas la investigación bíblica y el desarrollo continuo del comentario independiente de Patmos." : "Unlock unlimited doctrinal questions and personal notes while supporting Bible research and the ongoing development of Patmos's independent commentary."}
         </p>
       </div>
       
       {/* Reducido mt-10 a mt-8 y py-4 a py-2.5 con text-sm */}
-      <button onClick={handleCheckout} className="block w-full text-center mt-8 bg-[#000f37] text-white py-2.5 text-sm font-semibold rounded-lg hover:bg-black border-none cursor-pointer outline-none transition-all shadow-md dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100">
+      <button onClick={handleCheckout} className="block w-full text-center mt-auto bg-[#000f37] text-white py-2.5 text-sm font-semibold rounded-lg hover:bg-black border-none cursor-pointer outline-none transition-all shadow-md dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100">
         {lang === 'es' ? "Obtener Acceso Ilimitado" : "Unlock Unlimited Access"}
       </button>
     </div>
@@ -436,8 +437,8 @@ export const Route = createFileRoute('/')({
   headers: () => PUBLIC_PAGE_HEADERS,
   head: () =>
     seoHead({
-      title: "PATMOS – Exégesis y Biblia Reina Valera 1865",
-      description: "Plataforma de investigación teológica, análisis profético y preservación del texto bíblico en español.",
+      title: "Biblia de Estudio Patmos — Reina Valera 1865 con Comentario Bíblico",
+      description: "Lee la Reina Valera 1865 y la KJV con comentario bíblico versículo a versículo, notas de estudio, tipología, referencias cruzadas y enfoque dispensacional.",
       canonical: "/",
       jsonLd: [
         {

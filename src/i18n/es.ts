@@ -9,11 +9,15 @@ export const es = {
     theme: "Tema",
     light: "Claro",
     dark: "Oscuro",
+    bibleStudies: "Artículos",
+    publications: "Publicaciones",
+    newsletter: "Newsletter",
+    website: "Sitio Web",
   },
   auth: {
     signIn: "Iniciar Sesión",
     signOut: "Cerrar Sesión",
-    bibleReader: "Lector Bíblico",
+    bibleReader: "Biblia de Estudio",
     consultHistory: "Historial de Consultas",
     myLibrary: "Cuaderno de Estudio",
     proSubscription: "Suscripción PRO",
@@ -45,9 +49,6 @@ export const es = {
     ebookPitchAfter: "al crear tu cuenta",
     downloadBook: "Descargar libro",
     booksCta: "Libros y Publicaciones",
-    notesProgress:"Progreso de las Notas",
-    notesProgressSubtitle: "Reina Valera 1865 · 66 libros",
-    chaptersDone: (done: number, total: number) => `${done}/${total} caps.`,
   },
   reader: {
     book: "Libro",
@@ -70,7 +71,7 @@ export const es = {
     clearSearch: "Borrar búsqueda",
   },
   funnel: {
-    notesSubtitle: "Estudio Exegético RV1865 · Patmos Research",
+    notesSubtitle: "Comentario Bíblico RV1865 · Patmos Research",
     explore: "Profundiza en este capítulo",
     pills: (book: string, chapter: number) => [
       `Temas doctrinales clave en ${book} ${chapter}`,
@@ -238,12 +239,25 @@ export const es = {
     removed: "Eliminado",
   },
   landing: {
-    heroTitle: "Plataforma de Estudio Bíblico",
+    heroTitle: "Biblia de Estudio Patmos",
   },
   dashboard: {
     title: "Panel de Estudio",
     verseOfDayLabel: "Versículo del día",
     activeSessionLabel: "Sesión activa",
+    whereToStart: "Por dónde empezar",
+    featured: {
+      newTestament: { title: "Nuevo Testamento", subtitle: (books: number) => `${books} libros · Comentario completo`, badge: "Completo" },
+      genesis: { title: "Génesis", subtitle: (chapters: number) => `${chapters} caps. · Orígenes y tipología`, badge: "Notas completas" },
+      isaiah: { title: "Isaías", subtitle: (chapters: number) => `${chapters} caps. · Profecía mesiánica`, badge: "Notas completas" },
+      daniel: { title: "Daniel", subtitle: (chapters: number) => `${chapters} caps. · Escatología bíblica`, badge: "Notas completas" },
+    },
+    exploreTitle: "Explorar los 66 libros",
+    exploreSubtitle: "Reina Valera 1865",
+    oldTestament: "Antiguo Testamento",
+    newTestament: "Nuevo Testamento",
+    chaptersShort: (chapters: number) => (chapters === 1 ? "1 cap." : `${chapters} caps.`),
+    completeNotesTitle: "Notas de estudio completas",
   },
   footer: {
     rights: "Todos los derechos reservados.",

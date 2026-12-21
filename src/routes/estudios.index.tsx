@@ -17,7 +17,7 @@ import {
 } from "@/lib/estudios";
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, seoHead } from "@/lib/seo";
 
-const TITLE = "Estudios bíblicos — Profecía y Escatología";
+const TITLE = "Artículos | Patmos";
 const DESCRIPTION =
   "Una exploración de la profecía bíblica y el cristianismo actual. Un informe sobre propaganda anticristiana y otros engaños relevantes.";
 
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/estudios/")({
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
-            { "@type": "ListItem", position: 2, name: "Estudios", item: `${SITE_URL}/estudios` },
+            { "@type": "ListItem", position: 2, name: "Artículos", item: `${SITE_URL}/estudios` },
           ],
         },
       ],
@@ -117,7 +117,7 @@ function EstudiosIndex() {
       <main className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <section className="py-10 sm:py-14">
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Blog de Estudios
+            Artículos
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
             {DESCRIPTION}
@@ -171,7 +171,7 @@ function EstudiosIndex() {
           <p className="mt-4 text-sm text-muted-foreground" aria-live="polite">
             {filtered
               ? `${results.length} ${results.length === 1 ? "resultado" : "resultados"}${searching && !contentIndex ? " (buscando en el contenido…)" : ""}`
-              : `${estudios.length} estudios`}
+              : `${estudios.length} ${estudios.length === 1 ? "artículo" : "artículos"}`}
           </p>
         </section>
 
@@ -269,7 +269,7 @@ function FeaturedEstudio({ post }: { post: EstudioSummary }) {
         className={`flex flex-col justify-center p-6 sm:p-10 lg:p-12 ${post.image ? "" : "md:col-span-2"}`}
       >
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Último estudio
+          Último artículo
         </p>
         <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-foreground/85 transition-colors duration-150 group-hover:text-foreground sm:text-3xl">
           {post.title}

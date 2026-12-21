@@ -87,11 +87,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       // Fallbacks for pages without their own head() (404/error); routes override via seoHead().
-      { title: "Patmos Research — Biblia Reina-Valera 1865 y notas de estudio" },
+      { title: "Biblia de Estudio Patmos — Reina Valera 1865 con Comentario Bíblico" },
       {
         name: "description",
         content:
-          "Plataforma de investigación teológica, análisis profético y preservación del texto bíblico Reina Valera 1865.",
+          "Lee la Reina Valera 1865 y la KJV con comentario bíblico versículo a versículo, notas de estudio, tipología, referencias cruzadas y enfoque dispensacional.",
       },
     ],
     links: [

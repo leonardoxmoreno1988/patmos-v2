@@ -10,7 +10,7 @@ import { EBOOK_COVER, EBOOK_TITLE, EBOOK_URL } from "@/lib/ebook";
 import { PUBLIC_PAGE_HEADERS, SITE_URL, excerpt, seoHead } from "@/lib/seo";
 
 const PATH = "/libros";
-const TITLE = "Libros y Publicaciones — Editorial Patmos | Patmos Research";
+const TITLE = "Publicaciones | Patmos";
 const DESCRIPTION =
   "Obras y análisis publicados para la edificación y defensa de las Sagradas Escrituras.";
 
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/libros/")({
         {
           "@type": "CollectionPage",
           "@id": `${SITE_URL}${PATH}#collection`,
-          name: "Libros y Publicaciones",
+          name: "Publicaciones",
           url: `${SITE_URL}${PATH}`,
           description: DESCRIPTION,
           inLanguage: "es",
@@ -87,11 +87,11 @@ function LibrosCatalog() {
       <SiteHeader />
 
       <main className="mx-auto max-w-5xl px-4 py-10 sm:py-16">
-        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Libros" }]} />
+        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Publicaciones" }]} />
 
         <header>
           <h1 className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-            Libros y Publicaciones
+            Publicaciones
           </h1>
           <p className="mt-3 text-lg text-muted-foreground">{DESCRIPTION}</p>
         </header>

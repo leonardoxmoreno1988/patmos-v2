@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, BookOpen, MessageSquare } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Compass, Flame, MessageSquare, ScrollText, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LazyConsultaPatmos, preloadConsulta } from "@/components/reader/consulta-patmos-lazy";
 import { useQuery } from "@tanstack/react-query";
@@ -12,7 +12,7 @@ import { AuthModal } from "@/components/auth/auth-modal";
 import { EBOOK_COVER, EBOOK_TITLE } from "@/lib/ebook";
 import { getDailyVerse } from "@/data/daily-verses";
 
-import { BOOKS, BOOK_GROUPS, CHAPTER_COUNTS, bookFromSlug, bookName, slugifyBook, type BookInfo } from "@/lib/bible";
+import { BOOKS, CHAPTER_COUNTS, bookFromSlug, bookName, slugifyBook, type BookInfo } from "@/lib/bible";
 import { SiteHeader } from "@/components/reader/site-header";
 import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
 import { useI18n } from "@/i18n";
@@ -26,9 +26,9 @@ export const Route = createFileRoute('/dashboard')({
   headers: () => PUBLIC_PAGE_HEADERS,
   head: () =>
     seoHead({
-      title: "PATMOS — Exégesis y Biblia Reina Valera 1865",
+      title: "Biblia de Estudio Patmos — Reina Valera 1865 con Comentario Bíblico",
       description:
-        "Plataforma de investigación teológica, análisis profético y preservación del texto bíblico Reina Valera 1865.",
+        "Lee la Reina Valera 1865 y la KJV con comentario bíblico versículo a versículo, notas de estudio, tipología, referencias cruzadas y enfoque dispensacional.",
       canonical: "/dashboard",
       noindex: "nofollow",
     }),
@@ -47,12 +47,23 @@ const NOTES_META: Record<"es" | "en", NotesCoverage> = {
   en: metaEn.chapters,
 };
 
-/** Chapters with at least one study note in a book (global editorial coverage). */
-function bookProgress(coverage: NotesCoverage, book: BookInfo) {
+/** Whether every chapter of a book has at least one study note (global editorial coverage). */
+function hasCompleteNotes(coverage: NotesCoverage, book: BookInfo) {
   const total = CHAPTER_COUNTS[book.bookid] ?? 0;
-  const done = coverage[book.bookid]?.length ?? 0;
-  return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+  return total > 0 && (coverage[book.bookid]?.length ?? 0) >= total;
 }
+
+/** First NT book id: Mateo. Everything before it is the Old Testament. */
+const FIRST_NT_BOOKID = 40;
+const OT_BOOKS = BOOKS.filter((b) => b.bookid < FIRST_NT_BOOKID);
+const NT_BOOKS = BOOKS.filter((b) => b.bookid >= FIRST_NT_BOOKID);
+
+const FEATURED = [
+  { key: "newTestament", Icon: BookOpen, slug: "mateo", count: NT_BOOKS.length },
+  { key: "genesis", Icon: Compass, slug: "genesis", count: CHAPTER_COUNTS[1] ?? 0 },
+  { key: "isaiah", Icon: ScrollText, slug: "isaias", count: CHAPTER_COUNTS[23] ?? 0 },
+  { key: "daniel", Icon: Flame, slug: "daniel", count: CHAPTER_COUNTS[27] ?? 0 },
+] as const satisfies readonly { key: "newTestament" | "genesis" | "isaiah" | "daniel"; Icon: LucideIcon; slug: string; count: number }[];
 
 function Home() {
   const { user } = useAuth();
@@ -61,6 +72,7 @@ function Home() {
   const navigate = useNavigate({ from: "/dashboard" });
   const search = useSearch({ from: "/dashboard" });
   const [signupOpen, setSignupOpen] = useState(false);
+  const [testament, setTestament] = useState<"ot" | "nt">("ot");
   const [consultaOpen, setConsultaOpen] = useState(false);
   const [consultaView, setConsultaView] = useState<"chat" | "history">("chat");
   const [consultaKey, setConsultaKey] = useState(0);
@@ -189,14 +201,63 @@ function Home() {
           </section>
         )}
 
-        <section className="pt-2 pb-24">
-          <div className="mb-7 flex items-end justify-between gap-4">
-            <div><h2 className="text-xl font-semibold text-foreground">{t.home.notesProgress}</h2><p className="mt-1 text-sm text-muted-foreground">{t.home.notesProgressSubtitle}</p></div>
+        <section className="pb-10" aria-labelledby="where-to-start">
+          <h2 id="where-to-start" className="mb-4 text-xl font-semibold text-foreground">{t.dashboard.whereToStart}</h2>
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED.map(({ key, Icon, slug, count }) => {
+              const copy = t.dashboard.featured[key];
+              return (
+                <li key={key}>
+                  <Link
+                    {...readerLinkProps(lang, slug, 1)}
+                    className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-muted/70 p-4 transition-all hover:-translate-y-0.5 hover:border-foreground/25 dark:bg-card"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <Icon className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
+                      <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                        {copy.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <p className="text-[15px] font-semibold leading-tight text-foreground">{copy.title}</p>
+                      <p className="mt-1 text-xs text-muted-foreground">{copy.subtitle(count)}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="pb-24" aria-labelledby="explore-books">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="explore-books" className="text-xl font-semibold text-foreground">{t.dashboard.exploreTitle}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">{t.dashboard.exploreSubtitle}</p>
+            </div>
+            <div role="tablist" className="inline-flex rounded-lg border border-border bg-muted/70 p-0.5 dark:bg-card">
+              {(["ot", "nt"] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={testament === id}
+                  onClick={() => setTestament(id)}
+                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                    testament === id
+                      ? "bg-background text-foreground shadow-sm dark:bg-muted"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {id === "ot" ? t.dashboard.oldTestament : t.dashboard.newTestament}
+                </button>
+              ))}
+            </div>
           </div>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
-            {BOOK_GROUPS.flatMap((group) => group.books).map((book) => (
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+            {(testament === "ot" ? OT_BOOKS : NT_BOOKS).map((book) => (
               <li key={book.bookid}>
-                <BookCard book={book} coverage={coverage} />
+                <BookCard book={book} complete={hasCompleteNotes(coverage, book)} />
               </li>
             ))}
           </ul>
@@ -218,45 +279,26 @@ function Home() {
   );
 }
 
-function BookCard({ book, coverage }: { book: BookInfo; coverage: NotesCoverage }) {
+function BookCard({ book, complete }: { book: BookInfo; complete: boolean }) {
   const { t, lang } = useI18n();
-  const { total, done, pct } = bookProgress(coverage, book);
-
-  const badge =
-    pct === 100 ? (
-      <span className="shrink-0 rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-        100%
-      </span>
-    ) : pct >= 1 ? (
-      <span className="shrink-0 rounded-full border border-orange-200 bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800 dark:border-orange-800 dark:bg-orange-950/60 dark:text-orange-300">
-        {pct}%
-      </span>
-    ) : (
-      <span className="shrink-0 text-xs text-neutral-400 dark:text-neutral-500">0%</span>
-    );
 
   return (
     <Link
       {...readerLinkProps(lang, slugifyBook(book.name), 1)}
-      className="group flex h-full flex-col rounded-md border border-border bg-transparent p-3 transition-all hover:border-foreground/25 cursor-pointer"
+      className="group flex h-full flex-col gap-1 rounded-lg border border-border bg-transparent px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-foreground/25"
     >
-      <div className="flex flex-1 flex-col gap-2">
-        <div className="flex items-start justify-between gap-2">
-          <span className="text-[15px] font-medium leading-tight text-foreground">
-            {bookName(book, lang)}
-          </span>
-          {badge}
-        </div>
-        <span className="text-[11px] text-muted-foreground">
-          {t.home.chaptersDone(done, total)}
-        </span>
-      </div>
-      <div className="mt-3 h-1 overflow-hidden rounded-full bg-neutral-100 dark:bg-neutral-800">
-        <div
-          className={`h-full transition-all ${pct === 100 ? "bg-emerald-500" : pct >= 1 ? "bg-orange-500" : "bg-neutral-300 dark:bg-neutral-600"}`}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
+      <span className="truncate text-sm font-semibold leading-tight text-foreground">{bookName(book, lang)}</span>
+      <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        {t.dashboard.chaptersShort(CHAPTER_COUNTS[book.bookid] ?? 0)}
+        {complete ? (
+          <span
+            role="img"
+            aria-label={t.dashboard.completeNotesTitle}
+            title={t.dashboard.completeNotesTitle}
+            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500"
+          />
+        ) : null}
+      </span>
     </Link>
   );
 }

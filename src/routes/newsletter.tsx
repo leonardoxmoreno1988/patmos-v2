@@ -65,33 +65,31 @@ const reviews = [
 function NewsletterPage() {
  return (
   <div className="min-h-screen bg-background">
-   <SiteHeader rightLink={{ to: "/", label: <><ArrowLeft className="inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" /> Volver al lector</> }} />
+   <SiteHeader rightLink={{ to: "/", label: <><ArrowLeft className="inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" /> Volver a la Biblia</> }} />
 
 
    <main className="mx-auto max-w-3xl px-4 py-12">
     <section className="space-y-16">
-     <div className="space-y-4 text-center">
-      <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
-       Una exploración de la profecía bíblica y el cristianismo actual
-      </h1>
-      <p className="mx-auto mt-4 max-w-xl text-base font-normal text-zinc-700 dark:text-zinc-300 sm:text-lg">
-       Un informe sobre propaganda anticristiana y otros engaños
-       relevantes. Suscríbete aquí:
-      </p>
-
-
-      <NewsletterForm className="mx-auto mt-8 text-left" />
-
-     </div>
-
-     <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+     <div className="flex flex-col items-start gap-6 md:flex-row md:gap-8">
       <img
        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqEX3Ykv5bd2B31M5dsKH5XWIUaYIPcsbeeKKcsx-RgA1R4aSjK6y5SOxXeWW_XVmh0EmvyfSdNPW2I0eNf_C6s3vzVwMoFD2wV_M9EMtHPzM0MRRByfkblJaV_jCyRp2E9HFRwGBwEJZhUSpTdvsHbgeQkN7KOKexKuoUz_KKD678KOH5ZavnrWvSGUk/s1600/me-rp.png"
        alt="Leonardo Moreno"
-       className="h-20 w-20 shrink-0 rounded-[2rem] object-cover sm:h-24 sm:w-24"
+       className="h-24 w-24 shrink-0 rounded-full object-cover md:h-28 md:w-28"
       />
-      <div className="text-center sm:text-left">
-       <AuthorBio />
+      <div className="flex flex-1 flex-col items-start text-left">
+       <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
+        Leonardo Moreno
+       </h1>
+       <p className="mt-4 max-w-xl text-base font-normal text-zinc-700 dark:text-zinc-300 sm:text-lg">
+        Una exploración de la profecía bíblica y el cristianismo actual, un informe
+        sobre propaganda anticristiana y otros engaños relevantes.
+       </p>
+
+       <NewsletterForm className="mt-6 justify-start text-left" />
+
+       <div className="mt-8 border-t border-border pt-6">
+        <AuthorBio />
+       </div>
       </div>
      </div>
 

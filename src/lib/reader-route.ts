@@ -5,7 +5,7 @@ import { BOOKS, CHAPTER_COUNTS, bookName, slugifyBook } from "@/lib/bible";
 import { notesCacheTag } from "@/lib/bible-notes";
 import { bookSlug, readerPath, resolveBookSlug, type SlugLang } from "@/lib/bible-slugs";
 import { readerChapterQuery, type ReaderChapter } from "@/lib/reader-chapter";
-import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, brandTitle, excerpt, plainText, seoHead } from "@/lib/seo";
+import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, brandTitle, seoHead } from "@/lib/seo";
 
 export interface ReaderParams {
   libro: string;
@@ -53,14 +53,22 @@ export function readerHead(lang: SlugLang, bookid: number, chapter: number, note
   const info = BOOKS[bookid - 1]!;
   const book = bookName(info, lang);
   const en = lang === "en";
-  const description = notes?.length
-    ? excerpt(plainText(notes.map((n) => n.body_html).join(" ")), 150)
+  // Chapters with published commentary advertise it; the rest are positioned as the plain text plus tools.
+  const hasNotes = Boolean(notes?.length);
+  const description = hasNotes
+    ? en
+      ? `Read ${book} ${chapter} in the King James Version with verse-by-verse Bible commentary, study notes, typology, and cross-references on Patmos.`
+      : `Lee ${book} ${chapter} en la Reina Valera 1865 con comentario bíblico versículo a versículo, notas de estudio, tipología y referencias cruzadas en Patmos.`
     : en
-      ? `Read ${book} ${chapter} in the King James Version with study notes and doctrinal analysis.`
-      : `Lee ${book} ${chapter} en la Reina-Valera 1865 con notas de estudio y análisis doctrinal.`;
-  const title = en
-    ? `${book} ${chapter} KJV — Text & Verse-by-Verse Study Notes | Patmos`
-    : `${book} ${chapter} - Lectura y Estudio (RV1865)`;
+      ? `Read ${book} ${chapter} in the King James Version alongside RV1865 and Bible study tools on Patmos.`
+      : `Lee ${book} ${chapter} en la Reina Valera 1865 en paralelo con la KJV y herramientas de estudio bíblico en Patmos.`;
+  const title = hasNotes
+    ? en
+      ? `${book} ${chapter} KJV — Bible Commentary & Study Notes | Patmos`
+      : `${book} ${chapter} RV1865 — Comentario Bíblico y Notas de Estudio | Patmos`
+    : en
+      ? `${book} ${chapter} — King James Version | Patmos Study Bible`
+      : `${book} ${chapter} — Reina Valera 1865 | Biblia de Estudio Patmos`;
   const alternates = {
     es: `${SITE_URL}${readerPath("es", bookid, chapter)}`,
     en: `${SITE_URL}${readerPath("en", bookid, chapter)}`,

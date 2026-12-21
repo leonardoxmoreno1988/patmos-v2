@@ -103,7 +103,7 @@ function ChapterPage() {
       <SiteHeader />
 
       <main className="mx-auto max-w-2xl px-4 py-8 sm:max-w-3xl sm:px-6 sm:py-12">
-        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Libros", to: "/libros" }, { label: "Muchas pero solo una", to: "/libros/muchas-pero-solo-una" }, { label: `Capítulo ${chapter.number}` }]} />
+        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Publicaciones", to: "/libros" }, { label: "Muchas pero solo una", to: "/libros/muchas-pero-solo-una" }, { label: `Capítulo ${chapter.number}` }]} />
 
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">

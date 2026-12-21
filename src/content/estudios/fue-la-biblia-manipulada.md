@@ -51,6 +51,6 @@ Las implicaciones de esta sustitución son profundas. Al depender de estos texto
 
 Sumado a esto, se alteran pasajes que garantizan la preservación inerrante de la Palabra de Dios a lo largo de las generaciones (Salmo 12:6-7) y se fractura la intrincada red de referencias cruzadas que conecta ambos testamentos, privando al creyente de la precisión tipológica necesaria para un estudio bíblico riguroso.
 
-Con el objetivo de facilitar el estudio sobre un texto bíblico fiel y no adulterado, en Patmos ponemos a disposición nuestro **[Lector Bíblico](/leer/)**, donde puedes consultar el texto completo de la **Reina Valera 1865** acompañado de análisis contextuales versículo a versículo.
+Con el objetivo de facilitar el estudio sobre un texto bíblico fiel y no adulterado, en Patmos ponemos a disposición nuestro **[Biblia de Estudio](/leer/)**, donde puedes consultar el texto completo de la **Reina Valera 1865** acompañado de análisis contextuales versículo a versículo.
 
 Leonardo M.

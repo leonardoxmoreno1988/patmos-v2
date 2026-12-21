@@ -46,7 +46,7 @@ export function PatmosCta({
           className="rounded-lg px-4 dark:bg-white dark:text-slate-900 hover:dark:bg-slate-100"
         >
           <Link {...readerLinkProps(lang, "genesis", 1)}>
-            <BookOpen /> Lector Bíblico
+            <BookOpen /> Biblia de Estudio
           </Link>
         </Button>
         {showAssistant ? (

@@ -63,7 +63,7 @@ function BookHub() {
       <SiteHeader />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Libros", to: "/libros" }, { label: "Muchas pero solo una" }]} />
+        <LibroBreadcrumb items={[{ label: "Inicio", to: "/dashboard" }, { label: "Publicaciones", to: "/libros" }, { label: "Muchas pero solo una" }]} />
 
         <section className="grid gap-10 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start md:gap-12">
           <div className="space-y-6">

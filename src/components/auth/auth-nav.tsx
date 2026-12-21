@@ -10,6 +10,7 @@ import {
   Library,
   LogIn,
   LogOut,
+  Mail,
   Settings,
   UserRound,
 } from "lucide-react";
@@ -144,27 +145,24 @@ export function AuthNav() {
             {preferences}
             <DropdownMenuSeparator />
             
-            {/* NUEVO ITEM: Ir a la Landing Page para usuarios no logueados */}
-            <DropdownMenuItem onSelect={() => {
-              window.location.href = "/";
-            }}>
-              <Globe /> {lang === 'es' ? "Sitio Web" : "Home Page"}
-            </DropdownMenuItem>
-
-            {lang === 'es' && (
-            <DropdownMenuItem onSelect={() => {
-              window.location.href = "/libros";
-            }}>
-              <Library /> {lang === 'es' ? "Libros" : "Books"}
-            </DropdownMenuItem>
+            {/* Spanish-only pages: hidden for English users, divider included. */}
+            {lang === "es" && (
+              <>
+              <DropdownMenuItem onSelect={() => { window.location.href = "/estudios"; }}>
+                <FileText /> {t.menu.bibleStudies}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => { window.location.href = "/libros"; }}>
+                <Library /> {t.menu.publications}
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => { window.location.href = "/newsletter"; }}>
+                <Mail /> {t.menu.newsletter}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              </>
             )}
-            {lang === 'es' && (
-            <DropdownMenuItem onSelect={() => {
-              window.location.href = "/estudios";
-            }}>
-              <FileText /> Blog de estudios
+            <DropdownMenuItem onSelect={() => { window.location.href = "/"; }}>
+              <Globe /> {t.menu.website}
             </DropdownMenuItem>
-            )}
 
             <DropdownMenuItem className="font-medium" onSelect={() => setAuthOpen(true)}>
               <LogIn /> {t.auth.signIn}
@@ -224,35 +222,36 @@ export function AuthNav() {
             <BookOpen /> {t.auth.bibleReader}
           </DropdownMenuItem>
 
-          {lang === 'es' && (
-          <DropdownMenuItem onSelect={() => void navigate({ to: "/libros" })}>
-            <Library /> {lang === 'es' ? "Libros" : "Books"}
-          </DropdownMenuItem>
-          )}
-          {lang === 'es' && (
-          <DropdownMenuItem onSelect={() => void navigate({ to: "/estudios" })}>
-            <FileText /> Blog de estudios
-          </DropdownMenuItem>
+          {/* Spanish-only pages: hidden for English users. */}
+          {lang === "es" && (
+            <>
+            <DropdownMenuItem onSelect={() => void navigate({ to: "/estudios" })}>
+              <FileText /> {t.menu.bibleStudies}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void navigate({ to: "/libros" })}>
+              <Library /> {t.menu.publications}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => void navigate({ to: "/newsletter" })}>
+              <Mail /> {t.menu.newsletter}
+            </DropdownMenuItem>
+
+            </>
           )}
 
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => setLibraryOpen(true)}>
+            <NotebookPen /> {t.auth.myLibrary}
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => {
             void navigate({ to: "/dashboard", search: { consulta: "history" } });
           }}>
             <History /> {t.auth.consultHistory}
           </DropdownMenuItem>
-          
-          <DropdownMenuItem onSelect={() => setLibraryOpen(true)}>
-            <NotebookPen /> {t.auth.myLibrary}
-          </DropdownMenuItem>
-          
-          {/* ITEM MOVIDO: Sitio Web (después de Recursos y antes del separador) */}
-          <DropdownMenuItem onSelect={() => {
-            window.location.href = "/";
-          }}>
-            <Globe /> {lang === 'es' ? "Sitio Web" : "Home Page"}
-          </DropdownMenuItem>
 
           <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => { window.location.href = "/"; }}>
+            <Globe /> {t.menu.website}
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => void openBilling()}>
             <CreditCard /> {t.auth.proSubscription}
           </DropdownMenuItem>
