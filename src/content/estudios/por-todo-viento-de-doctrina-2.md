@@ -1,17 +1,15 @@
 ---
 title: "Por todo viento de doctrina (2): Testigos de Jehová"
 date: "2026-04-03"
-updated: "2026-04-17"
+updated: "2026-12-20"
 author: "Leonardo Moreno"
 slug: "por-todo-viento-de-doctrina-2"
 redirectFrom: "/2026/04/por-todo-viento-de-doctrina-2.html"
-description: "Segunda parte del estudio de sectas: los Testigos de Jehová, un grupo que comenzó como estudio bíblico, evaluado a la luz de la doctrina y su historia."
-tags: ["Falsas Doctrinas", "Apologética", "Testigos de Jehová", "Sectas"]
+description: "Refutación bíblica de las falsas doctrinas de los Testigos de Jehová: alma, infierno, Trinidad y resurrección de Cristo, a la luz de las Escrituras."
+tags: ["Falsas Doctrinas", "Apologética", "Testigos de Jehová", "Sectas", "Trinidad"]
 ---
 
-Estimado lector,  
-  
-Esta es la parte II del estudio de [sectas](https://lvr67.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsDg0aXY3pCBxhtNxWWgZl/cenooPvb2d6H). Los Testigos de Jehová son un grupo que comenzó como estudio bíblico en Pensilvania, EEUU, en la década de 1870. Se les conoció oficialmente como "Testigos de Jehová" en 1931, haciendo uso de la predicación puerta a puerta, como parte de su sistema de salvación por obras.  
+Esta es la parte II del estudio de [sectas](/estudios/por-todo-viento-de-doctrina-1). Los Testigos de Jehová son un grupo que comenzó como estudio bíblico en Pensilvania, EEUU, en la década de 1870. Se les conoció oficialmente como "Testigos de Jehová" en 1931, haciendo uso de la predicación puerta a puerta, como parte de su sistema de salvación por obras.  
   
 Este grupo suele ubicarse en zonas peatonales transitadas, permaneciendo discretos junto a [sus exhibidores](https://lvr67.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsE8LIjySBI77xxDLLVQHp/s4BAvnoPcsfu) y esperando a que los transeúntes se acerquen. En estos estantes, presentan sus revistas, que en su mayoría tratan temas sociales y profecías sobre el fin de los tiempos.  
   
@@ -21,6 +19,8 @@ Fuentes de autoridad extrabíblicas usadas por los Testigos de Jehová:
 - Publicaciones como las revistas La Atalaya y ¡Despertad!.
 - "Estudios de las Escrituras", considerados por ellos superiores a la Biblia misma.
   
+## Falsas doctrinas fundamentales de los Testigos de Jehová
+
 Estas son las falsas doctrinas fundamentales y exclusivas de los Testigos de Jehová:  
   
 
@@ -33,12 +33,14 @@ Estas son las falsas doctrinas fundamentales y exclusivas de los Testigos de Jeh
 -   Jesucristo resucitó como espíritu, no como cuerpo.
 
   
-![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuv5lZtN96gbhNqK0K6iCJvQh-dQizM2RZJ28jWWnHgsbEDnYjCMZoT7iwu4WgB2ljJLReFU-Bo2QILeJ1Aymd8wqYoiuNVqXX8l84hHIon5KHiVvIeDmgr-hPMA3kuNLybGhy2gfMJnCwWXoR5-i4GtNhoTu-9KghORudWxlv-HTi-N3t-RVQeMCn7To/s16000/testigos-secta.jpg)  
+![Testigos de Jehová: doctrinas de una secta evaluadas a la luz de la Biblia](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjuv5lZtN96gbhNqK0K6iCJvQh-dQizM2RZJ28jWWnHgsbEDnYjCMZoT7iwu4WgB2ljJLReFU-Bo2QILeJ1Aymd8wqYoiuNVqXX8l84hHIon5KHiVvIeDmgr-hPMA3kuNLybGhy2gfMJnCwWXoR5-i4GtNhoTu-9KghORudWxlv-HTi-N3t-RVQeMCn7To/s16000/testigos-secta.jpg)  
   
   
-Si bien algunos de sus miembros tienen argumentos muy astutos que podrían sonar "bíblicos", principalmente estos se basan en mezclar dispensaciones incorrectas y alegorizar las Escrituras. Aquí tenemos las refutaciones de las doctrinas fundamentales de los testigos de Jehová:  
+Si bien algunos de sus miembros tienen argumentos muy astutos que podrían sonar "bíblicos", principalmente estos se basan en mezclar dispensaciones incorrectas y alegorizar las Escrituras. Aquí tenemos las refutaciones de las doctrinas fundamentales de los testigos de Jehová:
+
+## Refutación bíblica de las doctrinas de los Testigos de Jehová  
   
-**(1) El alma deja de existir al morir**  
+### (1) El alma deja de existir al morir  
   
 Los testigos de Jehová sostienen que el alma muere, citando Ezequiel 18:4: “El alma que pecare, esa morirá”. Interpretan esto literalmente como extinción absoluta de la persona. Sin embargo, en el Antiguo Testamento, la palabra alma/persona suele referirse a la persona completa, es decir, el cuerpo y el alma juntos (Levítico 5:2; Números 19:22; Génesis 46:26).
 
@@ -47,7 +49,7 @@ Más importante aún, el Nuevo Testamento aclara esta separación. 2 Corintios 5
   
 Esto afirma claramente que el alma se separa del cuerpo después de la muerte, lo que contradice directamente la enseñanza de los Testigos de Jehová.  
   
-**(2) El infierno es la tumba de la humanidad**  
+### (2) El infierno es la tumba de la humanidad  
   
 Los testigos de Jehová equiparan el infierno con la tumba terrenal basándose en Revelación 20:13-14, argumentando que, dado que “la muerte y el infierno dieron a los muertos”, pues deben de ser lo mismo. Sin embargo, el contexto es el juicio del Gran Trono Blanco después del milenio, un evento futuro.  
   
@@ -55,7 +57,7 @@ Además, Lucas 16:19-26 (el hombre rico y Lázaro) revela el infierno como un ve
   
 Mateo 18:8-9 advierte sobre ser arrojados al “fuego eterno”, lo cual no se explica si el infierno es la tumba a la que todos finalmente entran. El fuego eterno descrito demuestra la naturaleza atormentadora del infierno, lo que contradice la definición de los Testigos de Jehová.  
   
-**(3) Aniquilación**  
+### (3) Aniquilación  
   
 Creen que las almas no salvas son finalmente destruidas o dejan de existir. Revelación 20:15 habla de ser arrojadas al lago de fuego. Los testigos de Jehová interpretan que este fuego consume completamente las almas, aniquilándolas en su totalidad.  
   
@@ -66,7 +68,7 @@ Sin embargo, Isaías 66:24 y Revelación 14:11 describen un tormento eterno dond
 
   
   
-**(4) y (5) La naturaleza del Espíritu Santo**  
+### (4) y (5) La naturaleza del Espíritu Santo  
   
 Los testigos de Jehová enseñan que el Espíritu Santo es una “fuerza” impersonal usada por Dios, no una persona ni parte de la Trinidad. Su texto de prueba, Génesis 1:2, “y el Espíritu de Dios se movía sobre la haz de las aguas”, es insuficiente para negar su personalidad.  
   
@@ -75,11 +77,11 @@ La refutación se puede leer en Juan 14:16-17, donde Jesús habla de “otro Con
   
 1 Juan 5:7 confirma además la Trinidad: “Porque tres son los que dan testimonio en el cielo, el Padre, el Verbo, y el Espíritu Santo; y estos tres son uno”.  
   
-**(6) Jesús como ser creado**  
+### (6) Jesús como ser creado  
   
 La creencia de que Jesús fue la primera creación de Dios y no co-eterno con el Padre contradice Génesis 1:1, “En el principio creó Dios…”, que afirma la existencia eterna de Dios en las tres personas, el Padre, el Verbo, y el Espíritu Santo. Hebreos 1:8 llama explícitamente al Verbo, es decir, a Jesucristo, un Dios: “Mas al Hijo: Tu trono, oh Dios, por los siglos de los siglos”. Por lo tanto, Jesús es plenamente Dios, un ser plenamente eterno.  
   
-**(7) La resurrección de Jesús como espíritu**  
+### (7) La resurrección de Jesús como espíritu  
   
 Los testigos afirman que Jesús resucitó solo como espíritu, citando 1 Pedro 3:18. Pero el versículo completo afirma que Jesús fue “mortificado a la verdad en la carne, pero vivificado por el Espíritu”, lo que significa que el Espíritu lo vivificó, no que se convirtió en un espíritu.  
   
@@ -87,13 +89,15 @@ Lucas 24:36-39 lo aclara, Jesús se apareció corporalmente, invitando a sus dis
   
 ![](https://ci3.googleusercontent.com/meips/ADKq_NZ1dms3m_1T4PwaGdnfzy14tscxbz8QG7f4A3Xu0c4Bhx2BcWboPOBXCnB09CqP0IEO1qrqEAJHRwYeshEY0xQtDFGLynbZX9o-hPAYCdKVKK4Hq9kO1_plkExGyYIZyjcDmrgxeQLOrs5wFbSKe4P-2LM=s0-d-e1-ft#https://lvr67.img.ag.d.sendibm3.com/im/sh/Dx8BREzZJk4w.jpg?u=WtVElij8PJZGdKGnKJ0aqaeEqxgdAoFd)  
   
+## Los Testigos de Jehová y el fin de los tiempos
+
 Un punto clave de las creencias de los Testigos de Jehová es su visión sobre el fin de los tiempos. Si revisamos La Atalaya de abril de 2026, vemos que a pesar de lo que dice Revelación 19 sobre Jesús regresando con una espada, los Testigos de Jehová deciden ilustrarlo con un arco y una flecha, conectándolo con Revelación 6:2.  
   
-Aquí surge un error importante. El verdadero creyente bíblico interpreta que ese jinete del caballo blanco con un arco es, en realidad, el [Anticristo](https://lvr67.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsF30j8pEtTxSU4s6zSthx/BAQarKfw146W). Los Testigos, al no creer en un Anticristo como individuo literal, sino como un concepto que engloba a quienes se oponen a ellos, terminan identificando a ese jinete con Jesucristo.  
+Aquí surge un error importante. El verdadero creyente bíblico interpreta que ese jinete del caballo blanco con un arco es, en realidad, el [Anticristo](/estudios/preterismo-anticristo). Los Testigos, al no creer en un Anticristo como individuo literal, sino como un concepto que engloba a quienes se oponen a ellos, terminan identificando a ese jinete con Jesucristo.  
   
 Este es un ejemplo claro de cómo una interpretación adúltera sobre un solo personaje termina transformando toda su estructura profética y distanciándolos de la verdadera revelación bíblica.  
   
-Finalmente, este grupo tampoco cree en el [rapto de la Iglesia](https://lvr67.r.ag.d.sendibm3.com/mk/cl/f/sh/1t6Af4OiGsFVLRLFdFZsck8hUoRdQ1/BabrNQP8ZQtn) antes de la tribulación, ya que se atribuyen a sí mismos las profecías del pueblo judío. De ahí la falacia de que son los 144,000 testigos. Esta secta espiritualiza las promesas literales, territoriales y políticas dadas a la nación de Israel para aplicárselas erróneamente a ellos. Un error común entre otros grupos que creen en el rapto después de la tribulación.  
+Finalmente, este grupo tampoco cree en el [rapto de la Iglesia](/estudios/rapto-arrebatamiento) antes de la tribulación, ya que se atribuyen a sí mismos las profecías del pueblo judío. De ahí la falacia de que son los 144,000 testigos. Esta secta espiritualiza las promesas literales, territoriales y políticas dadas a la nación de Israel para aplicárselas erróneamente a ellos. Un error común entre otros grupos que creen en el rapto después de la tribulación.  
   
 Este fue un breve análisis de la doctrina de los Testigos de Jehová. No olvide compartir el material con sus familiares y cercanos.  
 

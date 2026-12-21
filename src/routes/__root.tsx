@@ -16,6 +16,7 @@ import { AuthProvider } from "@/components/auth/auth-provider";
 import { applyUmamiQueryOverride, umamiAllowed, umamiScriptAttributes } from "@/lib/analytics";
 import { THEME_INIT_SCRIPT } from "@/hooks/use-theme";
 import { DEFAULT_LANG, LanguageProvider, useUrlLang } from "@/i18n";
+import { NewsletterPdfModal } from "@/components/newsletter-pdf-modal";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -168,6 +169,7 @@ function RootComponent() {
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
           <Toaster />
+          <NewsletterPdfModal />
         </LanguageProvider>
       </AuthProvider>
     </QueryClientProvider>
