@@ -280,3 +280,34 @@ export function readRefFromEvent(
     ...(el.id ? { originId: el.id } : {}),
   };
 }
+/**
+ * Marks the blockquotes that quote Scripture (those containing a linked reference, e.g. the
+ * "–1 Tesalonicenses 4:16-17" attribution) with `class="scripture-quote"`, so the article styles
+ * can set them apart from other quotations (press, films, authors). Their citation is plain text:
+ * the verse is already printed, so a link or hover preview would only duplicate it. Run after
+ * annotateScriptureAnchors.
+ */
+export function markScriptureQuotes(html: string): string {
+  const stack: number[] = [];
+  const spans: Array<[number, number]> = [];
+  for (const m of html.matchAll(/<blockquote>|<\/blockquote>/g)) {
+    if (m[0] === "<blockquote>") {
+      stack.push(m.index);
+    } else {
+      const start = stack.pop();
+      if (start !== undefined && html.slice(start, m.index).includes("data-ref-book=")) {
+        spans.push([start, m.index + m[0].length]);
+      }
+    }
+  }
+  // Outermost marked blockquotes only; a nested one is covered by the span around it.
+  const outer = spans.filter(([s, e]) => !spans.some(([os, oe]) => (os < s && e <= oe) || (os <= s && e < oe)));
+  let out = html;
+  for (const [start, end] of outer.sort((a, b) => b[0] - a[0])) {
+    const inner = out
+      .slice(start + "<blockquote>".length, end)
+      .replace(/<a\s[^>]*data-ref-book=[^>]*>([^<]*)<\/a>/gi, "$1");
+    out = out.slice(0, start) + '<blockquote class="scripture-quote">' + inner + out.slice(end);
+  }
+  return out;
+}

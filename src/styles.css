@@ -63,6 +63,7 @@
   --color-verse-number: var(--verse-number);
   --font-sans: "Inter", sans-serif;
   --font-serif: "Inter", sans-serif;
+  --font-literata: "Literata", Georgia, serif;
   --shadow-float: var(--shadow-float);
   --shadow-soft: var(--shadow-soft);
 }
@@ -309,6 +310,27 @@ body[data-scroll-locked] [data-consulta-fab] {
   }
   & blockquote > * + * {
     margin-top: 0.75em;
+  }
+  /* Scripture quotations (marked at build time by markScriptureQuotes): Literata Bold. */
+  & blockquote.scripture-quote {
+    font-family: var(--font-literata);
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+  /* Dark mode hierarchy: Scripture in pure white, prose softened beneath it, headings unchanged. */
+  .dark & {
+    color: color-mix(in oklab, var(--color-foreground) 80%, var(--color-background));
+  }
+  .dark & h2,
+  .dark & h3,
+  .dark & h4 {
+    color: var(--color-foreground);
+  }
+  .dark & blockquote.scripture-quote {
+    color: #ffffff;
+  }
+  & blockquote.scripture-quote strong {
+    font-weight: 700;
   }
   & ul,
   & ol {
