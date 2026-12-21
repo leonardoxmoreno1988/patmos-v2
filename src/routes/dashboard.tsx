@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Compass, Flame, MessageSquare, ScrollText, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { LazyConsultaPatmos, preloadConsulta } from "@/components/reader/consulta-patmos-lazy";
 import { useQuery } from "@tanstack/react-query";
 import { notesCoverageQuery, type NotesCoverage } from "@/lib/bible-notes";
@@ -210,7 +211,7 @@ function Home() {
                 <li key={key}>
                   <Link
                     {...readerLinkProps(lang, slug, 1)}
-                    className="group flex h-full flex-col gap-4 rounded-xl border border-border bg-muted/70 p-4 transition-all hover:-translate-y-0.5 hover:border-foreground/25 dark:bg-card"
+                    className="group flex h-full flex-col gap-4 rounded-xl border-0 bg-muted/70 p-4 transition-all hover:-translate-y-0.5 hover:bg-muted dark:bg-card dark:hover:bg-popover"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <Icon className="h-5 w-5 text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
@@ -230,37 +231,29 @@ function Home() {
         </section>
 
         <section className="pb-24" aria-labelledby="explore-books">
-          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 id="explore-books" className="text-xl font-semibold text-foreground">{t.dashboard.exploreTitle}</h2>
-              <p className="mt-1 text-sm text-muted-foreground">{t.dashboard.exploreSubtitle}</p>
+          <Tabs value={testament} onValueChange={(value) => setTestament(value as "ot" | "nt")}>
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 id="explore-books" className="text-xl font-semibold text-foreground">{t.dashboard.exploreTitle}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{t.dashboard.exploreSubtitle}</p>
+              </div>
+              <TabsList>
+                <TabsTrigger value="ot">{t.dashboard.oldTestament}</TabsTrigger>
+                <TabsTrigger value="nt">{t.dashboard.newTestament}</TabsTrigger>
+              </TabsList>
             </div>
-            <div role="tablist" className="inline-flex rounded-lg border border-border bg-muted/70 p-0.5 dark:bg-card">
-              {(["ot", "nt"] as const).map((id) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={testament === id}
-                  onClick={() => setTestament(id)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
-                    testament === id
-                      ? "bg-background text-foreground shadow-sm dark:bg-muted"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {id === "ot" ? t.dashboard.oldTestament : t.dashboard.newTestament}
-                </button>
-              ))}
-            </div>
-          </div>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {(testament === "ot" ? OT_BOOKS : NT_BOOKS).map((book) => (
-              <li key={book.bookid}>
-                <BookCard book={book} complete={hasCompleteNotes(coverage, book)} />
-              </li>
+            {([["ot", OT_BOOKS], ["nt", NT_BOOKS]] as const).map(([id, books]) => (
+              <TabsContent key={id} value={id} className="mt-0">
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                  {books.map((book) => (
+                    <li key={book.bookid}>
+                      <BookCard book={book} complete={hasCompleteNotes(coverage, book)} />
+                    </li>
+                  ))}
+                </ul>
+              </TabsContent>
             ))}
-          </ul>
+          </Tabs>
         </section>
       </main>
       
