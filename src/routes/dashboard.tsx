@@ -139,7 +139,7 @@ function Home() {
                   <span>{dailyVerse.reference} · {dailyVerse.version}</span><ArrowUpRight aria-hidden="true" className="h-3 w-3 shrink-0 opacity-70" />
                 </a>
               </div>
-              <p className="mt-3 font-literata text-base sm:text-lg md:text-lg italic text-foreground/90 leading-relaxed md:leading-normal font-bold">
+              <p className="mt-3 font-literata text-base sm:text-lg md:max-w-prose md:text-base italic text-foreground/90 leading-relaxed md:leading-snug font-bold">
                 “{dailyVerse.text}”
               </p>
             </div>
