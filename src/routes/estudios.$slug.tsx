@@ -28,7 +28,7 @@ export const Route = createFileRoute("/estudios/$slug")({
     if (!post) return {};
     const url = `${SITE_URL}/estudios/${post.slug}`;
     return seoHead({
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description: post.description,
       canonical: url,
       ogType: "article",
@@ -48,6 +48,18 @@ export const Route = createFileRoute("/estudios/$slug")({
           publisher: ORGANIZATION,
           isPartOf: { "@id": `${SITE_URL}/#website` },
         },
+        ...(post.faq?.length
+          ? [
+              {
+                "@type": "FAQPage",
+                mainEntity: post.faq.map((item) => ({
+                  "@type": "Question",
+                  name: item.question,
+                  acceptedAnswer: { "@type": "Answer", text: item.answer },
+                })),
+              },
+            ]
+          : []),
         {
           "@type": "BreadcrumbList",
           itemListElement: [

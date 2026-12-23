@@ -249,7 +249,8 @@ const escapeAttr = (s: string) =>
 export function annotateScriptureAnchors(html: string): string {
   return html.replace(/<a(\s+)href="(\/leer\/[^"]+)"([^>]*)>([^<]*)<\/a>/gi, (full, sp, href, rest, label: string) => {
     if (/\bdata-ref-book=/.test(rest)) return full;
-    const m = /^\/leer\/([^/#]+)\/(\d+)(?:#verse-(\d+))?$/.exec(href);
+    // Only links to a verse get the preview; chapter-level links are plain navigation.
+    const m = /^\/leer\/([^/#]+)\/(\d+)#verse-(\d+)$/.exec(href);
     if (!m) return full;
     const book = bookFromSlug(m[1]!);
     if (!book) return full;

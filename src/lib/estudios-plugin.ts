@@ -2,7 +2,7 @@ import { Marked, type Tokens } from "marked";
 import type { Plugin } from "vite";
 
 import { ESTUDIOS_DIR, estudioFiles, readEstudioFile } from "./estudios-build.ts";
-import { HOUSE_AUTHOR, normalizeSearch, type Estudio, type EstudioSummary } from "./estudios.ts";
+import { HOUSE_AUTHOR, normalizeSearch, type Estudio, type EstudioFaq, type EstudioSummary } from "./estudios.ts";
 import { buildRedirects } from "./redirects-build.ts";
 import { annotateScriptureAnchors, linkifyScriptureMarkdown, markScriptureQuotes } from "./scripture-refs.ts";
 import { SITE_URL } from "./seo.ts";
@@ -53,6 +53,35 @@ const plainText = (html: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
+const decodeEntities = (text: string) =>
+  text
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+
+const htmlToText = (html: string) =>
+  decodeEntities(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").replace(/\s+([.,;:!?»)])/g, "$1").replace(/([¿¡«(])\s+/g, "$1").trim();
+
+/**
+ * Questions and answers from the post's "Preguntas frecuentes…" section: an H2 with that title, then
+ * an H3 per question followed by its answer. Built from the rendered HTML so the structured data
+ * says exactly what the page shows.
+ */
+function extractFaq(html: string): EstudioFaq[] {
+  const section = /<h2[^>]*>\s*Preguntas frecuentes[^<]*<\/h2>([\s\S]*?)(?=<h2[\s>]|$)/i.exec(html)?.[1];
+  if (!section) return [];
+  const faq: EstudioFaq[] = [];
+  for (const m of section.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3[\s>]|$)/gi)) {
+    const question = htmlToText(m[1] ?? "");
+    const answer = htmlToText(m[2] ?? "");
+    if (question && answer) faq.push({ question, answer });
+  }
+  return faq;
+}
+
 function createRenderer(redirects: Record<string, string>) {
   const marked = new Marked({ gfm: true, async: false });
   marked.use({
@@ -87,6 +116,7 @@ function compile(
   const html = markScriptureQuotes(annotateScriptureAnchors(render(linkifyScriptureMarkdown(body))));
   const text = plainText(html);
   const image = /<img src="([^"]+)"/.exec(html)?.[1]?.replace(/&amp;/g, "&");
+  const faq = extractFaq(html);
   const post: Estudio = {
     slug: meta.slug,
     title: meta.title,
@@ -98,12 +128,14 @@ function compile(
     tags: meta.tags,
     html,
     ...(meta.comicPdf ? { comicPdf: meta.comicPdf } : {}),
+    ...(meta.seoTitle ? { seoTitle: meta.seoTitle } : {}),
+    ...(faq.length ? { faq } : {}),
     ...(image ? { image } : {}),
   };
   return { post, text };
 }
 
-const summary = ({ html: _html, ...rest }: Estudio): EstudioSummary => rest;
+const summary = ({ html: _html, faq: _faq, seoTitle: _seoTitle, ...rest }: Estudio): EstudioSummary => rest;
 
 /**
  * Compiles src/content/estudios/*.md at build time, so no Markdown parser ships to the browser:

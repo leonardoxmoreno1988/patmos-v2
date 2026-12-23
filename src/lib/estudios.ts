@@ -18,6 +18,15 @@ export interface Estudio extends EstudioSummary {
   html: string;
   /** Comic PDF under /resources/, rendered inline by the study page. */
   comicPdf?: string;
+  /** <title> for search results when it differs from the H1 (`title`). */
+  seoTitle?: string;
+  /** Questions and answers of the post's "Preguntas frecuentes" section, for FAQPage structured data. */
+  faq?: EstudioFaq[];
+}
+
+export interface EstudioFaq {
+  question: string;
+  answer: string;
 }
 
 /** Author of every post without a guest byline; cards only name guest authors. */

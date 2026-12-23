@@ -13,6 +13,8 @@ export interface EstudioMeta {
   /** Public path of a comic PDF shown inline and as a download, e.g. "/resources/1-….pdf". */
   comicPdf?: string;
   description: string;
+  /** Optional <title> for search results when it should differ from the on-page H1 (`title`). */
+  seoTitle?: string;
   /** Categories shown as filter chips on /estudios. */
   tags: string[];
 }
@@ -61,6 +63,7 @@ export function readEstudioFile(file: string): { meta: EstudioMeta; body: string
     ["slug", "title", "date", "updated", "author", "redirectFrom"] as const
   ).map(string);
   const description = string("description") ?? "";
+  const seoTitle = string("seoTitle");
   const tags = fields["tags"] ?? [];
   if (!Array.isArray(tags)) throw new Error(`${name}: "tags" must be a list, e.g. ["Apologética"]`);
   if (!slug || !title || !date) throw new Error(`${name}: frontmatter needs slug, title and date`);
@@ -75,6 +78,7 @@ export function readEstudioFile(file: string): { meta: EstudioMeta; body: string
     ...(author ? { author } : {}),
     ...(redirectFrom ? { redirectFrom } : {}),
     ...(comicPdf ? { comicPdf } : {}),
+    ...(seoTitle ? { seoTitle } : {}),
   };
   return { meta, body };
 }

@@ -299,13 +299,26 @@ body[data-scroll-locked] [data-consulta-fab] {
   & a:hover {
     text-decoration-color: currentColor;
   }
+  /* One link style for every link in an article (scripture references, studies, redirects). */
+  & a {
+    color: var(--color-foreground);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .dark & a {
+    color: #ffffff;
+  }
   & strong {
     font-weight: 600;
   }
+  /* Other quotations (press, films, authors): Literata Regular italic in the reading ink, with a
+     subtle accent bar. Scripture quotes below are bold and brighter, so the two stay distinct. */
   & blockquote {
-    border-left: 3px solid var(--color-border);
+    border-left: 3px solid color-mix(in oklab, var(--color-foreground) 30%, transparent);
     padding-left: 1em;
-    color: var(--color-muted-foreground);
+    color: var(--color-foreground);
+    font-family: var(--font-literata);
+    font-weight: 400;
     font-style: italic;
   }
   & blockquote > * + * {
