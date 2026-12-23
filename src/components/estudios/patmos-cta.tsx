@@ -23,7 +23,7 @@ export function PatmosCta({
 }: PatmosCtaProps) {
   const { lang } = useI18n();
   return (
-    <aside className="rounded-xl border border-border bg-muted/40 px-5 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-7">
+    <aside className="rounded-xl bg-muted/40 px-5 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:px-7">
       <div className="flex min-w-0 items-center gap-4 sm:gap-5">
         {showIcon ? (
           <img

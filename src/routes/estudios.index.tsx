@@ -252,7 +252,7 @@ function FeaturedEstudio({ post }: { post: EstudioSummary }) {
     <Link
       to="/estudios/$slug"
       params={{ slug: post.slug }}
-      className="group grid overflow-hidden rounded-xl border border-border transition-colors hover:border-foreground/25 md:grid-cols-2"
+      className="group grid overflow-hidden rounded-xl border-0 bg-muted/40 transition-colors hover:bg-muted/60 md:grid-cols-2"
     >
       {post.image ? (
         // The wrapper stretches to the row height on md+; the image fills it absolutely so its

@@ -86,7 +86,7 @@ export function AuthorBio() {
 /** Author bio shown at the end of house-authored studies. Guest posts do not render it. */
 export function AuthorBox() {
   return (
-    <aside className="mt-8 rounded-xl border border-border bg-muted/40 px-5 py-6 sm:px-7 md:p-8">
+    <aside className="mt-8 rounded-xl bg-muted/40 px-5 py-6 sm:px-7 md:p-8">
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:gap-6">
         <img
           src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqEX3Ykv5bd2B31M5dsKH5XWIUaYIPcsbeeKKcsx-RgA1R4aSjK6y5SOxXeWW_XVmh0EmvyfSdNPW2I0eNf_C6s3vzVwMoFD2wV_M9EMtHPzM0MRRByfkblJaV_jCyRp2E9HFRwGBwEJZhUSpTdvsHbgeQkN7KOKexKuoUz_KKD678KOH5ZavnrWvSGUk/s1600/me-rp.png"
