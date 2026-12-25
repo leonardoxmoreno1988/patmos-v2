@@ -63,9 +63,10 @@ function VerseText({
     }`}
    >
 
-   <sup className="mr-1 inline-block select-none text-xs font-medium text-verse-number">
+   <sup className="inline-block select-none text-xs font-medium text-verse-number">
     {verse.verse}
    </sup>
+   {" "}
    {hasNote ? (
     <button
      type="button"
@@ -351,7 +352,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    onVerseClick={scrollToVerse}
   />
  ) : (
-  <p className="text-sm text-muted-foreground">{t.reader.noNotes}</p>
+  <p data-nosnippet className="text-sm text-muted-foreground">{t.reader.noNotes}</p>
  );
  const goTo = (nextBook: number, nextChapter: number) => {
   const target = BOOKS.find((b) => b.bookid === nextBook);
@@ -435,7 +436,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    <SiteHeader />
 
 
-   <div className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]">
+   <div data-nosnippet className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]">
     <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 sm:flex-nowrap sm:gap-4">
      <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
       <div className="flex items-center gap-3 sm:gap-4">
@@ -526,6 +527,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
       <div
        ref={tabBarRef}
+       data-nosnippet
        className="sticky top-0 z-20 -mx-4 mb-5 flex gap-6 border-b border-black/10 bg-background/95 px-4 backdrop-blur-sm dark:border-white/10 lg:hidden"
       >
        {(["text", "notes"] as const).map((tab) => (
@@ -657,7 +659,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     )}
    </main>
 
-   <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6">
+   <div data-nosnippet className="w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6">
     <EtsyArtCarousel />
    </div>
 

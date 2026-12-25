@@ -45,6 +45,31 @@ export const readerHeaders = ({ libro, cap }: ReaderParams) => {
   return { ...PUBLIC_PAGE_HEADERS, "Vercel-Cache-Tag": notesCacheTag(BOOKS[bookid - 1]!.code, chapter) };
 };
 
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+
+/**
+ * Plain-text meta description from a chapter's notes: tags, markdown marks, verse-range labels such
+ * as "[1-11]", and parenthetical scripture citations are dropped; cut on a word boundary with "…".
+ */
+export function noteExcerpt(notes: { body_html: string }[], max = 155): string {
+  for (const note of notes) {
+    const text = note.body_html
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&(#\d+|[a-z]+);/gi, (m, e: string) => (e.startsWith("#") ? String.fromCodePoint(Number(e.slice(1))) : (ENTITIES[e.toLowerCase()] ?? m)))
+      .replace(/\[[^\]]*\]/g, " ")
+      .replace(/\(\s*(?:[1-3]\s*)?[\p{L}.]+\s+\d+(?:\s*[:.,;–-]\s*\d+)*[^)]*\)/gu, " ")
+      .replace(/[*_`#>]+/g, "")
+      .replace(/\s+([,.;:!?])/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (text.length < 40) continue;
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max - 1);
+    return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), 0)).trimEnd().replace(/[,;:.\-–—]$/, "")}…`;
+  }
+  return "";
+}
+
 /**
  * Title, description, canonical, and hreflang for a chapter. Spanish and English each point to
  * their own URL, and to the other language's URL; x-default is the Spanish page.
@@ -53,22 +78,22 @@ export function readerHead(lang: SlugLang, bookid: number, chapter: number, note
   const info = BOOKS[bookid - 1]!;
   const book = bookName(info, lang);
   const en = lang === "en";
-  // Chapters with published commentary advertise it; the rest are positioned as the plain text plus tools.
+  // Chapters with published notes say so; the rest honestly describe the plain text. Titles stay under
+  // 60 characters and already carry the brand, so brandTitle() leaves them alone.
   const hasNotes = Boolean(notes?.length);
-  const description = hasNotes
-    ? en
-      ? `Read ${book} ${chapter} in the King James Version with verse-by-verse Bible commentary, study notes, typology, and cross-references on Patmos.`
-      : `Lee ${book} ${chapter} en la Reina Valera 1865 con comentario bíblico versículo a versículo, notas de estudio, tipología y referencias cruzadas en Patmos.`
-    : en
-      ? `Read ${book} ${chapter} in the King James Version alongside RV1865 and Bible study tools on Patmos.`
-      : `Lee ${book} ${chapter} en la Reina Valera 1865 en paralelo con la KJV y herramientas de estudio bíblico en Patmos.`;
   const title = hasNotes
     ? en
-      ? `${book} ${chapter} KJV — Bible Commentary & Study Notes | Patmos`
-      : `${book} ${chapter} RV1865 — Comentario Bíblico y Notas de Estudio | Patmos`
+      ? `${book} ${chapter} (KJV): Text & Study Notes | Patmos`
+      : `${book} ${chapter} (RV1865): texto y notas | Patmos`
     : en
-      ? `${book} ${chapter} — King James Version | Patmos Study Bible`
-      : `${book} ${chapter} — Reina Valera 1865 | Biblia de Estudio Patmos`;
+      ? `${book} ${chapter} (KJV) — Bible Text | Patmos`
+      : `${book} ${chapter} (RV1865) — Texto bíblico | Patmos`;
+  const noteText = hasNotes ? noteExcerpt(notes ?? [], 155) : "";
+  const description = noteText
+    ? noteText
+    : en
+      ? `Read ${book} ${chapter} in the King James Version (KJV): the full Bible text of the chapter, with search and cross-chapter navigation on Patmos.`
+      : `Lee ${book} ${chapter} en la Reina Valera 1865 (RV1865): el texto bíblico completo del capítulo, con búsqueda y navegación entre capítulos en Patmos.`;
   const alternates = {
     es: `${SITE_URL}${readerPath("es", bookid, chapter)}`,
     en: `${SITE_URL}${readerPath("en", bookid, chapter)}`,

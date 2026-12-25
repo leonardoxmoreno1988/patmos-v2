@@ -100,7 +100,7 @@ const localizeReference = (reference: string, lang: Lang) => {
 export function EtsyArtCarousel() {
   const { t, lang } = useI18n();
   return (
-    <section aria-label={t.etsy.region} className="mt-0">
+    <section aria-label={t.etsy.region} data-nosnippet className="mt-0">
       <h2 className="mb-5 text-xs uppercase tracking-wider text-muted-foreground/70">
         {t.etsy.heading}
       </h2>

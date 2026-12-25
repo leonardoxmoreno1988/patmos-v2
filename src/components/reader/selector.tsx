@@ -134,6 +134,7 @@ export function Selector({
           <span className="hidden text-xs font-normal uppercase tracking-wide text-muted-foreground sm:inline">
             {label}
           </span>
+          {" "}
           <span className="truncate">{current?.label ?? "—"}</span>
           <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
         </button>
