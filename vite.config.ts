@@ -4,6 +4,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
+import { offlineShellPlugin } from "./src/lib/offline-shell-build.ts";
 import { estudiosPlugin } from "./src/lib/estudios-plugin.ts";
 import { redirectsPlugin } from "./src/lib/redirects-build.ts";
 import { sitemapPlugin } from "./src/lib/sitemap-build.ts";
@@ -15,7 +16,7 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
-  plugins: [sitemapPlugin(), redirectsPlugin(), estudiosPlugin(), tanstackStart(), viteReact(), tsconfigPaths(), tailwindcss()],
+  plugins: [sitemapPlugin(), redirectsPlugin(), estudiosPlugin(), tanstackStart(), offlineShellPlugin(), viteReact(), tsconfigPaths(), tailwindcss()],
   test: {
     projects: [{
       extends: true,

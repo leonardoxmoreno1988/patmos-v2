@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuscarRouteImport } from './routes/buscar'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
+import { Route as OfflineShellRouteImport } from './routes/offline-shell'
 import { Route as AdminNotasRouteImport } from './routes/admin.notas'
 import { Route as ApiBillingRouteImport } from './routes/api/billing'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
@@ -49,6 +50,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const NewsletterRoute = NewsletterRouteImport.update({
   id: '/newsletter',
   path: '/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OfflineShellRoute = OfflineShellRouteImport.update({
+  id: '/offline-shell',
+  path: '/offline-shell',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminNotasRoute = AdminNotasRouteImport.update({
@@ -144,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/buscar': typeof BuscarRoute
   '/dashboard': typeof DashboardRoute
   '/newsletter': typeof NewsletterRoute
+  '/offline-shell': typeof OfflineShellRoute
   '/admin/notas': typeof AdminNotasRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/chat': typeof ApiChatRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/buscar': typeof BuscarRoute
   '/dashboard': typeof DashboardRoute
   '/newsletter': typeof NewsletterRoute
+  '/offline-shell': typeof OfflineShellRoute
   '/admin/notas': typeof AdminNotasRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/chat': typeof ApiChatRoute
@@ -191,6 +199,7 @@ export interface FileRoutesById {
   '/buscar': typeof BuscarRoute
   '/dashboard': typeof DashboardRoute
   '/newsletter': typeof NewsletterRoute
+  '/offline-shell': typeof OfflineShellRoute
   '/admin/notas': typeof AdminNotasRoute
   '/api/billing': typeof ApiBillingRoute
   '/api/chat': typeof ApiChatRoute
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/dashboard'
     | '/newsletter'
+    | '/offline-shell'
     | '/admin/notas'
     | '/api/billing'
     | '/api/chat'
@@ -239,6 +249,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/dashboard'
     | '/newsletter'
+    | '/offline-shell'
     | '/admin/notas'
     | '/api/billing'
     | '/api/chat'
@@ -262,6 +273,7 @@ export interface FileRouteTypes {
     | '/buscar'
     | '/dashboard'
     | '/newsletter'
+    | '/offline-shell'
     | '/admin/notas'
     | '/api/billing'
     | '/api/chat'
@@ -286,6 +298,7 @@ export interface RootRouteChildren {
   BuscarRoute: typeof BuscarRoute
   DashboardRoute: typeof DashboardRoute
   NewsletterRoute: typeof NewsletterRoute
+  OfflineShellRoute: typeof OfflineShellRoute
   AdminNotasRoute: typeof AdminNotasRoute
   ApiBillingRoute: typeof ApiBillingRoute
   ApiChatRoute: typeof ApiChatRoute
@@ -333,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/newsletter'
       fullPath: '/newsletter'
       preLoaderRoute: typeof NewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offline-shell': {
+      id: '/offline-shell'
+      path: '/offline-shell'
+      fullPath: '/offline-shell'
+      preLoaderRoute: typeof OfflineShellRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/notas': {
@@ -462,6 +482,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuscarRoute: BuscarRoute,
   DashboardRoute: DashboardRoute,
   NewsletterRoute: NewsletterRoute,
+  OfflineShellRoute: OfflineShellRoute,
   AdminNotasRoute: AdminNotasRoute,
   ApiBillingRoute: ApiBillingRoute,
   ApiChatRoute: ApiChatRoute,

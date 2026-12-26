@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Download, WifiOff } from "lucide-react";
 
@@ -14,6 +14,7 @@ import {
   offlineSupported,
   subscribeDownloads,
 } from "@/lib/offline-books";
+import { syncOfflineShell } from "@/lib/offline-shell";
 import { getBookVersion, getReaderChapter } from "@/lib/reader-chapter";
 
 const ACTION = "cursor-pointer underline-offset-4 transition-colors hover:text-foreground hover:underline";
@@ -55,6 +56,10 @@ export function OfflineBookControl({
     staleTime: 60 * 60 * 1000,
     retry: false,
   });
+  const hasBook = book !== null;
+  useEffect(() => {
+    void syncOfflineShell(hasBook);
+  }, [hasBook]);
   const outdated = book !== null && version.data !== undefined && !isBookUpToDate(book, version.data);
 
   const refreshSaved = () => queryClient.invalidateQueries({ queryKey: ["offline-book", lang, bookid] });

@@ -43,6 +43,14 @@ export const getBookVersion = createServerFn({ method: "GET" })
     return loadBookVersion(data.bookid, data.lang);
   });
 
+const SLOW_REQUEST_MS = 4000;
+
+/** Resolves with the saved copy once a request has taken too long; never settles without one. */
+const whenSlow = (saved: () => Promise<ReaderChapter | null>) =>
+  new Promise<ReaderChapter>((resolve) => {
+    setTimeout(() => void saved().then((copy) => copy && resolve(copy)), SLOW_REQUEST_MS);
+  });
+
 /**
  * The server's chapter, falling back to the saved copy when offline, when the request fails, or
  * when it arrives without notes. Without a saved copy it behaves like the server call alone.
@@ -57,7 +65,8 @@ async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang): 
     if (copy) return copy;
   }
   try {
-    const fresh = await getReaderChapter({ data: { bookid, chapter, lang } });
+    const request = getReaderChapter({ data: { bookid, chapter, lang } });
+    const fresh = typeof window === "undefined" ? await request : await Promise.race([request, whenSlow(saved)]);
     return fresh.notes === null ? ((await saved()) ?? fresh) : fresh;
   } catch (error) {
     const copy = await saved();
