@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { applyUmamiQueryOverride, umamiAllowed, umamiScriptAttributes } from "@/lib/analytics";
 import { THEME_INIT_SCRIPT } from "@/hooks/use-theme";
+import { READER_SCALE_INIT_SCRIPT } from "@/hooks/use-reader-scale";
 import { DEFAULT_LANG, LanguageProvider, useUrlLang } from "@/i18n";
 import { NewsletterPdfModal } from "@/components/newsletter-pdf-modal";
 import { Toaster } from "@/components/ui/sonner";
@@ -127,6 +128,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={lang} suppressHydrationWarning>
       <head>
         <ScriptOnce>{THEME_INIT_SCRIPT}</ScriptOnce>
+        <ScriptOnce>{READER_SCALE_INIT_SCRIPT}</ScriptOnce>
         <HeadContent />
       </head>
       <body>

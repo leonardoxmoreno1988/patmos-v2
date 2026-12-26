@@ -88,7 +88,7 @@ export function OfflineBookControl({
 
   // Takes the free end of the toolbar row, or its own line when the row is full.
   return (
-    <div className="ml-auto flex min-w-0 flex-col items-end text-right text-xs text-muted-foreground" aria-live="polite">
+    <div className="ml-auto flex min-w-0 max-sm:flex-1 max-sm:basis-0 flex-col items-end text-right text-xs text-muted-foreground" aria-live="polite">
       {servedOffline || !online ? (
         <p className="text-balance text-foreground">
           <WifiOff className="mr-1.5 inline-block h-3.5 w-3.5 align-[-3px]" aria-hidden="true" />

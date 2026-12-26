@@ -52,6 +52,10 @@ export const en: Dictionary = {
     booksCta: "Books & Publications",
   },
   reader: {
+    textSize: "Text size",
+    textSmaller: "Smaller text",
+    textLarger: "Larger text",
+    textReset: "Reset text size",
     book: "Book",
     chapter: "Chapter",
     back: "Back",

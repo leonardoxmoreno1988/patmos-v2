@@ -94,7 +94,7 @@ export function StudyNoteCard({
 
   return (
     <>
-      <div className="study-note space-y-3 text-base leading-relaxed text-[#000f37] dark:text-foreground/80">
+      <div className="study-note reader-scaled space-y-3 [--reader-base:1rem] text-[#000f37] dark:text-foreground/80">
         {notes.map((note) => {
           const label = noteLabel(note);
           const verse = note.verse_start;

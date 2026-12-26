@@ -21,6 +21,8 @@ import { readerChapterQuery, type ReaderChapter } from "@/lib/reader-chapter";
 import { useI18n } from "@/i18n";
 import { OfflineBookControl } from "@/components/reader/offline-book-control";
 import { useOnline } from "@/hooks/use-online";
+import { useReaderScale } from "@/hooks/use-reader-scale";
+import { FontSizeControl } from "@/components/reader/font-size-control";
 import { toast } from "sonner";
 import { plainText } from "@/lib/seo";
 import { recordReadChapter } from "@/lib/reading-progress";
@@ -57,7 +59,7 @@ function VerseText({
    <span
     id={`verse-${verse.verse}`}
     onClick={onSelect}
-    className={`-mx-3 block scroll-mt-44 cursor-pointer select-text rounded-lg px-3 py-1.5 text-[18px] sm:text-[19px] leading-relaxed text-foreground transition-colors duration-150 ${
+    className={`-mx-3 block scroll-mt-44 cursor-pointer select-text rounded-lg px-3 py-1.5 reader-scaled [--reader-base:18px] sm:[--reader-base:19px] text-foreground transition-colors duration-150 ${
      highlightClass || selected
       ? ""
       : "hover:bg-foreground/[0.04]"
@@ -66,7 +68,7 @@ function VerseText({
     }`}
    >
 
-   <sup className="inline-block select-none text-xs font-medium text-verse-number">
+   <sup className="inline-block select-none text-[length:calc(0.75rem*var(--patmos-reader-scale,1))] leading-[1.333333] font-medium text-verse-number">
     {verse.verse}
    </sup>
    {" "}
@@ -168,6 +170,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
  const book = BOOKS[bookId - 1]!;
  const chapter = cap;
   const { t } = useI18n();
+  const readerScale = useReaderScale();
   // Text and notes come from the loader (server-rendered); the router keeps the previous page on
   // screen until the next chapter's loader resolves.
   const verses = page.verses;
@@ -250,7 +253,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       observer?.disconnect();
       window.removeEventListener("resize", updateCanScrollDown);
     };
-  }, [bookId, chapter, page.notes, userId]);
+  }, [bookId, chapter, page.notes, userId, readerScale]);
   const openAuth = (tab: "signin" | "signup", context?: string) => {
     setAuthTab(tab);
     setAuthContext(context);
@@ -520,6 +523,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        {t.reader.back}
       </button>
      ) : null}
+
+     <FontSizeControl />
 
      {/* Beside the book selector, not the chapter heading: it saves the whole book. */}
      <OfflineBookControl

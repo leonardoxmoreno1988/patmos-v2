@@ -51,6 +51,10 @@ export const es = {
     booksCta: "Libros y Publicaciones",
   },
   reader: {
+    textSize: "Tamaño del texto",
+    textSmaller: "Reducir el texto",
+    textLarger: "Agrandar el texto",
+    textReset: "Restablecer el tamaño del texto",
     book: "Libro",
     chapter: "Capítulo",
     back: "Volver",
