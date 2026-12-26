@@ -136,9 +136,9 @@ function renderEstudioNodes(
 
     const props: Record<string, unknown> = { key };
     const className = attr(el, "class");
-    if (className) props.className = className;
+    if (className) props["className"] = className;
     const id = attr(el, "id");
-    if (id) props.id = id;
+    if (id) props["id"] = id;
 
     return createElement(tag, props, renderEstudioNodes(el.childNodes, renderRef, key));
   });

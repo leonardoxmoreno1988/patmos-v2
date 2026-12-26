@@ -9,6 +9,7 @@ type User = {
 };
 
 export const Route = createFileRoute('/')({
+  staticData: { sitemap: false },
   component: () => <Page />,
 });
 
