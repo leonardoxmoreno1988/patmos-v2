@@ -72,9 +72,9 @@ export const en: Dictionary = {
     clearSearch: "Clear search",
   },
   offline: {
-    save: "Save offline",
+    save: (book: string) => `Save ${book} offline`,
     progress: (done: number, total: number) => `Downloading ${done}/${total} chapters`,
-    saved: "Saved offline",
+    saved: "Book saved",
     remove: "Remove",
     removeLabel: "Remove this book's offline copy",
     cancel: "Cancel",

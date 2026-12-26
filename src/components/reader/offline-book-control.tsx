@@ -17,7 +17,7 @@ import {
 import { syncOfflineShell } from "@/lib/offline-shell";
 import { getBookVersion, getReaderChapter } from "@/lib/reader-chapter";
 
-const ACTION = "cursor-pointer underline-offset-4 transition-colors hover:text-foreground hover:underline";
+const ACTION = "cursor-pointer py-1 underline-offset-4 transition-colors hover:text-foreground hover:underline";
 
 const formatBytes = (bytes: number) =>
   bytes < 1_000_000 ? `${Math.max(1, Math.round(bytes / 1000))} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;
@@ -25,10 +25,13 @@ const formatBytes = (bytes: number) =>
 /** "Save offline" for the current book and translation, plus the offline notice. */
 export function OfflineBookControl({
   bookid,
+  bookLabel,
   lang,
   servedOffline,
 }: {
   bookid: number;
+  /** Book name in the UI language, so the action reads as saving the whole book. */
+  bookLabel: string;
   lang: Lang;
   /** The chapter on screen came from the saved copy. */
   servedOffline: boolean;
@@ -83,19 +86,18 @@ export function OfflineBookControl({
   // Nothing to offer before storage has answered, or where the browser has none.
   if (!offlineSupported() || saved.isPending) return null;
 
+  // Takes the free end of the toolbar row, or its own line when the row is full.
   return (
-    <div data-nosnippet className="mb-4 space-y-1.5 text-xs text-muted-foreground" aria-live="polite">
+    <div className="ml-auto flex min-w-0 flex-col items-end text-right text-xs text-muted-foreground" aria-live="polite">
       {servedOffline || !online ? (
-        <p className="flex items-start gap-1.5 text-foreground">
-          <WifiOff className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>
-            {servedOffline ? t.offline.reading : t.offline.offline}
-            <span className="text-muted-foreground"> · {t.offline.ai}</span>
-          </span>
+        <p className="text-balance text-foreground">
+          <WifiOff className="mr-1.5 inline-block h-3.5 w-3.5 align-[-3px]" aria-hidden="true" />
+          {servedOffline ? t.offline.reading : t.offline.offline}
+          <span className="text-muted-foreground"> · {t.offline.ai}</span>
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div className="flex flex-wrap items-center justify-end gap-x-4">
         {download?.status === "downloading" ? (
           <>
             <span role="status" className="tabular-nums">
@@ -123,13 +125,13 @@ export function OfflineBookControl({
         ) : online ? (
           <button type="button" onClick={() => void save()} className={`${ACTION} inline-flex items-center gap-1.5`}>
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            {download?.status === "error" ? t.offline.retry : t.offline.save}
+            {download?.status === "error" ? t.offline.retry : t.offline.save(bookLabel)}
           </button>
         ) : null}
       </div>
 
       {download?.status === "error" ? (
-        <p role="alert" className="text-destructive">
+        <p role="alert" className="max-w-sm text-destructive">
           {t.offline[download.reason]}
         </p>
       ) : null}

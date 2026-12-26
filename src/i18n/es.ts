@@ -71,9 +71,9 @@ export const es = {
     clearSearch: "Borrar búsqueda",
   },
   offline: {
-    save: "Guardar sin conexión",
+    save: (book: string) => `Guardar ${book} sin conexión`,
     progress: (done: number, total: number) => `Descargando ${done}/${total} capítulos`,
-    saved: "Guardado sin conexión",
+    saved: "Libro guardado",
     remove: "Eliminar",
     removeLabel: "Eliminar la copia sin conexión de este libro",
     cancel: "Cancelar",
