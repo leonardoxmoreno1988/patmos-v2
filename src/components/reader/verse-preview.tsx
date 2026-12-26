@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-import { BOOKS, bookQuery, localizeBookName } from "@/lib/bible";
+import { BOOKS, bookQuery, fetchBook, localizeBookName } from "@/lib/bible";
+import { readOfflineBook } from "@/lib/offline-books";
 import type { ScriptureRef } from "@/lib/scripture-refs";
 import { useI18n, type Lang } from "@/i18n";
 
@@ -27,7 +28,18 @@ export function useVerseText(ref: ScriptureRef | null, langOverride?: Lang) {
   const bookid = ref ? (BOOKS.find((b) => b.name === ref.book)?.bookid ?? 0) : 0;
   const { t, lang: i18nLang } = useI18n();
   const lang = langOverride ?? i18nLang;
-  const query = useQuery({ ...bookQuery(bookid, lang), enabled: bookid > 0 });
+  const query = useQuery({
+    ...bookQuery(bookid, lang),
+    // Offline (or on a failed request) a saved book still answers.
+    queryFn: () =>
+      fetchBook(bookid, lang).catch(async (error: unknown) => {
+        const saved = await readOfflineBook(lang, bookid);
+        if (saved) return saved;
+        throw error;
+      }),
+    networkMode: "always",
+    enabled: bookid > 0,
+  });
   const chapter = query.data?.find((c) => c.chapter === ref?.chapter);
   const from = ref?.verse ?? 0;
   const to = ref?.verseEnd ?? from;

@@ -3,6 +3,7 @@ import { createServerFn } from "@tanstack/react-start";
 import type { Lang } from "@/i18n";
 import type { Verse } from "@/lib/bible";
 import type { BibleNote } from "@/lib/bible-notes";
+import { readOfflineChapter } from "@/lib/offline-books";
 
 /** A study note's body as plain data: built on the server, rendered by React on both sides. */
 export type NoteNode =
@@ -19,6 +20,8 @@ export interface ReaderChapter {
   verses: Verse[];
   /** null when the notes could not be loaded; the page still shows the text. */
   notes: StudyNote[] | null;
+  /** Set on the client when this chapter came from the saved offline copy. */
+  offline?: boolean;
 }
 
 /**
@@ -32,10 +35,43 @@ export const getReaderChapter = createServerFn({ method: "GET" })
     return loadReaderChapter(data.bookid, data.chapter, data.lang);
   });
 
+/** Content hash of a whole book (text and notes), to tell whether a saved copy is current. */
+export const getBookVersion = createServerFn({ method: "GET" })
+  .inputValidator((input: { bookid: number; lang: Lang }) => input)
+  .handler(async ({ data }): Promise<string> => {
+    const { loadBookVersion } = await import("./reader-chapter.server");
+    return loadBookVersion(data.bookid, data.lang);
+  });
+
+/**
+ * The server's chapter, falling back to the saved copy when offline, when the request fails, or
+ * when it arrives without notes. Without a saved copy it behaves like the server call alone.
+ */
+async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang): Promise<ReaderChapter> {
+  const saved = async () => {
+    const copy = await readOfflineChapter(lang, bookid, chapter);
+    return copy ? { ...copy, offline: true } : null;
+  };
+  if (typeof window !== "undefined" && !navigator.onLine) {
+    const copy = await saved();
+    if (copy) return copy;
+  }
+  try {
+    const fresh = await getReaderChapter({ data: { bookid, chapter, lang } });
+    return fresh.notes === null ? ((await saved()) ?? fresh) : fresh;
+  } catch (error) {
+    const copy = await saved();
+    if (copy) return copy;
+    throw error;
+  }
+}
+
 export const readerChapterQuery = (bookid: number, chapter: number, lang: Lang) => ({
   queryKey: ["reader-chapter", lang, bookid, chapter] as const,
-  queryFn: () => getReaderChapter({ data: { bookid, chapter, lang } }),
-  // Same session-long caching as the notes query it replaces.
-  staleTime: Infinity,
+  queryFn: () => fetchReaderChapter(bookid, chapter, lang),
+  // Run even when the browser reports offline, so the saved copy can answer.
+  networkMode: "always" as const,
+  // Same session-long caching as the notes query it replaces; a saved copy is refetched next time.
+  staleTime: (query: { state: { data: ReaderChapter | undefined } }) => (query.state.data?.offline ? 0 : Infinity),
   gcTime: Infinity,
 });

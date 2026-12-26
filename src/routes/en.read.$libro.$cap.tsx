@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
+import { ReaderError } from "@/components/reader/reader-error";
 import { ReaderPage } from "@/components/reader/reader-page";
 import { bookSlug } from "@/lib/bible-slugs";
 import { isCanonicalSlug, loadReaderPage, readerHead, readerHeaders, resolveReaderParams } from "@/lib/reader-route";
@@ -22,6 +23,9 @@ export const Route = createFileRoute("/en/read/$libro/$cap")({
   const { bookid, chapter } = resolveReaderParams(params);
   return readerHead("en", bookid, chapter, loaderData?.notes);
  },
+ // Keep the error screen out of its own chunk: offline, that chunk could not be fetched.
+  codeSplitGroupings: [["component"]],
+  errorComponent: ReaderError,
  component: EnglishReader,
 });
 

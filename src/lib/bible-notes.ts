@@ -23,6 +23,8 @@ export const notesCacheTag = (bookUsfm: string, chapter: number) => `notes-${boo
 
 const COLUMNS = "id, verse_anchor, verse_start, verse_end, kind, position, body_html";
 
+const PAGE_SIZE = 1000;
+
 /** Sections of one chapter's note in reading order; empty when the chapter has no note in `lang`. */
 export async function fetchChapterNotes(bookUsfm: string, chapter: number, lang: Lang): Promise<BibleNote[]> {
   const { data, error } = await supabase
@@ -34,6 +36,25 @@ export async function fetchChapterNotes(bookUsfm: string, chapter: number, lang:
     .order("position", { ascending: true });
   if (error) throw new Error(`No se pudieron cargar las notas de estudio: ${error.message}`);
   return data as BibleNote[];
+}
+
+/** Every section of one book's notes in `lang`, in reading order (hashed for offline versions). */
+export async function fetchBookNoteRows(bookUsfm: string, lang: Lang): Promise<(BibleNote & { chapter: number })[]> {
+  const rows: (BibleNote & { chapter: number })[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("bible_notes")
+      .select(`chapter, ${COLUMNS}`)
+      .eq("book_usfm", bookUsfm)
+      .eq("lang", lang)
+      .order("chapter")
+      .order("position")
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw new Error(`No se pudieron cargar las notas de estudio: ${error.message}`);
+    rows.push(...(data as unknown as (BibleNote & { chapter: number })[]));
+    if (data.length < PAGE_SIZE) return rows;
+  }
 }
 
 export const chapterNotesQuery = (bookUsfm: string, chapter: number, lang: Lang) => ({
@@ -69,8 +90,6 @@ export const notesToHtml = (notes: Pick<BibleNote, "kind" | "verse_anchor" | "bo
       return label ? `<b>${label}</b> ${n.body_html}` : n.body_html;
     })
     .join("<br>");
-
-const PAGE_SIZE = 1000;
 
 /** Every row of `lang`, in reading order. PostgREST caps a response at 1000 rows, so this pages. */
 async function fetchAllRows<T>(columns: string, lang: Lang): Promise<T[]> {

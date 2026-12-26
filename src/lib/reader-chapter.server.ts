@@ -1,8 +1,9 @@
+import { createHash } from "node:crypto";
 import { parseFragment, type DefaultTreeAdapterMap } from "parse5";
 
 import type { Lang } from "@/i18n";
 import { BOOKS, parseUsfm, type Chapter, type Verse } from "@/lib/bible";
-import { fetchChapterNotes, type BibleNote } from "@/lib/bible-notes";
+import { fetchBookNoteRows, fetchChapterNotes, type BibleNote } from "@/lib/bible-notes";
 import { splitScriptureRefs } from "@/lib/scripture-refs";
 import type { NoteNode, ReaderChapter, StudyNote } from "@/lib/reader-chapter";
 import { verseKey, type VerseRange } from "@/lib/libro-footnotes";
@@ -135,6 +136,13 @@ export async function loadReaderChapter(bookid: number, chapter: number, lang: L
       .catch(() => null),
   ]);
   return { verses, notes };
+}
+
+export async function loadBookVersion(bookid: number, lang: Lang): Promise<string> {
+  const book = BOOKS.find((b) => b.bookid === bookid);
+  if (!book) throw new Error(`Libro no encontrado: ${bookid}`);
+  const [chapters, notes] = await Promise.all([readBook(lang, bookid), fetchBookNoteRows(book.code, lang)]);
+  return createHash("sha256").update(JSON.stringify([chapters, notes])).digest("hex").slice(0, 16);
 }
 
 /** RV1865 verses for each range, keyed by `verseKey`; a range with no text is left out. */

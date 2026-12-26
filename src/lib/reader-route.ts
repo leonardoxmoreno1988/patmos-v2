@@ -34,7 +34,7 @@ export function isCanonicalSlug(libro: string, bookid: number, lang: SlugLang): 
 
 /** Loader for a chapter: its verses and processed notes, cached for the session. */
 export async function loadReaderPage(queryClient: QueryClient, bookid: number, chapter: number, lang: SlugLang) {
-  const page: ReaderChapter = await queryClient.ensureQueryData(readerChapterQuery(bookid, chapter, lang));
+  const page: ReaderChapter = await queryClient.fetchQuery(readerChapterQuery(bookid, chapter, lang));
   return { lang, bookId: bookid, chapter, ...page };
 }
 

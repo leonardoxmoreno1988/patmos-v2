@@ -19,6 +19,9 @@ import { adjacentChapters, notesToHtml } from "@/lib/bible-notes";
 import { bookIdOf, readerPath, type SlugLang } from "@/lib/bible-slugs";
 import { readerChapterQuery, type ReaderChapter } from "@/lib/reader-chapter";
 import { useI18n } from "@/i18n";
+import { OfflineBookControl } from "@/components/reader/offline-book-control";
+import { useOnline } from "@/hooks/use-online";
+import { toast } from "sonner";
 import { plainText } from "@/lib/seo";
 import { recordReadChapter } from "@/lib/reading-progress";
 
@@ -253,8 +256,19 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     setAuthContext(context);
     setAuthOpen(true);
   };
+  const online = useOnline();
+  // The panel's code and answers both need the network, so don't open it without one.
+  const blockedOffline = () => {
+    if (navigator.onLine) return false;
+    toast(t.offline.ai);
+    return true;
+  };
+  const preloadConsultaOnline = () => {
+    if (online) preloadConsulta();
+  };
   // Signed-out readers are asked to create an account first; signed-in readers get the panel.
   const askPatmos = (question: string) => {
+    if (blockedOffline()) return;
     if (!userId) {
       openAuth("signup", t.funnel.askContext);
       return;
@@ -525,6 +539,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        </div>
       </div>
 
+      <OfflineBookControl bookid={bookId} lang={lang} servedOffline={page.offline === true} />
+
       <div
        ref={tabBarRef}
        data-nosnippet
@@ -697,9 +713,10 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
             <button
               type="button"
               data-consulta-fab=""
-              onPointerEnter={preloadConsulta}
-              onFocus={preloadConsulta}
+              onPointerEnter={preloadConsultaOnline}
+              onFocus={preloadConsultaOnline}
               onClick={() => {
+                if (!consultaOpen && blockedOffline()) return;
                 setConsultaQuestion("");
                 setConsultaOpen((o) => !o);
               }}
