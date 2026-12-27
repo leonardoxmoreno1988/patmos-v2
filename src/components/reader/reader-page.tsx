@@ -598,8 +598,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     </div>
    </div>
 
-   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
-     <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem]">
+   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:pt-0 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
+     <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem] lg:-mr-12 lg:self-stretch lg:border-r lg:border-(--patmos-hairline) lg:pr-12 lg:pt-6">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-(--patmos-hairline) pb-3 lg:h-[4.5rem] lg:content-end">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
@@ -658,14 +658,14 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
      {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos below it. */}
-     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-10rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
+     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8.5rem)] lg:flex-col lg:pt-6 ${mobileTab === "notes" ? "block" : "hidden"}`}>
      <div className="relative min-h-0 lg:flex-1">
      <section
       id="study-notes"
       ref={notesScrollRef}
       onScroll={updateCanScrollDown}
       aria-labelledby="study-notes-heading"
-      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0 lg:border-(--patmos-hairline) lg:pb-10 lg:pl-8 lg:pt-0 scrollbar-none"
+      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pl-8 lg:pt-0 scrollbar-none"
      >
        <div className={`mb-6 border-(--patmos-hairline) lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:border-b lg:pb-3 ${hasNotes ? "border-b pb-3" : ""}`}>
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
@@ -681,7 +681,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
         {renderNotes()}
        </div>
        {hasNotes ? (
-        <div className="mt-10">
+        <div className="mt-10 border-t border-(--patmos-hairline) pt-8">
          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t.funnel.explore}</p>
          <div className="mt-3 flex flex-col items-start gap-2">
           {t.funnel.pills(bookName(book, notesLang), chapter).map((question) => (
@@ -722,10 +722,10 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </section>
      <div
       aria-hidden="true"
-      className={`pointer-events-none absolute bottom-0 left-px right-0 z-10 hidden h-8 bg-linear-to-t from-background to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-16 bg-linear-to-t from-background via-background/60 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
      />
      </div>
-     <div className="hidden shrink-0 justify-end border-l border-t border-(--patmos-hairline) pt-3 lg:flex">
+     <div className="hidden shrink-0 justify-end border-t border-(--patmos-hairline) pt-3 lg:flex">
       <button
        type="button"
        data-consulta-fab=""
@@ -742,7 +742,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </div>
    </main>
 
-   <div data-nosnippet className="w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6">
+   <div data-nosnippet className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6 pt-8 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6">
     <EtsyArtCarousel />
    </div>
 
