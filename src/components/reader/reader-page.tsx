@@ -481,7 +481,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
  };
 
  return (
-  <div className="min-h-screen bg-background">
+  <div className="patmos-reader min-h-screen bg-background">
    <div
     aria-hidden
     className={`fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[#000f37] transition-opacity duration-200 dark:bg-white ${
@@ -496,7 +496,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     data-nosnippet
     className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
    >
-    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
+    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:relative lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
       <Selector
        label={t.reader.book}
@@ -566,13 +566,13 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     </nav>
 
     {/* Below lg: text, notes and Ask Patmos as tabs, so nothing floats over the reading text. */}
-    <div className="mx-auto mt-1 flex max-w-7xl gap-4 border-b border-black/10 px-4 dark:border-white/10 sm:px-6 lg:hidden">
+    <div className="relative mx-auto mt-1 flex max-w-7xl gap-4 px-4 max-[359px]:gap-3 after:pointer-events-none after:absolute after:inset-x-4 after:bottom-0 after:h-px after:bg-(--patmos-hairline) sm:px-6 sm:after:inset-x-6 lg:hidden">
      {(["text", "notes"] as const).map((tab) => (
       <button
        key={tab}
        type="button"
        onClick={() => selectMobileTab(tab)}
-       className={`-mb-px whitespace-nowrap border-b-2 py-2.5 text-[13px] transition-colors sm:text-sm ${
+       className={`whitespace-nowrap border-b-2 py-2.5 text-[13px] transition-colors sm:text-sm ${
         mobileTab === tab ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
        }`}
       >
@@ -600,7 +600,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
    <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
      <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem]">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-(--patmos-hairline) pb-3 lg:h-[4.5rem] lg:content-end">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
          {bookName(book, lang)} {chapter}
@@ -615,7 +615,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       </div>
 
       <div
-       className={`mt-8 transition-opacity duration-200 ${
+       className={`mt-8 transition-opacity duration-200 lg:mt-6 ${
         loading ? "pointer-events-none opacity-40" : "opacity-100"
        } ${mobileTab === "notes" ? "hidden lg:block" : ""}`}
       >
@@ -665,13 +665,13 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       ref={notesScrollRef}
       onScroll={updateCanScrollDown}
       aria-labelledby="study-notes-heading"
-      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0 lg:border-[#000f37]/50 lg:pb-10 lg:pl-8 lg:pt-0 lg:dark:border-[#bcbecd]/50 scrollbar-none"
+      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0 lg:border-(--patmos-hairline) lg:pb-10 lg:pl-8 lg:pt-0 scrollbar-none"
      >
-       <div className="mb-3">
+       <div className={`mb-6 border-(--patmos-hairline) lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:border-b lg:pb-3 ${hasNotes ? "border-b pb-3" : ""}`}>
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
          {t.reader.tabNotes}
         </h2>
-        {hasNotes ? <p className="mt-1 mb-6 text-xs tracking-wide text-muted-foreground">{t.funnel.notesSubtitle}</p> : null}
+        {hasNotes ? <p className="mt-1 text-xs tracking-wide text-muted-foreground">{t.funnel.notesSubtitle}</p> : null}
        </div>
        <div
         className={`space-y-6 transition-opacity duration-200 ${
@@ -722,10 +722,10 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </section>
      <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-8 bg-linear-to-t from-background/90 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none absolute bottom-0 left-px right-0 z-10 hidden h-8 bg-linear-to-t from-background to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
      />
      </div>
-     <div className="hidden shrink-0 justify-end border-l border-[#000f37]/50 pt-2 dark:border-[#bcbecd]/50 lg:flex">
+     <div className="hidden shrink-0 justify-end border-l border-t border-(--patmos-hairline) pt-3 lg:flex">
       <button
        type="button"
        data-consulta-fab=""

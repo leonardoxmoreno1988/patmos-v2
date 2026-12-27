@@ -103,7 +103,7 @@ export function StudyNoteCard({
 
   return (
     <>
-      <div className="study-note reader-scaled lg:max-w-[64ch] space-y-3 [--reader-base:1rem] text-[#000f37] dark:text-foreground/80">
+      <div className="study-note reader-scaled space-y-4 [--reader-base:1rem] text-[#000f37] dark:text-foreground/80">
         {notes.map((note) => {
           const label = noteLabel(note);
           const verse = note.verse_start;
@@ -114,7 +114,7 @@ export function StudyNoteCard({
               id={id}
               data-verse-start={verse ?? undefined}
               data-verse-end={note.verse_end ?? undefined}
-              className={`scroll-mt-[8rem] ${flashedId === id ? "flash-target" : ""}`}
+              className={`scroll-mt-[8rem] border-(--patmos-hairline) not-first:border-t not-first:pt-4 lg:pr-[max(0px,calc(100%-64ch))] ${flashedId === id ? "flash-target" : ""}`}
             >
               {label ? (
                 // Inline, so the heading flows with the note text exactly as the old <b> label did.
