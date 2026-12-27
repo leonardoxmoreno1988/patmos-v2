@@ -497,10 +497,11 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    <div
     ref={toolbarRef}
     data-nosnippet
-    className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
+    data-reader-toolbar
+    className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md max-md:pt-0 sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
    >
-    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 relative before:pointer-events-none before:absolute before:inset-x-4 before:-top-2 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6 lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
-     <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+    <nav className="mx-auto flex max-w-7xl items-center px-4 max-md:h-12 max-md:items-stretch sm:px-6 md:gap-4 lg:gap-0 relative max-md:before:top-0 max-md:after:pointer-events-none max-md:after:absolute max-md:after:inset-x-4 max-md:after:bottom-0 max-md:after:h-px max-md:after:bg-(--patmos-hairline) sm:max-md:after:inset-x-6 before:pointer-events-none before:absolute before:inset-x-4 before:-top-2 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6 lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
+     <div className="flex min-w-0 items-center max-md:flex-1 max-md:items-stretch md:gap-2 lg:gap-0">
       <Selector
        label={t.reader.book}
        value={bookId}
@@ -514,7 +515,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        searchPlaceholder={t.reader.searchBook}
        emptyMessage={t.reader.noBooksFound}
        clearLabel={t.reader.clearSearch}
-       className="min-w-0 !shrink sm:-ml-3"
+       className="min-w-0 !shrink max-md:flex-1"
       />
       <span aria-hidden="true" className="-my-2 hidden h-[60px] w-px shrink-0 bg-(--patmos-hairline) lg:block" />
       <Selector
@@ -525,6 +526,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
         label: String(i + 1),
        }))}
        onSelect={(v) => goTo(bookId, v)}
+       className="max-md:min-w-[4.5rem] max-md:justify-center"
        columns={5}
        groupByTestament={false}
        itemClassName="text-base font-medium"
@@ -533,20 +535,20 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        <button
         type="button"
         onClick={goBack}
-        className="ml-2 hidden cursor-pointer whitespace-nowrap text-sm font-medium text-[#000f37] underline underline-offset-4 decoration-[#000f37] dark:text-[#ffffff] dark:decoration-[#ffffff] sm:inline"
+        className="ml-2 hidden cursor-pointer lg:mx-4 whitespace-nowrap text-sm font-medium text-[#000f37] underline underline-offset-4 decoration-[#000f37] dark:text-[#ffffff] dark:decoration-[#ffffff] sm:inline sm:max-md:ml-0 sm:max-md:flex sm:max-md:items-center sm:max-md:border-r sm:max-md:border-(--patmos-hairline) sm:max-md:px-3"
        >
         {t.reader.back}
        </button>
       ) : null}
      </div>
 
-     <div className="flex shrink-0 items-center sm:gap-1">
+     <div className="flex shrink-0 items-center max-md:items-stretch md:gap-1">
       <span aria-hidden="true" className="-my-2 mr-2 hidden h-[60px] w-px shrink-0 bg-(--patmos-hairline) lg:block" />
       <button
        type="button"
        onClick={prev}
        aria-label={t.reader.prevChapter}
-       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10"
+       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10 max-md:h-12 max-md:w-10 max-md:rounded-none max-md:border-r max-md:border-(--patmos-hairline) max-md:hover:bg-[#000f37]/[0.045] max-md:active:bg-[#000f37]/[0.08] dark:max-md:hover:bg-white/[0.06] dark:max-md:active:bg-white/[0.1]"
       >
        <ChevronLeft className="h-[18px] w-[18px]" />
       </button>
@@ -554,7 +556,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        type="button"
        onClick={next}
        aria-label={t.reader.nextChapter}
-       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10"
+       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10 max-md:h-12 max-md:w-10 max-md:rounded-none max-md:border-r max-md:border-(--patmos-hairline) max-md:hover:bg-[#000f37]/[0.045] max-md:active:bg-[#000f37]/[0.08] dark:max-md:hover:bg-white/[0.06] dark:max-md:active:bg-white/[0.1]"
       >
        <ChevronRight className="h-[18px] w-[18px]" />
       </button>

@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+import { HoverCard, HoverCardContent, HoverCardPortal, HoverCardTrigger } from "@/components/ui/hover-card";
 import { slugifyBook } from "@/lib/bible";
 import type { ScriptureRef } from "@/lib/scripture-refs";
 import { useI18n, type Lang } from "@/i18n";
@@ -35,6 +36,14 @@ function RefPreview({ target, lang }: { target: ScriptureRef; lang: Lang }) {
   );
 }
 
+/** Gap kept between a preview and the viewport edges or the sticky toolbar. */
+const VIEWPORT_GAP = 12;
+const TOOLBAR_GAP = 8;
+
+/** Bottom edge of the sticky reader toolbar, or 0 on pages without one. */
+const toolbarBottom = () =>
+  document.querySelector("[data-reader-toolbar]")?.getBoundingClientRect().bottom ?? 0;
+
 /** Desktop: HoverCard preview over a real reader Link. */
 export function DesktopRefLink({
   token,
@@ -48,8 +57,38 @@ export function DesktopRefLink({
 }) {
   const { lang: i18nLang } = useI18n();
   const lang = langOverride ?? i18nLang;
+  const [open, setOpen] = useState(false);
+  const [topInset, setTopInset] = useState(0);
+
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  // A fixed preview would drift from its link or linger over the toolbar, so scrolling the page or
+  // the notes pane dismisses it. Scrolling inside the preview itself does not.
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: Event) => {
+      if (event.target instanceof Node && contentRef.current?.contains(event.target)) return;
+      setOpen(false);
+    };
+    const options = { passive: true, capture: true };
+    window.addEventListener("scroll", dismiss, options);
+    window.addEventListener("resize", dismiss, options);
+    return () => {
+      window.removeEventListener("scroll", dismiss, options);
+      window.removeEventListener("resize", dismiss, options);
+    };
+  }, [open]);
+
   return (
-    <HoverCard openDelay={120} closeDelay={80}>
+    <HoverCard
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setTopInset(toolbarBottom());
+        setOpen(next);
+      }}
+      openDelay={120}
+      closeDelay={150}
+    >
       <HoverCardTrigger asChild>
         <Link
           id={token.id}
@@ -70,13 +109,23 @@ export function DesktopRefLink({
           {token.label}
         </Link>
       </HoverCardTrigger>
-      <HoverCardContent
-        side="top"
-        align="center"
-        className="w-[340px] max-w-md max-h-72 overflow-y-auto rounded-xl border-none bg-white p-4 shadow-[0_8px_30px_rgba(0,0,0,0.35)] text-slate-900 dark:bg-[#1c1b2d] dark:text-[#bbbece]"
-      >
-        <RefPreview target={token} lang={lang} />
-      </HoverCardContent>
+      {/* Portalled: the notes pane's overflow and fade mask would otherwise clip the preview. */}
+      <HoverCardPortal>
+        <HoverCardContent
+          ref={contentRef}
+          side="top"
+          align="center"
+          collisionPadding={{
+            top: Math.max(topInset + TOOLBAR_GAP, VIEWPORT_GAP),
+            right: VIEWPORT_GAP,
+            bottom: VIEWPORT_GAP,
+            left: VIEWPORT_GAP,
+          }}
+          className="z-20 data-[state=closed]:pointer-events-none w-[min(340px,calc(100vw-24px))] max-h-[min(18rem,var(--radix-hover-card-content-available-height))] overflow-y-auto rounded-xl border-none bg-white p-4 leading-relaxed shadow-[0_8px_30px_rgba(0,0,0,0.35)] text-slate-900 dark:bg-[#1c1b2d] dark:text-[#bbbece]"
+        >
+          <RefPreview target={token} lang={lang} />
+        </HoverCardContent>
+      </HoverCardPortal>
     </HoverCard>
   );
 }

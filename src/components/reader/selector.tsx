@@ -132,9 +132,9 @@ export function Selector({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className={`flex h-11 shrink-0 max-w-[170px] cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 text-sm font-medium text-[#000f37] outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[state=open]:bg-accent sm:max-w-none sm:gap-2 sm:px-3 dark:text-white ${className}`}
+          className={`-mt-2 -mb-1 flex h-14 shrink-0 max-w-[170px] cursor-pointer items-center gap-1.5 rounded-none bg-transparent px-2 text-sm font-medium text-[#000f37] outline-none transition-colors hover:bg-[#000f37]/[0.045] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[state=open]:bg-[#000f37]/[0.045] sm:max-w-none sm:gap-2 sm:px-3 lg:-mb-2 lg:h-[60px] lg:px-4 dark:text-white dark:hover:bg-white/[0.06] dark:data-[state=open]:bg-white/[0.06] max-md:my-0 max-md:h-12 max-md:max-w-none max-md:border-r max-md:border-(--patmos-hairline) max-md:px-2.5 max-md:active:bg-[#000f37]/[0.08] dark:max-md:active:bg-white/[0.1] ${className}`}
         >
-          <span className="hidden text-xs font-normal uppercase tracking-wide text-muted-foreground sm:inline">
+          <span className="hidden text-xs font-normal uppercase tracking-wide text-muted-foreground md:inline">
             {label}
           </span>
           {" "}

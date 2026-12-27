@@ -35,7 +35,7 @@ export function ReaderOptions({
   const attention = offline.download !== null || (offline.outdated && offline.online);
 
   return (
-    <div data-reader-options className="ml-auto shrink-0">
+    <div data-reader-options className="ml-auto shrink-0 max-md:flex">
       <ResponsivePanel
         open={open}
         onOpenChange={setOpen}
@@ -45,14 +45,14 @@ export function ReaderOptions({
           <button
             type="button"
             aria-label={isOffline ? `${t.reader.options} · ${t.offline.offline}` : t.reader.options}
-            className="relative flex h-11 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:px-4"
+            className="relative isolate flex h-11 min-w-9 cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-medium text-muted-foreground outline-none transition-colors before:absolute before:inset-x-0 before:inset-y-1 before:-z-10 before:rounded-full before:transition-colors hover:text-foreground hover:before:bg-[#000f37]/[0.04] focus-visible:before:ring-2 focus-visible:before:ring-inset focus-visible:before:ring-ring md:px-4 dark:hover:before:bg-white/[0.06] max-md:h-12 max-md:w-11 max-md:rounded-none max-md:before:inset-y-0 max-md:before:rounded-none max-md:active:before:bg-[#000f37]/[0.08] dark:max-md:active:before:bg-white/[0.1]"
           >
             {isOffline ? (
               <WifiOff className="h-[18px] w-[18px]" aria-hidden="true" />
             ) : (
               <SlidersHorizontal className="h-[18px] w-[18px]" aria-hidden="true" />
             )}
-            <span className="hidden sm:inline">{t.reader.options}</span>
+            <span className="hidden md:inline">{t.reader.options}</span>
             {attention ? (
               <span aria-hidden="true" className="absolute right-1 top-2 h-1.5 w-1.5 rounded-full bg-foreground" />
             ) : null}
