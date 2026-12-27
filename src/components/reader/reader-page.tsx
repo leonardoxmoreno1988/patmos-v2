@@ -516,7 +516,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        clearLabel={t.reader.clearSearch}
        className="min-w-0 !shrink sm:-ml-3"
       />
-      <span aria-hidden="true" className="h-5 w-px shrink-0 bg-(--patmos-hairline)" />
+      <span aria-hidden="true" className="-my-2 hidden h-[60px] w-px shrink-0 bg-(--patmos-hairline) lg:block" />
       <Selector
        label={t.reader.chapter}
        value={chapter}
@@ -541,7 +541,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </div>
 
      <div className="flex shrink-0 items-center sm:gap-1">
-      <span aria-hidden="true" className="mr-1 h-5 w-px shrink-0 bg-(--patmos-hairline) sm:mr-2" />
+      <span aria-hidden="true" className="-my-2 mr-2 hidden h-[60px] w-px shrink-0 bg-(--patmos-hairline) lg:block" />
       <button
        type="button"
        onClick={prev}
@@ -688,7 +688,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
         {renderNotes()}
        </div>
        {hasNotes ? (
-        <div className="mt-10 border-t border-(--patmos-hairline) pt-8">
+        <div className="mt-10">
          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t.funnel.explore}</p>
          <div className="mt-3 flex flex-col items-start gap-2">
           {t.funnel.pills(bookName(book, notesLang), chapter).map((question) => (
