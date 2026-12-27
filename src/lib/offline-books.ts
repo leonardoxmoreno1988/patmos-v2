@@ -82,7 +82,8 @@ function addNotesLangToKeys(tx: IDBTransaction) {
     const cursor = (event.target as IDBRequest<IDBCursorWithValue | null>).result;
     if (!cursor) return;
     const old = cursor.value as SavedBook;
-    if (!old.notesLang) {
+    // A record without `lang` is corrupt: re-keyed, it would still match here and loop forever.
+    if (!old.notesLang && old.lang) {
       const key = `${old.key}/${old.lang}`;
       books.put({ ...old, key, notesLang: old.lang });
       cursor.delete();
