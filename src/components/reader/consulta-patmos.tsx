@@ -30,6 +30,7 @@ import {
 import { supabase } from "@/lib/supabase";
 import { linkifyScriptureMarkdown } from "@/lib/scripture-refs";
 import { TRANSLATIONS, localizeBookName } from "@/lib/bible";
+import { useTranslationLang } from "@/hooks/use-translation";
 import { useI18n, type Lang } from "@/i18n";
 import { readerPathForSlug, type SlugLang } from "@/lib/bible-slugs";
 
@@ -147,7 +148,9 @@ function ConsultaChat({
 }: Props & { userId: string }) {
   const navigate = useNavigate();
   const { t, lang } = useI18n();
-  const textLang = translation ?? lang;
+  // The reader passes its URL's translation; elsewhere it is the one last picked.
+  const preferred = useTranslationLang();
+  const textLang = translation ?? preferred;
   const textName = TRANSLATIONS[textLang];
   // Active session: only the messages of the current consultation (or one loaded
   // from Registros Históricos). Never a merge of the whole history.
@@ -269,6 +272,7 @@ function ConsultaChat({
         headers: { "Content-Type": "application/json", ...(await authHeaders()) },
         body: JSON.stringify({
           lang,
+          translation: textName,
           messages: [{ role: "user", content: scope === "passage" ? passageQuery(query) : query }],
           ...(scope === "passage" ? { readerContext: readerContext() } : {}),
         }),

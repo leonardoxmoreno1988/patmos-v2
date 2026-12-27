@@ -1,11 +1,12 @@
-import { createElement, useState, type ReactNode } from "react";
+import { createElement, useEffect, useState, type ReactNode } from "react";
 
 import type { Lang } from "@/i18n";
 import { noteLabel, type BibleNote } from "@/lib/bible-notes";
 import type { NoteNode, StudyNote } from "@/lib/reader-chapter";
 import type { ScriptureRef } from "@/lib/scripture-refs";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { VerseSheet, type PreviewTarget } from "./verse-preview";
+import { useIsTabbed } from "@/hooks/use-mobile";
+import { CompactVersePreview } from "./compact-verse-preview";
+import type { PreviewTarget } from "./verse-preview";
 import { ScriptureRefLink, type ScriptureRefToken } from "./scripture-ref-link";
 
 /**
@@ -82,15 +83,18 @@ export function StudyNoteCard({
   /** Called with the first verse of a section when its "[3-5]" label is clicked. */
   onVerseClick?: (verse: number) => void;
 }) {
-  const isMobile = useIsMobile();
+  const tabbed = useIsTabbed();
   const [sheet, setSheet] = useState<PreviewTarget | null>(null);
   const anchors = noteAnchorIds(notes);
+  // A preview belongs to the chapter it was opened in.
+  const firstNote = notes[0]?.id;
+  useEffect(() => setSheet(null), [firstNote]);
 
   const renderRef = (token: ScriptureRefToken, key: string) => (
     <ScriptureRefLink
       key={key}
       token={token}
-      isMobile={isMobile}
+      isMobile={tabbed}
       lang={translation}
       onMobileOpen={setSheet}
       {...(onRefClick ? { onRefClick } : {})}
@@ -99,7 +103,7 @@ export function StudyNoteCard({
 
   return (
     <>
-      <div className="study-note reader-scaled space-y-3 [--reader-base:1rem] text-[#000f37] dark:text-foreground/80">
+      <div className="study-note reader-scaled lg:max-w-[64ch] space-y-3 [--reader-base:1rem] text-[#000f37] dark:text-foreground/80">
         {notes.map((note) => {
           const label = noteLabel(note);
           const verse = note.verse_start;
@@ -134,8 +138,8 @@ export function StudyNoteCard({
         })}
       </div>
 
-      {sheet ? (
-        <VerseSheet
+      {sheet && tabbed ? (
+        <CompactVersePreview
           lang={translation}
           target={sheet}
           onClose={() => setSheet(null)}

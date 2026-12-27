@@ -40,7 +40,7 @@ export function ReaderOptions({
         open={open}
         onOpenChange={setOpen}
         title={t.reader.options}
-        className="w-80"
+        className="w-80 lg:max-xl:w-64"
         trigger={
           <button
             type="button"

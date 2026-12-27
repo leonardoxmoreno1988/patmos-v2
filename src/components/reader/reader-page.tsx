@@ -598,8 +598,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     </div>
    </div>
 
-   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-12 lg:items-start lg:gap-16">
-     <article id="bible-text-section" className="scroll-mt-[8rem] lg:col-span-7">
+   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
+     <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem]">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
@@ -657,13 +657,15 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </article>
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
-     <div className={`relative lg:col-span-5 lg:sticky lg:top-[8rem] lg:h-[calc(100vh-8rem)] ${mobileTab === "notes" ? "block" : "hidden lg:block"}`}>
+     {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos below it. */}
+     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-10rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
+     <div className="relative min-h-0 lg:flex-1">
      <section
       id="study-notes"
       ref={notesScrollRef}
       onScroll={updateCanScrollDown}
       aria-labelledby="study-notes-heading"
-      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0 lg:border-[#000f37]/50 lg:pb-24 lg:pl-8 lg:pt-0 lg:dark:border-[#bcbecd]/50 scrollbar-none"
+      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:border-l lg:border-t-0 lg:border-[#000f37]/50 lg:pb-10 lg:pl-8 lg:pt-0 lg:dark:border-[#bcbecd]/50 scrollbar-none"
      >
        <div className="mb-3">
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
@@ -720,8 +722,23 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </section>
      <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-20 bg-linear-to-t from-background via-background/85 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
+      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-8 bg-linear-to-t from-background/90 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
      />
+     </div>
+     <div className="hidden shrink-0 justify-end border-l border-[#000f37]/50 pt-2 dark:border-[#bcbecd]/50 lg:flex">
+      <button
+       type="button"
+       data-consulta-fab=""
+       onPointerEnter={preloadConsultaOnline}
+       onFocus={preloadConsultaOnline}
+       onClick={openConsultaPanel}
+       aria-label={t.reader.openConsulta}
+       className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-fab px-4 py-2 text-sm font-medium text-fab-foreground transition-colors hover:bg-fab/90"
+      >
+       <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+       {t.reader.consulta}
+      </button>
+     </div>
      </div>
    </main>
 
@@ -759,25 +776,6 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     />
    ) : null}
 
-
-   {selectedVerses.length === 0 ? (
-    <button
-     type="button"
-     data-consulta-fab=""
-     onPointerEnter={preloadConsultaOnline}
-     onFocus={preloadConsultaOnline}
-     onClick={openConsultaPanel}
-     aria-label={consultaOpen ? t.reader.closeConsulta : t.reader.openConsulta}
-     className={
-      consultaOpen
-       ? "fixed bottom-6 z-[60] inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90 max-lg:hidden lg:right-[29.5rem]"
-       : "fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90 max-lg:hidden"
-     }
-    >
-     <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-     {t.reader.consulta}
-    </button>
-   ) : null}
 
    <LazyConsultaPatmos
     key={consultaKey}

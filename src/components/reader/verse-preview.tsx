@@ -24,7 +24,7 @@ export interface PreviewVerse {
  * Shows at most PREVIEW_MAX_VERSES verses; `remaining` counts the rest. Optional `langOverride`
  * forces a translation (estudios always pass `"es"` / RV1865).
  */
-export function useVerseText(ref: ScriptureRef | null, langOverride?: Lang) {
+export function useVerseText(ref: ScriptureRef | null, langOverride?: Lang, maxVerses = PREVIEW_MAX_VERSES) {
   const bookid = ref ? (BOOKS.find((b) => b.name === ref.book)?.bookid ?? 0) : 0;
   const { t, lang: i18nLang } = useI18n();
   const lang = langOverride ?? i18nLang;
@@ -46,7 +46,7 @@ export function useVerseText(ref: ScriptureRef | null, langOverride?: Lang) {
   const found: PreviewVerse[] = (chapter?.verses ?? [])
     .filter((v) => v.verse >= from && v.verse <= to)
     .map((v) => ({ verse: v.verse, text: v.text }));
-  const verses = found.slice(0, PREVIEW_MAX_VERSES);
+  const verses = found.slice(0, maxVerses);
   const remaining = found.length - verses.length;
   const missing = !!query.data && found.length === 0;
   return {

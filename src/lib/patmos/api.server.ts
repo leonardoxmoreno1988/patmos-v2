@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import type { Lang } from "@/i18n";
 import { executeFetchVerse } from "./fetch-rv1865-verse.server";
+import { parseTranslation, promptOverride } from "./prompt-translation";
 import {
   SUBSCRIPTION_ACCESS_COLUMNS,
   hasPremiumAccess,
@@ -106,15 +107,6 @@ CITACIÓN BÍBLICA:
 MÉTODO EXEGÉTICO Y ESTRUCTURA:
 - Desarrolla respuestas sustanciales, estructuradas con párrafos sobrios, viñetas y encabezados Markdown.
 - Aplica el marco dispensacional: distingue claramente a quién va dirigido el pasaje (Judíos, Gentiles o la Iglesia de Dios)`;
-
-/** Appended to the system prompt when the reader's UI language is English (lang = "en"). */
-const ENGLISH_RESPONSE_OVERRIDE = `
-
-LANGUAGE OVERRIDE (lang=en) — this section takes precedence over every earlier instruction about language, Bible version, book names and the citation tool:
-- Respond entirely in formal English, keeping the same sober, academic voice of Consultas Patmos.
-- Quote Scripture exclusively from the King James Version (KJV). Use the \`fetch_kjv_verse\` tool for every quotation, with the same silent-execution rule; never translate Reina-Valera 1865 text into English and never quote from memory.
-- Use the English KJV book names in quotations and headings (e.g. Genesis 1:1, Acts 2:38, Revelation 13:3).
-- Material in <ACTIVE_READER_CONTEXT> or <SUPABASE_SECURE_CONTEXT> may be in Spanish; use it as a source, but write your answer in English.`;
 
 interface MatchDocument {
   id?: string;
@@ -247,13 +239,14 @@ export async function handleChat(request: Request) {
   if (auth instanceof Response) return auth;
   const { supabase, userId, email } = auth;
 
-  let body: { messages?: Array<{ role: string; content: string }>; readerContext?: unknown; lang?: unknown };
+  let body: { messages?: Array<{ role: string; content: string }>; readerContext?: unknown; lang?: unknown; translation?: unknown };
   try {
     body = await request.json();
   } catch {
     return Response.json({ error: "Solicitud inválida." }, { status: 400 });
   }
   const lang: Lang = body.lang === "en" ? "en" : "es";
+  const translation = parseTranslation(body.translation, lang);
 
   const apiKey = process.env["OPENAI_API_KEY"];
   if (!apiKey) return notConfiguredResponse(lang);
@@ -297,8 +290,8 @@ export async function handleChat(request: Request) {
     `<USER_QUERY>\n${userQuery}\n</USER_QUERY>`,
   ].join("\n\n");
 
-  // English swaps the RV1865 tool for the KJV one (read from this site's public/bible/en files),
-  // so the model cannot quote Spanish text in an English answer.
+  // Only the tool for the translation being read is offered (the KJV one reads this site's
+  // public/bible/en files), so the model cannot quote the other one.
   const origin = new URL(request.url).origin;
   const verseTool = (toolLang: Lang) =>
     tool({
@@ -341,10 +334,10 @@ export async function handleChat(request: Request) {
 
   const result = streamText({
     model: openai.chat("gpt-4o"),
-    system: lang === "en" ? PATMOS_SYSTEM_PROMPT + ENGLISH_RESPONSE_OVERRIDE : PATMOS_SYSTEM_PROMPT,
+    system: PATMOS_SYSTEM_PROMPT + promptOverride(lang, translation),
     prompt,
     temperature: 0,
-    tools: lang === "en" ? { fetch_kjv_verse: verseTool("en") } : { fetch_rv1865_verse: verseTool("es") },
+    tools: translation === "KJV" ? { fetch_kjv_verse: verseTool("en") } : { fetch_rv1865_verse: verseTool("es") },
     stopWhen: stepCountIs(10),
     abortSignal: request.signal,
     onFinish: async ({ text }) => {
