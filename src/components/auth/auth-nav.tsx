@@ -11,7 +11,9 @@ import {
   LogIn,
   LogOut,
   Mail,
+  Moon,
   Settings,
+  Sun,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -22,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { ResponsivePanel } from "@/components/ui/responsive-panel";
 import { Segmented } from "@/components/ui/segmented";
 import { useTranslationLang } from "@/hooks/use-translation";
+import { LanguageFlag } from "@/components/brand/language-flag";
 import { useAuth } from "./auth-provider";
 import { AuthModal } from "./auth-modal";
 import { AccountModal } from "./account-modal";
@@ -165,19 +168,36 @@ export function AuthNav() {
           <Segmented
             label={t.menu.language}
             value={lang}
-            options={LANGS.map((code) => ({ value: code, label: code.toUpperCase() }))}
+            options={LANGS.map((code) => ({ value: code, label: code.toUpperCase(), icon: <LanguageFlag lang={code} /> }))}
             onChange={setLang}
           />
           <Segmented
             label={t.menu.theme}
             value={theme}
             options={[
-              { value: "light", label: t.menu.light },
-              { value: "dark", label: t.menu.dark },
+              { value: "light", label: t.menu.light, icon: <Sun className="h-3.5 w-3.5" aria-hidden="true" /> },
+              { value: "dark", label: t.menu.dark, icon: <Moon className="h-3.5 w-3.5" aria-hidden="true" /> },
             ]}
             onChange={setTheme}
           />
         </div>
+
+        {/* The reader is open to everyone; the notebook and history need an account. */}
+        <MenuGroup label={t.menu.study}>
+          <MenuItem icon={BookOpen} onSelect={run(openStudyBible)}>
+            {t.menu.studyBible}
+          </MenuItem>
+          {user ? (
+            <>
+              <MenuItem icon={NotebookPen} onSelect={run(() => setLibraryOpen(true))}>
+                {t.auth.myLibrary}
+              </MenuItem>
+              <MenuItem icon={History} onSelect={run(() => void navigate({ to: "/dashboard", search: { consulta: "history" } }))}>
+                {t.auth.consultHistory}
+              </MenuItem>
+            </>
+          ) : null}
+        </MenuGroup>
 
         <MenuGroup label={t.menu.explore}>
           {/* Spanish-only pages: hidden for English readers. */}
@@ -197,23 +217,6 @@ export function AuthNav() {
           <MenuItem icon={Globe} onSelect={run(() => (window.location.href = "/"))}>
             {t.menu.website}
           </MenuItem>
-        </MenuGroup>
-
-        {/* The reader is open to everyone; the notebook and history need an account. */}
-        <MenuGroup label={t.menu.study}>
-          <MenuItem icon={BookOpen} onSelect={run(openStudyBible)}>
-            {t.menu.studyBible}
-          </MenuItem>
-          {user ? (
-            <>
-              <MenuItem icon={NotebookPen} onSelect={run(() => setLibraryOpen(true))}>
-                {t.auth.myLibrary}
-              </MenuItem>
-              <MenuItem icon={History} onSelect={run(() => void navigate({ to: "/dashboard", search: { consulta: "history" } }))}>
-                {t.auth.consultHistory}
-              </MenuItem>
-            </>
-          ) : null}
         </MenuGroup>
 
         <MenuGroup label={t.menu.account}>
