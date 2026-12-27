@@ -180,9 +180,6 @@ export function AuthNav() {
         </div>
 
         <MenuGroup label={t.menu.explore}>
-          <MenuItem icon={BookOpen} onSelect={run(openStudyBible)}>
-            {t.menu.studyBible}
-          </MenuItem>
           {/* Spanish-only pages: hidden for English readers. */}
           {lang === "es" ? (
             <>
@@ -202,16 +199,22 @@ export function AuthNav() {
           </MenuItem>
         </MenuGroup>
 
-        {user ? (
-          <MenuGroup label={t.menu.study}>
-            <MenuItem icon={NotebookPen} onSelect={run(() => setLibraryOpen(true))}>
-              {t.auth.myLibrary}
-            </MenuItem>
-            <MenuItem icon={History} onSelect={run(() => void navigate({ to: "/dashboard", search: { consulta: "history" } }))}>
-              {t.auth.consultHistory}
-            </MenuItem>
-          </MenuGroup>
-        ) : null}
+        {/* The reader is open to everyone; the notebook and history need an account. */}
+        <MenuGroup label={t.menu.study}>
+          <MenuItem icon={BookOpen} onSelect={run(openStudyBible)}>
+            {t.menu.studyBible}
+          </MenuItem>
+          {user ? (
+            <>
+              <MenuItem icon={NotebookPen} onSelect={run(() => setLibraryOpen(true))}>
+                {t.auth.myLibrary}
+              </MenuItem>
+              <MenuItem icon={History} onSelect={run(() => void navigate({ to: "/dashboard", search: { consulta: "history" } }))}>
+                {t.auth.consultHistory}
+              </MenuItem>
+            </>
+          ) : null}
+        </MenuGroup>
 
         <MenuGroup label={t.menu.account}>
           {user ? (
