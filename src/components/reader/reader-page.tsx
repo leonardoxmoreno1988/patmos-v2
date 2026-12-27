@@ -499,7 +499,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     data-nosnippet
     className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
    >
-    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:relative lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
+    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 relative before:pointer-events-none before:absolute before:inset-x-4 before:-top-2 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6 lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
      <div className="flex min-w-0 items-center gap-1 sm:gap-2">
       <Selector
        label={t.reader.book}
@@ -603,8 +603,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     </div>
    </div>
 
-   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:pt-0 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
-     <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem] lg:-mr-12 lg:self-stretch lg:border-r lg:border-(--patmos-hairline) lg:pr-12 lg:pt-6">
+   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-6 pt-4 sm:pt-6 lg:pb-0 lg:pt-0 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
+     <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem] lg:-mr-12 lg:self-stretch lg:border-r lg:border-(--patmos-hairline) lg:pr-12 lg:pt-6 lg:pb-6">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 pb-3 lg:h-[4.5rem] lg:content-end">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
@@ -663,7 +663,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
      {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos below it. */}
-     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8.5rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
+     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
      <div className="relative min-h-0 lg:flex-1">
      <section
       id="study-notes"
@@ -728,7 +728,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        ) : null}
      </section>
      </div>
-     <div className="hidden shrink-0 justify-end border-t border-(--patmos-hairline) pt-3 lg:flex">
+     <div className="hidden shrink-0 justify-end border-t border-(--patmos-hairline) py-3 lg:flex">
       <button
        type="button"
        data-consulta-fab=""
@@ -745,7 +745,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </div>
    </main>
 
-   <div data-nosnippet className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6 pt-3 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6">
+   <div data-nosnippet className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 pt-3 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6">
     <EtsyArtCarousel />
    </div>
 
