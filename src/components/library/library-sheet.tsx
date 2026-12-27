@@ -16,6 +16,7 @@ import {
   type HighlightColor,
   type UserHighlight,
 } from "@/lib/user-marks";
+import { useTranslationLang } from "@/hooks/use-translation";
 
 interface LibrarySheetProps {
   open: boolean;
@@ -75,6 +76,7 @@ function groupContiguous<T extends { id: string; book: string; chapter: number; 
 export function LibrarySheet({ open, onOpenChange }: LibrarySheetProps) {
   const { user } = useAuth();
   const { t, lang } = useI18n();
+  const translation = useTranslationLang();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data, isLoading } = useQuery(libraryQuery(user?.id ?? null));
@@ -92,7 +94,7 @@ export function LibrarySheet({ open, onOpenChange }: LibrarySheetProps) {
 
   function go(item: Item) {
     onOpenChange(false);
-    void navigate({ href: readerPathForSlug(lang, slugifyBook(item.book), item.chapter, item.verse) });
+    void navigate({ href: readerPathForSlug(translation, slugifyBook(item.book), item.chapter, item.verse) });
   }
 
   function renderList(

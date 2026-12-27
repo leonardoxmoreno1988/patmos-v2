@@ -26,6 +26,7 @@ import {
 } from "@/lib/search";
 import { trackUmamiEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
+import { useTranslationLang } from "@/hooks/use-translation";
 
 function Highlight({ text, query }: { text: string; query: string }) {
 	const q = query.trim();
@@ -63,12 +64,13 @@ function parseReference(query: string) {
 
 export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {
 	const { t, lang } = useI18n();
+	const translation = useTranslationLang();
 	const [query, setQuery] = useState("");
 	const [filter, setFilter] = useState<Filter>("all");
 	const navigate = useNavigate();
 	const notes = useQuery({ ...allChapterNotesQuery(lang), enabled: open });
 	// Full Bible scan so the footer count matches the /buscar page exactly.
-	const allBooks = useQuery({ ...allBooksQuery(lang), enabled: open });
+	const allBooks = useQuery({ ...allBooksQuery(translation), enabled: open });
 
 	useEffect(() => {
 		if (!open) {
@@ -108,7 +110,7 @@ export function GlobalSearch({ open, onOpenChange }: { open: boolean; onOpenChan
 	const go = (book: string, chapter: number, verse?: number, notes = false) => {
 		onOpenChange(false);
 		navigate({
-			href: readerPathForSlug(lang, slugifyBook(book), chapter) + (verse ? `#verse-${verse}` : notes ? "#notas" : ""),
+			href: readerPathForSlug(translation, slugifyBook(book), chapter) + (verse ? `#verse-${verse}` : notes ? "#notas" : ""),
 		});
 	};
 

@@ -1,4 +1,7 @@
 /**
+ * A saved variant is one book in one translation with study notes in one language, so switching the
+ * interface language or translation never overwrites another copy.
+ *
  * Per-book offline copies in IndexedDB: chapter text plus study notes (with their cross-references),
  * exactly as the reader's loader returns them. Nothing else is stored: no HTML, no app shell.
  *
@@ -12,7 +15,7 @@ import type { ReaderChapter, StudyNote } from "@/lib/reader-chapter";
 import type { Verse } from "@/lib/bible";
 
 const DB_NAME = "patmos-offline";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const BOOK_STORE = "books";
 const CHAPTER_STORE = "chapters";
 /** Bump when the stored chapter shape changes; older copies are then ignored and re-downloadable. */
@@ -21,12 +24,15 @@ const CONCURRENCY = 4;
 const ATTEMPTS = 3;
 
 export interface SavedBook {
-  /** `${translation}/${bookSlug}`, e.g. "RV1865/exodo" or "KJV/exodus". */
+  /** `${translation}/${bookSlug}/${notesLang}`, e.g. "RV1865/exodo/es" or "KJV/exodus/es". */
   key: string;
   bookSlug: string;
   translation: string;
   bookid: number;
+  /** Language of the translation. */
   lang: Lang;
+  /** Language of the study notes. */
+  notesLang: Lang;
   /** Content hash reported by the server when the download started. */
   version: string;
   savedAt: number;
@@ -62,20 +68,48 @@ const translationSlug = (lang: Lang, bookid: number) => ({
   bookSlug: bookSlug(bookid, lang),
 });
 
-const bookKey = (lang: Lang, bookid: number) => {
+const bookKey = (lang: Lang, bookid: number, notesLang: Lang) => {
   const { translation, bookSlug: slug } = translationSlug(lang, bookid);
-  return `${translation}/${slug}`;
+  return `${translation}/${slug}/${notesLang}`;
 };
 
 const chapterRange = (key: string) => IDBKeyRange.bound([key, 0], [key, Number.MAX_SAFE_INTEGER]);
 
+/** Version 1 keys had no notes language; their notes were in the translation's language. */
+function addNotesLangToKeys(tx: IDBTransaction) {
+  const books = tx.objectStore(BOOK_STORE);
+  books.openCursor().onsuccess = (event) => {
+    const cursor = (event.target as IDBRequest<IDBCursorWithValue | null>).result;
+    if (!cursor) return;
+    const old = cursor.value as SavedBook;
+    if (!old.notesLang) {
+      const key = `${old.key}/${old.lang}`;
+      books.put({ ...old, key, notesLang: old.lang });
+      cursor.delete();
+      const chapters = tx.objectStore(CHAPTER_STORE);
+      chapters.openCursor(chapterRange(old.key)).onsuccess = (e) => {
+        const chapter = (e.target as IDBRequest<IDBCursorWithValue | null>).result;
+        if (!chapter) return;
+        chapters.put({ ...(chapter.value as SavedChapter), key });
+        chapter.delete();
+        chapter.continue();
+      };
+    }
+    cursor.continue();
+  };
+}
+
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = (event) => {
       const db = request.result;
-      db.createObjectStore(BOOK_STORE, { keyPath: "key" });
-      db.createObjectStore(CHAPTER_STORE, { keyPath: ["key", "chapter"] });
+      if (event.oldVersion < 1) {
+        db.createObjectStore(BOOK_STORE, { keyPath: "key" });
+        db.createObjectStore(CHAPTER_STORE, { keyPath: ["key", "chapter"] });
+      } else if (request.transaction) {
+        addNotesLangToKeys(request.transaction);
+      }
     };
     request.onsuccess = () => {
       // Let a future schema upgrade in another tab proceed.
@@ -107,10 +141,10 @@ async function transact<T>(mode: IDBTransactionMode, work: (tx: IDBTransaction) 
   }
 }
 
-export async function getSavedBook(lang: Lang, bookid: number): Promise<SavedBook | null> {
+export async function getSavedBook(lang: Lang, bookid: number, notesLang: Lang): Promise<SavedBook | null> {
   if (!offlineSupported()) return null;
   const found = await transact("readonly", (tx) => {
-    const request = tx.objectStore(BOOK_STORE).get(bookKey(lang, bookid));
+    const request = tx.objectStore(BOOK_STORE).get(bookKey(lang, bookid, notesLang));
     return () => request.result as SavedBook | undefined;
   });
   return found && found.schema === SCHEMA ? found : null;
@@ -130,8 +164,10 @@ export const savedBytes = async () => (await listSavedBooks()).reduce((sum, b) =
 
 export const isBookUpToDate = (saved: SavedBook, currentVersion: string) => saved.version === currentVersion;
 
-export async function deleteSavedBook(lang: Lang, bookid: number): Promise<void> {
-  const key = bookKey(lang, bookid);
+/** Every saved variant of one book, across translations and notes languages. */
+export const listBookVariants = async (bookid: number) => (await listSavedBooks()).filter((b) => b.bookid === bookid);
+
+export async function deleteSavedBook({ key }: Pick<SavedBook, "key">): Promise<void> {
   await transact("readwrite", (tx) => {
     tx.objectStore(BOOK_STORE).delete(key);
     tx.objectStore(CHAPTER_STORE).delete(chapterRange(key));
@@ -139,29 +175,44 @@ export async function deleteSavedBook(lang: Lang, bookid: number): Promise<void>
   });
 }
 
-/** A saved chapter, or null when there is none (or storage can't be read). Never throws. */
-export async function readOfflineChapter(lang: Lang, bookid: number, chapter: number): Promise<ReaderChapter | null> {
+async function readChapterAt(key: string, chapter: number) {
+  const [book, saved] = await transact("readonly", (tx) => {
+    const meta = tx.objectStore(BOOK_STORE).get(key);
+    const content = tx.objectStore(CHAPTER_STORE).get([key, chapter]);
+    return () => [meta.result as SavedBook | undefined, content.result as SavedChapter | undefined] as const;
+  });
+  return book?.schema === SCHEMA && saved ? saved : null;
+}
+
+/**
+ * A saved chapter, or null when there is none (or storage can't be read). Never throws. When only a
+ * copy with notes in the other language exists, its text is returned with `notes: null`.
+ */
+export async function readOfflineChapter(
+  lang: Lang,
+  bookid: number,
+  chapter: number,
+  notesLang: Lang,
+): Promise<ReaderChapter | null> {
   if (!offlineSupported()) return null;
   try {
-    const key = bookKey(lang, bookid);
-    const [book, saved] = await transact("readonly", (tx) => {
-      const meta = tx.objectStore(BOOK_STORE).get(key);
-      const content = tx.objectStore(CHAPTER_STORE).get([key, chapter]);
-      return () => [meta.result as SavedBook | undefined, content.result as SavedChapter | undefined] as const;
-    });
-    return book?.schema === SCHEMA && saved ? { verses: saved.verses, notes: saved.notes } : null;
+    const exact = await readChapterAt(bookKey(lang, bookid, notesLang), chapter);
+    if (exact) return { verses: exact.verses, notes: exact.notes };
+    const other = await readChapterAt(bookKey(lang, bookid, notesLang === "es" ? "en" : "es"), chapter);
+    return other ? { verses: other.verses, notes: null } : null;
   } catch {
     return null;
   }
 }
 
-/** Every chapter's verses of a saved book, for verse previews; null when the book isn't saved. */
+/** Every chapter's verses of a saved translation, for verse previews; null when it isn't saved. */
 export async function readOfflineBook(lang: Lang, bookid: number): Promise<{ chapter: number; verses: Verse[] }[] | null> {
   if (!offlineSupported()) return null;
   try {
-    if (!(await getSavedBook(lang, bookid))) return null;
+    const variant = (await listBookVariants(bookid)).find((b) => b.lang === lang);
+    if (!variant) return null;
     const rows = await transact("readonly", (tx) => {
-      const request = tx.objectStore(CHAPTER_STORE).getAll(chapterRange(bookKey(lang, bookid)));
+      const request = tx.objectStore(CHAPTER_STORE).getAll(chapterRange(variant.key));
       return () => request.result as SavedChapter[];
     });
     return rows.map(({ chapter, verses }) => ({ chapter, verses }));
@@ -198,9 +249,11 @@ export function subscribeDownloads(listener: () => void) {
 }
 
 /** Stable reference between changes, as useSyncExternalStore requires. */
-export const downloadState = (lang: Lang, bookid: number) => states.get(bookKey(lang, bookid)) ?? null;
+export const downloadState = (lang: Lang, bookid: number, notesLang: Lang) =>
+  states.get(bookKey(lang, bookid, notesLang)) ?? null;
 
-export const cancelDownload = (lang: Lang, bookid: number) => controllers.get(bookKey(lang, bookid))?.abort();
+export const cancelDownload = (lang: Lang, bookid: number, notesLang: Lang) =>
+  controllers.get(bookKey(lang, bookid, notesLang))?.abort();
 
 async function fetchWithRetry(source: BookSource, chapter: number, signal: AbortSignal) {
   for (let attempt = 1; ; attempt++) {
@@ -218,8 +271,8 @@ async function fetchWithRetry(source: BookSource, chapter: number, signal: Abort
 }
 
 /** Downloads (or refreshes) one book. Resolves true once it is committed to storage. */
-export async function downloadBook(lang: Lang, bookid: number, source: BookSource): Promise<boolean> {
-  const key = bookKey(lang, bookid);
+export async function downloadBook(lang: Lang, bookid: number, notesLang: Lang, source: BookSource): Promise<boolean> {
+  const key = bookKey(lang, bookid, notesLang);
   if (controllers.has(key) || !BOOKS[bookid - 1]) return false;
   const controller = new AbortController();
   controllers.set(key, controller);
@@ -247,6 +300,7 @@ export async function downloadBook(lang: Lang, bookid: number, source: BookSourc
       ...translationSlug(lang, bookid),
       bookid,
       lang,
+      notesLang,
       version,
       savedAt: Date.now(),
       chapterCount: total,

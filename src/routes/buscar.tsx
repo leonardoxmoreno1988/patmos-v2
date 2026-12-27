@@ -12,6 +12,7 @@ import { readerLinkProps } from "@/lib/reader-links";
 import { allBooksQuery, matchIndex, searchNotes, searchVerses, type Hit } from "@/lib/search";
 import { cn } from "@/lib/utils";
 import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
+import { useTranslationLang } from "@/hooks/use-translation";
 
 type Filter = "all" | "notes" | "bible";
 const PER_PAGE = 20;
@@ -66,8 +67,9 @@ function SearchPage() {
 	const [input, setInput] = useState(q);
 
 	const { lang } = useI18n();
+	const translation = useTranslationLang();
 	const notes = useQuery(allChapterNotesQuery(lang));
-	const books = useQuery({ ...allBooksQuery(lang), enabled: q.trim().length >= 3 });
+	const books = useQuery({ ...allBooksQuery(translation), enabled: q.trim().length >= 3 });
 
 	const query = q.trim();
 
@@ -153,7 +155,7 @@ function SearchPage() {
 					{pageHits.map((h) => (
 						<li key={h.key}>
 							<Link
-								{...readerLinkProps(lang, slugifyBook(h.book), h.chapter, h.verse ? `verse-${h.verse}` : "notas")}
+								{...readerLinkProps(translation, slugifyBook(h.book), h.chapter, h.verse ? `verse-${h.verse}` : "notas")}
 								className="flex items-start gap-3 py-4 transition-colors hover:bg-muted/40"
 							>
 								{h.verse ? (

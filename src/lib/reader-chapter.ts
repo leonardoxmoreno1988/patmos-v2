@@ -29,18 +29,19 @@ export interface ReaderChapter {
  * the server-only module is imported inside the handler, so the Bible data never reaches the browser.
  */
 export const getReaderChapter = createServerFn({ method: "GET" })
-  .inputValidator((input: { bookid: number; chapter: number; lang: Lang }) => input)
+  // notesLang follows the interface language, lang the translation; they default to the same.
+  .inputValidator((input: { bookid: number; chapter: number; lang: Lang; notesLang?: Lang }) => input)
   .handler(async ({ data }): Promise<ReaderChapter> => {
     const { loadReaderChapter } = await import("./reader-chapter.server");
-    return loadReaderChapter(data.bookid, data.chapter, data.lang);
+    return loadReaderChapter(data.bookid, data.chapter, data.lang, data.notesLang ?? data.lang);
   });
 
 /** Content hash of a whole book (text and notes), to tell whether a saved copy is current. */
 export const getBookVersion = createServerFn({ method: "GET" })
-  .inputValidator((input: { bookid: number; lang: Lang }) => input)
+  .inputValidator((input: { bookid: number; lang: Lang; notesLang?: Lang }) => input)
   .handler(async ({ data }): Promise<string> => {
     const { loadBookVersion } = await import("./reader-chapter.server");
-    return loadBookVersion(data.bookid, data.lang);
+    return loadBookVersion(data.bookid, data.lang, data.notesLang ?? data.lang);
   });
 
 const SLOW_REQUEST_MS = 4000;
@@ -55,9 +56,9 @@ const whenSlow = (saved: () => Promise<ReaderChapter | null>) =>
  * The server's chapter, falling back to the saved copy when offline, when the request fails, or
  * when it arrives without notes. Without a saved copy it behaves like the server call alone.
  */
-async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang): Promise<ReaderChapter> {
+async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang, notesLang: Lang): Promise<ReaderChapter> {
   const saved = async () => {
-    const copy = await readOfflineChapter(lang, bookid, chapter);
+    const copy = await readOfflineChapter(lang, bookid, chapter, notesLang);
     return copy ? { ...copy, offline: true } : null;
   };
   if (typeof window !== "undefined" && !navigator.onLine) {
@@ -65,7 +66,7 @@ async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang): 
     if (copy) return copy;
   }
   try {
-    const request = getReaderChapter({ data: { bookid, chapter, lang } });
+    const request = getReaderChapter({ data: { bookid, chapter, lang, notesLang } });
     const fresh = typeof window === "undefined" ? await request : await Promise.race([request, whenSlow(saved)]);
     return fresh.notes === null ? ((await saved()) ?? fresh) : fresh;
   } catch (error) {
@@ -75,9 +76,9 @@ async function fetchReaderChapter(bookid: number, chapter: number, lang: Lang): 
   }
 }
 
-export const readerChapterQuery = (bookid: number, chapter: number, lang: Lang) => ({
-  queryKey: ["reader-chapter", lang, bookid, chapter] as const,
-  queryFn: () => fetchReaderChapter(bookid, chapter, lang),
+export const readerChapterQuery = (bookid: number, chapter: number, lang: Lang, notesLang: Lang = lang) => ({
+  queryKey: ["reader-chapter", lang, bookid, chapter, notesLang] as const,
+  queryFn: () => fetchReaderChapter(bookid, chapter, lang, notesLang),
   // Run even when the browser reports offline, so the saved copy can answer.
   networkMode: "always" as const,
   // Same session-long caching as the notes query it replaces; a saved copy is refetched next time.

@@ -5,6 +5,11 @@ export const en: Dictionary = {
     homeLabel: "Patmos — home",
   },
   menu: {
+    explore: "Explore",
+    study: "Study",
+    account: "Account",
+    studyBible: "Study Bible",
+    preferences: "Preferences",
     open: "Open menu",
     language: "Language / Idioma",
     theme: "Theme",
@@ -52,6 +57,10 @@ export const en: Dictionary = {
     booksCta: "Books & Publications",
   },
   reader: {
+    options: "Options",
+    translation: "Translation",
+    notesNotSaved: "English notes aren't saved for offline reading.",
+    notesOnlyOther: "No English notes for this chapter yet. They are available with the interface in Spanish.",
     textSize: "Text size",
     textSmaller: "Smaller text",
     textLarger: "Larger text",
@@ -76,6 +85,10 @@ export const en: Dictionary = {
     clearSearch: "Clear search",
   },
   offline: {
+    heading: "Offline book",
+    notesIn: (lang: "es" | "en"): string => (lang === "es" ? "Spanish notes" : "English notes"),
+    notSaved: "This book isn't saved.",
+    others: "Other saved copies of this book",
     save: (book: string) => `Save ${book} offline`,
     progress: (done: number, total: number) => `Downloading ${done}/${total} chapters`,
     saved: "Book saved",
@@ -101,7 +114,7 @@ export const en: Dictionary = {
       `Historical and dispensational context of ${book} ${chapter}`,
     ],
     askContext: "Create a free account to ask Patmos, highlight verses, and save study notes.",
-    verseQuestion: (book: string, ref: string) => `Explain ${book} ${ref} in its KJV context`,
+    verseQuestion: (book: string, ref: string) => `Explain ${book} ${ref} in context`,
     conversionTitle: "Continue your KJV study with Patmos",
     conversionPoints: [
       "Track your reading progress across all 66 books",

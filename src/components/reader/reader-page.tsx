@@ -19,10 +19,10 @@ import { adjacentChapters, notesToHtml } from "@/lib/bible-notes";
 import { bookIdOf, readerPath, type SlugLang } from "@/lib/bible-slugs";
 import { readerChapterQuery, type ReaderChapter } from "@/lib/reader-chapter";
 import { useI18n } from "@/i18n";
-import { OfflineBookControl } from "@/components/reader/offline-book-control";
+import { ReaderOptions } from "@/components/reader/reader-options";
+import { saveTranslation } from "@/hooks/use-translation";
 import { useOnline } from "@/hooks/use-online";
 import { useReaderScale } from "@/hooks/use-reader-scale";
-import { FontSizeControl } from "@/components/reader/font-size-control";
 import { toast } from "sonner";
 import { plainText } from "@/lib/seo";
 import { recordReadChapter } from "@/lib/reading-progress";
@@ -169,21 +169,31 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
  const book = BOOKS[bookId - 1]!;
  const chapter = cap;
-  const { t } = useI18n();
+    // Text and notes come from the loader (server-rendered); the router keeps the previous page on
+  // screen until the next chapter's loader resolves. `lang` is the translation the URL fixes, while
+  // notes follow the interface language: when they differ, the notes are fetched separately.
+  const { t, lang: notesLang } = useI18n();
   const readerScale = useReaderScale();
-  // Text and notes come from the loader (server-rendered); the router keeps the previous page on
-  // screen until the next chapter's loader resolves.
   const verses = page.verses;
-  const noteSections = page.notes ?? [];
- const hasNotes = noteSections.length > 0;
+  const sameLang = notesLang === lang;
+  const parallel = useQuery({ ...readerChapterQuery(bookId, cap, lang, notesLang), enabled: !sameLang });
+  const shown = sameLang ? page : parallel.data;
+  const notesPending = !sameLang && parallel.isPending;
+  const noteSections = shown?.notes ?? [];
+  const hasNotes = noteSections.length > 0;
+  // The loader's notes (the translation's language) exist, to say so when the others don't.
+  const otherNotesExist = !sameLang && Boolean(page.notes?.length);
   const queryClient = useQueryClient();
   // Prefetch the neighbouring chapters so the prev/next arrows don't wait on the server.
   useEffect(() => {
     for (const n of adjacentChapters(bookId, chapter)) {
       const neighbour = BOOKS.find((b) => b.code === n.bookUsfm);
-      if (neighbour) void queryClient.prefetchQuery(readerChapterQuery(neighbour.bookid, n.chapter, lang));
+      if (neighbour) {
+        void queryClient.prefetchQuery(readerChapterQuery(neighbour.bookid, n.chapter, lang));
+        if (notesLang !== lang) void queryClient.prefetchQuery(readerChapterQuery(neighbour.bookid, n.chapter, lang, notesLang));
+      }
     }
-  }, [queryClient, bookId, chapter, lang]);
+  }, [queryClient, bookId, chapter, lang, notesLang]);
  const chapterCount = CHAPTER_COUNTS[bookId] ?? 1;
  const loading = useRouterState({ select: (s) => s.isLoading });
 
@@ -203,11 +213,12 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
   const [consultaKey, setConsultaKey] = useState(0);
   // Mobile only: which column is showing. Desktop shows both regardless.
   const [mobileTab, setMobileTab] = useState<"text" | "notes">("text");
-  const tabBarRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
   // The tab a visitor should see. Search-engine landings and note links open on the notes, but
   // only when the chapter has notes; moving between chapters inside the app opens the text.
   const landedOn = useRef<string | null>(null);
   useEffect(() => {
+    if (notesPending) return;
     const key = `${bookId}:${chapter}`;
     if (landedOn.current === key) return;
     const firstVisit = landedOn.current === null;
@@ -225,14 +236,16 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     const landedFromSearch =
      firstVisit && (cameFromSearchEngine() || textFragmentIsInNotes(notesText, versesText));
     setMobileTab(landedFromSearch ? "notes" : "text");
-  }, [bookId, chapter]);
+  }, [bookId, chapter, hasNotes, notesPending]);
   const selectMobileTab = (tab: "text" | "notes") => {
     if (tab === "notes") setSelectedVerses([]);
     setMobileTab(tab);
-    const bar = tabBarRef.current;
-    if (bar) {
-      const top = bar.getBoundingClientRect().top;
-      if (top < 0) window.scrollTo({ top: window.scrollY + top - 8, behavior: "smooth" });
+    // Scrolled into the other tab's text: return to the start of the content, below the toolbar.
+    const content = document.getElementById("reader-content");
+    const top = content?.getBoundingClientRect().top;
+    const bar = toolbarRef.current?.getBoundingClientRect().bottom;
+    if (top !== undefined && bar !== undefined && top < bar) {
+      window.scrollTo({ top: window.scrollY + top - bar, behavior: "smooth" });
     }
   };
   // Bottom fade on the notes column: shown only while there is more text below.
@@ -253,7 +266,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       observer?.disconnect();
       window.removeEventListener("resize", updateCanScrollDown);
     };
-  }, [bookId, chapter, page.notes, userId, readerScale]);
+  }, [bookId, chapter, shown?.notes, userId, readerScale]);
   const openAuth = (tab: "signin" | "signup", context?: string) => {
     setAuthTab(tab);
     setAuthContext(context);
@@ -270,6 +283,11 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     if (online) preloadConsulta();
   };
   // Signed-out readers are asked to create an account first; signed-in readers get the panel.
+  const openConsultaPanel = () => {
+    if (!consultaOpen && blockedOffline()) return;
+    setConsultaQuestion("");
+    setConsultaOpen((o) => !o);
+  };
   const askPatmos = (question: string) => {
     if (blockedOffline()) return;
     if (!userId) {
@@ -328,7 +346,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    el.scrollIntoView({ behavior: "smooth", block: "center" });
   }, 80);
   return () => window.clearTimeout(t);
- }, [libro, cap, page.notes, verses]);
+ }, [libro, cap, shown?.notes, verses]);
 
  /** Deep linking: scrolls to and flashes the element referenced by the URL hash. */
  useEffect(() => {
@@ -357,20 +375,40 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    }
   }, 120);
   return () => window.clearTimeout(t);
- }, [hash, libro, cap, verses, page.notes]);
+ }, [hash, libro, cap, verses, shown?.notes]);
 
- // Notes render only when the chapter has some; a failed fetch shows a message instead.
- const renderNotes = () =>
- hasNotes ? (
-  <StudyNoteCard
-   notes={noteSections}
-   flashedId={flashNoteId}
-   onRefClick={goToReference}
-   onVerseClick={scrollToVerse}
-  />
- ) : (
-  <p data-nosnippet className="text-sm text-muted-foreground">{t.reader.noNotes}</p>
- );
+ // Notes render only when the chapter has some; otherwise say why the pane is empty.
+ const renderNotes = () => {
+  if (hasNotes)
+   return (
+    <StudyNoteCard
+     notes={noteSections}
+     translation={lang}
+     flashedId={flashNoteId}
+     onRefClick={goToReference}
+     onVerseClick={scrollToVerse}
+    />
+   );
+  const message = notesPending
+   ? t.verse.loading
+   : !shown || shown.notes === null
+     ? shown?.offline
+       ? t.reader.notesNotSaved
+       : t.reader.loadError
+     : otherNotesExist
+       ? t.reader.notesOnlyOther
+       : t.reader.noNotes;
+  return (
+   <p data-nosnippet className="text-sm text-muted-foreground">
+    {message}
+   </p>
+  );
+ };
+ const changeTranslation = (next: typeof lang) => {
+  saveTranslation(next);
+  void navigate({ href: readerPath(next, bookId, chapter) + window.location.hash });
+ };
+
  const goTo = (nextBook: number, nextChapter: number) => {
   const target = BOOKS.find((b) => b.bookid === nextBook);
   if (!target) return;
@@ -453,90 +491,114 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    <SiteHeader />
 
 
-   <div data-nosnippet className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]">
-    <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-6 sm:gap-4">
-     <div className="flex w-full min-w-0 items-center justify-between gap-3 sm:w-auto sm:justify-start">
-      <div className="flex items-center gap-3 sm:gap-4">
-       <Selector
-        label={t.reader.book}
-        value={bookId}
-        options={BOOKS.map((b) => ({
-         value: b.bookid,
-         label: bookName(b, lang),
-         aliases: b.name === "Revelación" ? ["Apocalipsis", "Apocalypse"] : undefined,
-        }))}
-        onSelect={(v) => goTo(v, 1)}
-        searchable
-        searchPlaceholder={t.reader.searchBook}
-        emptyMessage={t.reader.noBooksFound}
-        clearLabel={t.reader.clearSearch}
-       />
-       <Selector
-        label={t.reader.chapter}
-        value={chapter}
-        options={Array.from({ length: chapterCount }, (_, i) => ({
-         value: i + 1,
-         label: String(i + 1),
-        }))}
-        onSelect={(v) => goTo(bookId, v)}
-        columns={5}
-        groupByTestament={false}
-        itemClassName="text-base font-medium"
-       />
-       {lastOrigin ? (
-        <button
-         type="button"
-         onClick={goBack}
-         className="ml-2 hidden cursor-pointer whitespace-nowrap text-sm font-medium text-[#000f37] underline underline-offset-4 decoration-[#000f37] hover:text-[#000f37] hover:decoration-[#000f37] dark:text-[#ffffff] dark:decoration-[#ffffff] dark:hover:text-[#ffffff] dark:hover:decoration-[#ffffff] sm:inline"
-        >
-         {t.reader.back}
-        </button>
-       ) : null}
-      </div>
-
-      <div className="flex shrink-0 items-center gap-2">
+   <div
+    ref={toolbarRef}
+    data-nosnippet
+    className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
+   >
+    <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
+     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+      <Selector
+       label={t.reader.book}
+       value={bookId}
+       options={BOOKS.map((b) => ({
+        value: b.bookid,
+        label: bookName(b, lang),
+        aliases: b.name === "Revelación" ? ["Apocalipsis", "Apocalypse"] : undefined,
+       }))}
+       onSelect={(v) => goTo(v, 1)}
+       searchable
+       searchPlaceholder={t.reader.searchBook}
+       emptyMessage={t.reader.noBooksFound}
+       clearLabel={t.reader.clearSearch}
+       className="min-w-0 !shrink"
+      />
+      <Selector
+       label={t.reader.chapter}
+       value={chapter}
+       options={Array.from({ length: chapterCount }, (_, i) => ({
+        value: i + 1,
+        label: String(i + 1),
+       }))}
+       onSelect={(v) => goTo(bookId, v)}
+       columns={5}
+       groupByTestament={false}
+       itemClassName="text-base font-medium"
+      />
+      {lastOrigin ? (
        <button
         type="button"
-        onClick={prev}
-        aria-label={t.reader.prevChapter}
-        className="grid h-11 w-11 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+        onClick={goBack}
+        className="ml-2 hidden cursor-pointer whitespace-nowrap text-sm font-medium text-[#000f37] underline underline-offset-4 decoration-[#000f37] dark:text-[#ffffff] dark:decoration-[#ffffff] sm:inline"
        >
-        <ChevronLeft className="h-[18px] w-[18px]" />
+        {t.reader.back}
        </button>
-       <button
-        type="button"
-        onClick={next}
-        aria-label={t.reader.nextChapter}
-        className="grid h-11 w-11 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-       >
-        <ChevronRight className="h-[18px] w-[18px]" />
-       </button>
-      </div>
+      ) : null}
      </div>
 
-     {lastOrigin ? (
+     <div className="flex shrink-0 items-center sm:gap-2">
       <button
        type="button"
-       onClick={goBack}
-       className="mt-2 inline-block cursor-pointer whitespace-nowrap text-sm font-medium text-[#000f37] underline underline-offset-4 decoration-[#000f37] hover:text-[#000f37] hover:decoration-[#000f37] dark:text-[#ffffff] dark:decoration-[#ffffff] dark:hover:text-[#ffffff] dark:hover:decoration-[#ffffff] sm:hidden"
+       onClick={prev}
+       aria-label={t.reader.prevChapter}
+       className="grid h-11 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:w-11"
       >
-       {t.reader.back}
+       <ChevronLeft className="h-[18px] w-[18px]" />
       </button>
-     ) : null}
+      <button
+       type="button"
+       onClick={next}
+       aria-label={t.reader.nextChapter}
+       className="grid h-11 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:w-11"
+      >
+       <ChevronRight className="h-[18px] w-[18px]" />
+      </button>
+     </div>
 
-     <FontSizeControl />
-
-     {/* Beside the book selector, not the chapter heading: it saves the whole book. */}
-     <OfflineBookControl
+     <ReaderOptions
       bookid={bookId}
       bookLabel={bookName(book, lang)}
       lang={lang}
+      notesLang={notesLang}
       servedOffline={page.offline === true}
+      onTranslationChange={changeTranslation}
      />
     </nav>
+
+    {/* Below lg: text, notes and Ask Patmos as tabs, so nothing floats over the reading text. */}
+    <div className="mx-auto mt-1 flex max-w-7xl gap-4 border-b border-black/10 px-4 dark:border-white/10 sm:px-6 lg:hidden">
+     {(["text", "notes"] as const).map((tab) => (
+      <button
+       key={tab}
+       type="button"
+       onClick={() => selectMobileTab(tab)}
+       className={`-mb-px whitespace-nowrap border-b-2 py-2.5 text-[13px] transition-colors sm:text-sm ${
+        mobileTab === tab ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+       }`}
+      >
+       {tab === "text" ? t.reader.tabText : t.reader.tabNotes}
+      </button>
+     ))}
+     <button
+      type="button"
+      data-consulta-tab=""
+      onPointerEnter={preloadConsultaOnline}
+      onFocus={preloadConsultaOnline}
+      onClick={openConsultaPanel}
+      className="ml-auto flex items-center gap-1.5 whitespace-nowrap py-2.5 text-[13px] sm:text-sm text-muted-foreground transition-colors hover:text-foreground"
+     >
+      <MessageSquare className="h-3.5 w-3.5 shrink-0 max-[359px]:hidden" aria-hidden="true" />
+      {t.reader.consulta}
+     </button>
+     {lastOrigin ? (
+      <button type="button" onClick={goBack} className="whitespace-nowrap text-sm font-medium text-foreground underline underline-offset-4 sm:hidden">
+       {t.reader.back}
+      </button>
+     ) : null}
+    </div>
    </div>
 
-   <main className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-12 lg:items-start lg:gap-16">
+   <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:grid-cols-12 lg:items-start lg:gap-16">
      <article id="bible-text-section" className="scroll-mt-[8rem] lg:col-span-7">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
@@ -550,25 +612,6 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
          {TRANSLATIONS[lang]}
         </span>
        </div>
-      </div>
-
-      <div
-       ref={tabBarRef}
-       data-nosnippet
-       className="sticky top-0 z-20 -mx-4 mb-5 flex gap-6 border-b border-black/10 bg-background/95 px-4 backdrop-blur-sm dark:border-white/10 lg:hidden"
-      >
-       {(["text", "notes"] as const).map((tab) => (
-        <button
-         key={tab}
-         type="button"
-         onClick={() => selectMobileTab(tab)}
-         className={`-mb-px border-b-2 py-3 text-sm transition-colors ${
-          mobileTab === tab ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
-         }`}
-        >
-         {tab === "text" ? t.reader.tabText : t.reader.tabNotes}
-        </button>
-       ))}
       </div>
 
       <div
@@ -614,9 +657,6 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </article>
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
-    {page.notes === null ? (
-     <p className="text-sm text-muted-foreground lg:col-span-5">{t.reader.loadError}</p>
-    ) : (
      <div className={`relative lg:col-span-5 lg:sticky lg:top-[8rem] lg:h-[calc(100vh-8rem)] ${mobileTab === "notes" ? "block" : "hidden lg:block"}`}>
      <section
       id="study-notes"
@@ -642,7 +682,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
         <div className="mt-10">
          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t.funnel.explore}</p>
          <div className="mt-3 flex flex-col items-start gap-2">
-          {t.funnel.pills(bookName(book, lang), chapter).map((question) => (
+          {t.funnel.pills(bookName(book, notesLang), chapter).map((question) => (
            <button
             key={question}
             type="button"
@@ -683,7 +723,6 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-20 bg-linear-to-t from-background via-background/85 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
      />
      </div>
-    )}
    </main>
 
    <div data-nosnippet className="w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6">
@@ -701,7 +740,8 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      userId={userId}
      book={book.name}
      chapter={chapter}
-     selection={selectedVerses.map((n) => ({
+     translation={lang}
+    selection={selectedVerses.map((n) => ({
       verse: n,
       text: verses.find((v) => v.verse === n)?.text ?? "",
      }))}
@@ -714,33 +754,29 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      }}
      onRequireAuth={() => openAuth("signin")}
      onAsk={() =>
-      askPatmos(t.funnel.verseQuestion(bookName(book, lang), chapter + ":" + formatVerseList(selectedVerses)))
+      askPatmos(t.funnel.verseQuestion(bookName(book, notesLang), chapter + ":" + formatVerseList(selectedVerses)))
      }
     />
    ) : null}
 
 
    {selectedVerses.length === 0 ? (
-            <button
-              type="button"
-              data-consulta-fab=""
-              onPointerEnter={preloadConsultaOnline}
-              onFocus={preloadConsultaOnline}
-              onClick={() => {
-                if (!consultaOpen && blockedOffline()) return;
-                setConsultaQuestion("");
-                setConsultaOpen((o) => !o);
-              }}
+    <button
+     type="button"
+     data-consulta-fab=""
+     onPointerEnter={preloadConsultaOnline}
+     onFocus={preloadConsultaOnline}
+     onClick={openConsultaPanel}
      aria-label={consultaOpen ? t.reader.closeConsulta : t.reader.openConsulta}
-               className={
-                 consultaOpen
-                   ? "fixed bottom-6 z-[60] inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90 max-sm:hidden sm:right-[29.5rem]"
-                   : "fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90"
-               }
-             >
-               <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-               {t.reader.consulta}
-            </button>
+     className={
+      consultaOpen
+       ? "fixed bottom-6 z-[60] inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90 max-lg:hidden lg:right-[29.5rem]"
+       : "fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-lg bg-fab px-4 py-2.5 text-sm font-medium text-fab-foreground shadow-xl transition-colors hover:bg-fab/90 max-lg:hidden"
+     }
+    >
+     <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+     {t.reader.consulta}
+    </button>
    ) : null}
 
    <LazyConsultaPatmos
@@ -750,6 +786,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     onOpenChange={setConsultaOpen}
     userId={userId}
     book={book.name}
+    translation={lang}
     chapter={chapter}
     verses={selectedVerses}
     chapterText={verses.map((v) => `${v.verse} ${v.text}`).join("\n")}

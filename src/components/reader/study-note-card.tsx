@@ -1,5 +1,6 @@
 import { createElement, useState, type ReactNode } from "react";
 
+import type { Lang } from "@/i18n";
 import { noteLabel, type BibleNote } from "@/lib/bible-notes";
 import type { NoteNode, StudyNote } from "@/lib/reader-chapter";
 import type { ScriptureRef } from "@/lib/scripture-refs";
@@ -67,11 +68,14 @@ export function noteAnchorIds(notes: Pick<BibleNote, "id" | "verse_start" | "ver
 /** One section per verse range or topical heading. */
 export function StudyNoteCard({
   notes,
+  translation,
   flashedId,
   onRefClick,
   onVerseClick,
 }: {
   notes: StudyNote[];
+  /** Translation that reference previews and links open in. */
+  translation: Lang;
   /** Anchor id of the section to flash after a hash jump. */
   flashedId?: string | null;
   onRefClick?: (ref: ScriptureRef & { originId?: string }) => void;
@@ -87,6 +91,7 @@ export function StudyNoteCard({
       key={key}
       token={token}
       isMobile={isMobile}
+      lang={translation}
       onMobileOpen={setSheet}
       {...(onRefClick ? { onRefClick } : {})}
     />
@@ -131,6 +136,7 @@ export function StudyNoteCard({
 
       {sheet ? (
         <VerseSheet
+          lang={translation}
           target={sheet}
           onClose={() => setSheet(null)}
           onGoToChapter={() => {

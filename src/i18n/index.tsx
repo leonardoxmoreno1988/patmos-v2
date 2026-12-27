@@ -1,8 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { useMatch, useNavigate } from "@tanstack/react-router";
+import { useMatch } from "@tanstack/react-router";
 import { es, type Dictionary } from "./es";
 import { en } from "./en";
-import { readerPathForSlug } from "@/lib/bible-slugs";
 
 export type Lang = "es" | "en";
 
@@ -40,9 +39,6 @@ function getBrowserLang(): Lang {
   return preferred.toLowerCase().startsWith("en") ? "en" : DEFAULT_LANG;
 }
 
-/** Explicit choice first, then the browser language on a first visit. Client-only. */
-const getPreferredLang = (): Lang => getSavedLang() ?? getBrowserLang();
-
 /** The reader routes: the language is part of the path (/leer/... Spanish, /en/read/... English). */
 export const READER_ROUTES = { es: "/leer/$libro/$cap", en: "/en/read/$libro/$cap" } as const;
 
@@ -66,49 +62,41 @@ export function useUrlLang(): Lang | null {
 }
 
 /**
- * Language resolution, highest priority first:
- * 1. The URL on reader routes (/leer/... is Spanish, /en/read/... English). It is never overridden
- *    and never redirected, so shared links open in their own language and the server renders them
- *    in it.
- * 2. Elsewhere, the language of the reader page this tab came from, so leaving /en/read/... for the
- *    dashboard stays in English.
- * 3. The choice saved by a language switcher.
- * 4. The browser/OS language (first visit).
- * 2-4 need `window`, so they apply after mount: the server and the hydration render both use
- * DEFAULT_LANG on pages without a URL language, keeping hydration identical to the cached HTML.
+ * Interface language (also the language of the study notes). It is independent of the Bible
+ * translation, which the reader URL fixes (/leer/... is RV1865, /en/read/... is KJV), and switching
+ * it never navigates. Highest priority first:
+ * 1. The choice saved by a language switcher.
+ * 2. The language of the reader URL (or of the last one this tab showed).
+ * 3. Elsewhere, the browser/OS language. Reader pages deliberately skip this, so a crawler or a
+ *    first-time visitor keeps the page in the language it was served in.
+ * The server and the hydration render use the URL (or DEFAULT_LANG), keeping hydration identical to
+ * the cached HTML; the saved choice applies after mount.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const reader = useReaderMatch();
-  const urlLang = reader?.lang ?? null;
-  const navigate = useNavigate();
-  // null until mounted. Visiting a reader URL updates it for this tab but doesn't save it: only an
-  // explicit switch does, so opening a shared Spanish link doesn't replace an English OS default.
-  const [sessionLang, setSessionLang] = useState<Lang | null>(null);
-  const lang = urlLang ?? sessionLang ?? DEFAULT_LANG;
+  const urlLang = useReaderMatch()?.lang ?? null;
+  // null until mounted, or while nothing was chosen.
+  const [chosen, setChosen] = useState<Lang | null>(null);
+  const [fallback, setFallback] = useState<Lang | null>(null);
+  const lang = chosen ?? urlLang ?? fallback ?? DEFAULT_LANG;
 
   useEffect(() => {
-    setSessionLang((current) => urlLang ?? current ?? getPreferredLang());
+    setChosen((current) => current ?? getSavedLang());
+    setFallback((current) => urlLang ?? current ?? getBrowserLang());
   }, [urlLang]);
 
+  // On reader pages <html lang> describes the text being read; elsewhere, the interface.
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = urlLang ?? lang;
+  }, [urlLang, lang]);
 
-  const setLang = useCallback(
-    (next: Lang) => {
-      setSessionLang(next);
-      try {
-        window.localStorage.setItem(KEY, next);
-      } catch {
-        /* choice still applies for this session */
-      }
-      // Same book and chapter in the other language; the current verse anchor carries over.
-      if (reader && reader.lang !== next) {
-        void navigate({ href: readerPathForSlug(next, reader.libro, Number(reader.cap)) + window.location.hash });
-      }
-    },
-    [navigate, reader],
-  );
+  const setLang = useCallback((next: Lang) => {
+    setChosen(next);
+    try {
+      window.localStorage.setItem(KEY, next);
+    } catch {
+      /* choice still applies for this session */
+    }
+  }, []);
 
   const value = useMemo(() => ({ lang, setLang, t: DICTIONARIES[lang] }), [lang, setLang]);
 

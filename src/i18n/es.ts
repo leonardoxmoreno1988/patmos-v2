@@ -3,6 +3,11 @@ export const es = {
     homeLabel: "Patmos — inicio",
   },
   menu: {
+    explore: "Explorar",
+    study: "Estudio",
+    account: "Cuenta",
+    studyBible: "Biblia de estudio",
+    preferences: "Preferencias",
     open: "Abrir menú",
     // Bilingual on purpose: lets someone who can't read the current language find the switch.
     language: "Idioma / Language",
@@ -51,6 +56,10 @@ export const es = {
     booksCta: "Libros y Publicaciones",
   },
   reader: {
+    options: "Opciones",
+    translation: "Traducción",
+    notesNotSaved: "Las notas en español no están guardadas para leer sin conexión.",
+    notesOnlyOther: "Aún no hay notas en español para este capítulo. Están disponibles con la interfaz en inglés.",
     textSize: "Tamaño del texto",
     textSmaller: "Reducir el texto",
     textLarger: "Agrandar el texto",
@@ -75,6 +84,10 @@ export const es = {
     clearSearch: "Borrar búsqueda",
   },
   offline: {
+    heading: "Libro sin conexión",
+    notesIn: (lang: "es" | "en"): string => (lang === "es" ? "notas en español" : "notas en inglés"),
+    notSaved: "Este libro no está guardado.",
+    others: "Otras copias guardadas de este libro",
     save: (book: string) => `Guardar ${book} sin conexión`,
     progress: (done: number, total: number) => `Descargando ${done}/${total} capítulos`,
     saved: "Libro guardado",

@@ -125,23 +125,23 @@ async function withNodes(notes: BibleNote[], lang: Lang): Promise<StudyNote[]> {
   return out;
 }
 
-export async function loadReaderChapter(bookid: number, chapter: number, lang: Lang): Promise<ReaderChapter> {
+export async function loadReaderChapter(bookid: number, chapter: number, lang: Lang, notesLang: Lang = lang): Promise<ReaderChapter> {
   const book = BOOKS.find((b) => b.bookid === bookid);
   if (!book) throw new Error(`Libro no encontrado: ${bookid}`);
   const [verses, notes] = await Promise.all([
     chapterVerses(bookid, chapter, lang),
     // A failed notes fetch must not take the page down; the client shows a message instead.
-    fetchChapterNotes(book.code, chapter, lang)
-      .then((rows) => withNodes(rows, lang))
+    fetchChapterNotes(book.code, chapter, notesLang)
+      .then((rows) => withNodes(rows, notesLang))
       .catch(() => null),
   ]);
   return { verses, notes };
 }
 
-export async function loadBookVersion(bookid: number, lang: Lang): Promise<string> {
+export async function loadBookVersion(bookid: number, lang: Lang, notesLang: Lang = lang): Promise<string> {
   const book = BOOKS.find((b) => b.bookid === bookid);
   if (!book) throw new Error(`Libro no encontrado: ${bookid}`);
-  const [chapters, notes] = await Promise.all([readBook(lang, bookid), fetchBookNoteRows(book.code, lang)]);
+  const [chapters, notes] = await Promise.all([readBook(lang, bookid), fetchBookNoteRows(book.code, notesLang)]);
   return createHash("sha256").update(JSON.stringify([chapters, notes])).digest("hex").slice(0, 16);
 }
 

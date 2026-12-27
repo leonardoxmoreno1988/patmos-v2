@@ -2,9 +2,9 @@ import { DEFAULT_SCALE, READER_SCALES, setReaderScale, useReaderScale } from "@/
 import { useI18n } from "@/i18n";
 
 const BUTTON =
-  "grid h-9 min-w-9 cursor-pointer place-items-center rounded-full px-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-muted-foreground sm:h-11";
+  "h-9 flex-1 cursor-pointer rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:cursor-default disabled:hover:bg-transparent";
 
-/** A- / A+ for the verse text and study notes, with a reset once the size has changed. */
+/** A- / 100% / A+ for the verse text and study notes; the percentage resets to the default. */
 export function FontSizeControl() {
   const { t } = useI18n();
   const scale = useReaderScale();
@@ -13,35 +13,38 @@ export function FontSizeControl() {
   const larger = READER_SCALES[index + 1];
 
   return (
-    <div role="group" aria-label={t.reader.textSize} className="flex shrink-0 items-center">
-      <button
-        type="button"
-        onClick={() => smaller !== undefined && setReaderScale(smaller)}
-        disabled={smaller === undefined}
-        aria-label={t.reader.textSmaller}
-        className={`${BUTTON} text-xs font-medium`}
-      >
-        A−
-      </button>
-      <button
-        type="button"
-        onClick={() => larger !== undefined && setReaderScale(larger)}
-        disabled={larger === undefined}
-        aria-label={t.reader.textLarger}
-        className={`${BUTTON} text-base font-medium`}
-      >
-        A+
-      </button>
-      {/* Stays in the layout at the default size, so the toolbar doesn't shift. */}
-      <button
-        type="button"
-        onClick={() => setReaderScale(DEFAULT_SCALE)}
-        aria-label={t.reader.textReset}
-        title={t.reader.textReset}
-        className={`${BUTTON} text-[11px] tabular-nums ${scale === DEFAULT_SCALE ? "invisible" : ""}`}
-      >
-        {Math.round(scale * 100)}%
-      </button>
+    <div>
+      <p className="mb-1.5 text-xs text-muted-foreground">{t.reader.textSize}</p>
+      <div role="group" aria-label={t.reader.textSize} className="flex items-center rounded-full bg-foreground/[0.05] p-0.5">
+        <button
+          type="button"
+          onClick={() => smaller !== undefined && setReaderScale(smaller)}
+          disabled={smaller === undefined}
+          aria-label={t.reader.textSmaller}
+          className={`${BUTTON} text-xs font-medium disabled:opacity-30`}
+        >
+          A−
+        </button>
+        <button
+          type="button"
+          onClick={() => setReaderScale(DEFAULT_SCALE)}
+          disabled={scale === DEFAULT_SCALE}
+          aria-label={t.reader.textReset}
+          title={t.reader.textReset}
+          className={`${BUTTON} text-xs tabular-nums`}
+        >
+          {Math.round(scale * 100)}%
+        </button>
+        <button
+          type="button"
+          onClick={() => larger !== undefined && setReaderScale(larger)}
+          disabled={larger === undefined}
+          aria-label={t.reader.textLarger}
+          className={`${BUTTON} text-base font-medium disabled:opacity-30`}
+        >
+          A+
+        </button>
+      </div>
     </div>
   );
 }

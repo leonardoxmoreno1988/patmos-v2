@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/lib/supabase";
 import { linkifyScriptureMarkdown } from "@/lib/scripture-refs";
-import { localizeBookName } from "@/lib/bible";
+import { TRANSLATIONS, localizeBookName } from "@/lib/bible";
 import { useI18n, type Lang } from "@/i18n";
 import { readerPathForSlug, type SlugLang } from "@/lib/bible-slugs";
 
@@ -52,6 +52,8 @@ interface Props {
   initialScope?: "passage" | "bible";
   /** Pre-fills the question box when the panel opens. */
   initialQuestion?: string;
+  /** Translation of `chapterText`, when it differs from the interface language. */
+  translation?: Lang;
 }
 
 type Status = "ready" | "submitted" | "streaming" | "error";
@@ -141,9 +143,12 @@ function ConsultaChat({
   initialView,
   initialScope,
   initialQuestion,
+  translation,
 }: Props & { userId: string }) {
   const navigate = useNavigate();
   const { t, lang } = useI18n();
+  const textLang = translation ?? lang;
+  const textName = TRANSLATIONS[textLang];
   // Active session: only the messages of the current consultation (or one loaded
   // from Registros Históricos). Never a merge of the whole history.
   const [messages, setMessages] = useState<ChatMsg[]>([]);
@@ -242,8 +247,8 @@ function ConsultaChat({
     lang === "en" ? `[Passage: ${passageLabel}] ${query}` : `[Pasaje: ${passage}] ${query}`;
   const readerContext = () =>
     lang === "en"
-      ? `<ACTIVE_READER_CONTEXT>\n[Book: ${localizeBookName(book, "en")} | Chapter: ${chapter}]\n\n=== CURRENT CHAPTER BIBLE TEXT (KJV) ===\n${chapterText || "(not available)"}\n\n=== STUDY NOTES SHOWN ON SCREEN ===\n${chapterNotes || "(no notes for this chapter)"}\n</ACTIVE_READER_CONTEXT>`
-      : `<ACTIVE_READER_CONTEXT>\n[Libro: ${book} | Capítulo: ${chapter}]\n\n=== TEXTO BÍBLICO DEL CAPÍTULO ACTUAL ===\n${chapterText || "(no disponible)"}\n\n=== NOTAS DE ESTUDIO VISIBLES EN PANTALLA ===\n${chapterNotes || "(sin notas para este capítulo)"}\n</ACTIVE_READER_CONTEXT>`;
+      ? `<ACTIVE_READER_CONTEXT>\n[Book: ${localizeBookName(book, "en")} | Chapter: ${chapter}]\n\n=== CURRENT CHAPTER BIBLE TEXT (${textName}) ===\n${chapterText || "(not available)"}\n\n=== STUDY NOTES SHOWN ON SCREEN ===\n${chapterNotes || "(no notes for this chapter)"}\n</ACTIVE_READER_CONTEXT>`
+      : `<ACTIVE_READER_CONTEXT>\n[Libro: ${book} | Capítulo: ${chapter}]\n\n=== TEXTO BÍBLICO DEL CAPÍTULO ACTUAL (${textName}) ===\n${chapterText || "(no disponible)"}\n\n=== NOTAS DE ESTUDIO VISIBLES EN PANTALLA ===\n${chapterNotes || "(sin notas para este capítulo)"}\n</ACTIVE_READER_CONTEXT>`;
 
   const send = async (text: string) => {
     const query = text.trim();

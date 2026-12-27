@@ -18,6 +18,7 @@ import { SiteHeader } from "@/components/reader/site-header";
 import { PUBLIC_PAGE_HEADERS, seoHead } from "@/lib/seo";
 import { useI18n } from "@/i18n";
 import { readerLinkProps } from "@/lib/reader-links";
+import { useTranslationLang } from "@/hooks/use-translation";
 
 export const Route = createFileRoute('/dashboard')({
   staticData: { sitemap: false },
@@ -69,6 +70,7 @@ const FEATURED = [
 function Home() {
   const { user } = useAuth();
   const { t, lang } = useI18n();
+  const translation = useTranslationLang();
   const dailyVerse = getDailyVerse(new Date(), lang);
   const navigate = useNavigate({ from: "/dashboard" });
   const search = useSearch({ from: "/dashboard" });
@@ -154,7 +156,7 @@ function Home() {
               </div>
               <div className="mt-4 flex flex-col gap-2 w-full">
                 <Link
-                  {...readerLinkProps(lang, last.libro, Number(last.cap))}
+                  {...readerLinkProps(translation, last.libro, Number(last.cap))}
                   className="w-full h-9 rounded-lg font-medium text-xs sm:text-sm bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 flex items-center justify-center gap-2 transition-colors shadow-none border-0"
                 >
                   <BookOpen className="size-4" aria-hidden="true" /> {t.home.continueReading}
@@ -210,7 +212,7 @@ function Home() {
               return (
                 <li key={key}>
                   <Link
-                    {...readerLinkProps(lang, slug, 1)}
+                    {...readerLinkProps(translation, slug, 1)}
                     className="group flex h-full flex-col gap-4 rounded-xl border-0 bg-muted/70 p-4 transition-all hover:-translate-y-0.5 hover:bg-muted dark:bg-card dark:hover:bg-popover"
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -274,10 +276,11 @@ function Home() {
 
 function BookCard({ book, complete }: { book: BookInfo; complete: boolean }) {
   const { t, lang } = useI18n();
+  const translation = useTranslationLang();
 
   return (
     <Link
-      {...readerLinkProps(lang, slugifyBook(book.name), 1)}
+      {...readerLinkProps(translation, slugifyBook(book.name), 1)}
       className="group flex h-full flex-col gap-1 rounded-lg border border-border bg-transparent px-3 py-2.5 transition-all hover:-translate-y-0.5 hover:border-foreground/25"
     >
       <span className="truncate text-sm font-semibold leading-tight text-foreground">{bookName(book, lang)}</span>

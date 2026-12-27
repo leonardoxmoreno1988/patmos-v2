@@ -21,7 +21,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { TRANSLATIONS, localizeBookName } from "@/lib/bible";
-import { useI18n } from "@/i18n";
+import { useI18n, type Lang } from "@/i18n";
 
 export interface VerseSelection {
   verse: number;
@@ -38,6 +38,8 @@ export function formatVerseList(nums: number[]): string {
 
 interface Props {
   userId: string | null;
+  /** Translation being read ("es" RV1865, "en" KJV). */
+  translation: Lang;
   book: string;
   chapter: number;
   selection: VerseSelection[];
@@ -53,6 +55,7 @@ export function VerseActionBar({
   userId,
   book,
   chapter,
+  translation,
   selection,
   marks,
   onClose,
@@ -61,12 +64,12 @@ export function VerseActionBar({
   onAsk,
 }: Props) {
   const queryClient = useQueryClient();
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const [noteOpen, setNoteOpen] = useState(!!initialNoteOpen);
   const verseNums = selection.map((s) => s.verse).sort((a, b) => a - b);
   const first = verseNums[0]!;
   // `book` stays canonical for stored marks; only the visible label is localized.
-  const label = `${localizeBookName(book, lang)} ${chapter}:${formatVerseList(verseNums)}`;
+  const label = `${localizeBookName(book, translation)} ${chapter}:${formatVerseList(verseNums)}`;
   const targets = verseNums.map((verse) => ({ userId: userId ?? "", book, chapter, verse }));
   const firstTarget = targets[0]!;
   const colors = verseNums.map((v) => marks.highlights[v]?.color);
@@ -113,7 +116,7 @@ export function VerseActionBar({
         .sort((a, b) => a.verse - b.verse)
         .map((s) => s.text)
         .join(" ");
-      await navigator.clipboard.writeText(`"${text}" (${label}, ${TRANSLATIONS[lang]})`);
+      await navigator.clipboard.writeText(`"${text}" (${label}, ${TRANSLATIONS[translation]})`);
       toast.success(selection.length > 1 ? t.verseTools.copiedMany : t.verseTools.copiedOne);
       onClose();
     } catch {
