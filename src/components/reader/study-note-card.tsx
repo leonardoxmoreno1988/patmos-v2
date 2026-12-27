@@ -114,7 +114,7 @@ export function StudyNoteCard({
               id={id}
               data-verse-start={verse ?? undefined}
               data-verse-end={note.verse_end ?? undefined}
-              className={`scroll-mt-[8rem] border-(--patmos-hairline) not-first:border-t not-first:pt-4 lg:pr-[max(0px,calc(100%-64ch))] ${flashedId === id ? "flash-target" : ""}`}
+              className={`scroll-mt-[8rem] lg:pr-[max(0px,calc(100%-64ch))] ${flashedId === id ? "flash-target" : ""}`}
             >
               {label ? (
                 // Inline, so the heading flows with the note text exactly as the old <b> label did.

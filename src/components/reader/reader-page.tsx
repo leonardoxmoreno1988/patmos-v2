@@ -672,7 +672,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       aria-labelledby="study-notes-heading"
       className="notes-fade scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pl-8 lg:pt-6 scrollbar-none"
      >
-       <div className={`mb-6 border-(--patmos-hairline) lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:border-b lg:pb-3 ${hasNotes ? "border-b pb-3" : ""}`}>
+       <div className="mb-6 lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:pb-3">
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
          {t.reader.tabNotes}
         </h2>
@@ -743,7 +743,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </div>
    </main>
 
-   <div data-nosnippet className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6 pt-8 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6">
+   <div data-nosnippet className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 mt-6 pt-3 before:absolute before:inset-x-4 before:top-0 before:h-px before:bg-(--patmos-hairline) sm:before:inset-x-6">
     <EtsyArtCarousel />
    </div>
 
