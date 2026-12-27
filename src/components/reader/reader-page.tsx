@@ -248,23 +248,26 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       window.scrollTo({ top: window.scrollY + top - bar, behavior: "smooth" });
     }
   };
-  // Bottom fade on the notes column: shown only while there is more text below.
+  // Edge fades on the notes column: each shows only while there is more text in that direction.
   const notesScrollRef = useRef<HTMLElement>(null);
+  const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(false);
-  const updateCanScrollDown = () => {
+  const updateScrollFades = () => {
     const el = notesScrollRef.current;
-    if (el) setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 12);
+    if (!el) return;
+    setCanScrollUp(el.scrollTop > 1);
+    setCanScrollDown(el.scrollTop + el.clientHeight < el.scrollHeight - 1);
   };
   useEffect(() => {
-    const frame = requestAnimationFrame(updateCanScrollDown);
+    const frame = requestAnimationFrame(updateScrollFades);
     const el = notesScrollRef.current;
-    const observer = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateCanScrollDown) : null;
+    const observer = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateScrollFades) : null;
     if (el && observer) observer.observe(el);
-    window.addEventListener("resize", updateCanScrollDown);
+    window.addEventListener("resize", updateScrollFades);
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();
-      window.removeEventListener("resize", updateCanScrollDown);
+      window.removeEventListener("resize", updateScrollFades);
     };
   }, [bookId, chapter, shown?.notes, userId, readerScale]);
   const openAuth = (tab: "signin" | "signup", context?: string) => {
@@ -600,7 +603,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
    <main id="reader-content" className="mx-auto grid max-w-7xl grid-cols-1 gap-0 px-6 pb-24 pt-4 sm:pt-6 lg:pt-0 lg:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] lg:items-start lg:gap-12">
      <article id="bible-text-section" className="min-w-0 scroll-mt-[8rem] lg:-mr-12 lg:self-stretch lg:border-r lg:border-(--patmos-hairline) lg:pr-12 lg:pt-6">
-      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-(--patmos-hairline) pb-3 lg:h-[4.5rem] lg:content-end">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2 pb-3 lg:h-[4.5rem] lg:content-end">
        <div className="flex min-w-0 flex-1 items-baseline justify-between gap-4">
         <h1 className="text-3xl font-bold tracking-tight text-foreground dark:text-white sm:text-4xl">
          {bookName(book, lang)} {chapter}
@@ -658,14 +661,16 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
      {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos below it. */}
-     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8.5rem)] lg:flex-col lg:pt-6 ${mobileTab === "notes" ? "block" : "hidden"}`}>
+     <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8.5rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
      <div className="relative min-h-0 lg:flex-1">
      <section
       id="study-notes"
       ref={notesScrollRef}
-      onScroll={updateCanScrollDown}
+      onScroll={updateScrollFades}
+      data-fade-top={canScrollUp || undefined}
+      data-fade-bottom={canScrollDown || undefined}
       aria-labelledby="study-notes-heading"
-      className="scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pl-8 lg:pt-0 scrollbar-none"
+      className="notes-fade scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pl-8 lg:pt-6 scrollbar-none"
      >
        <div className={`mb-6 border-(--patmos-hairline) lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:border-b lg:pb-3 ${hasNotes ? "border-b pb-3" : ""}`}>
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
@@ -720,10 +725,6 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
         </div>
        ) : null}
      </section>
-     <div
-      aria-hidden="true"
-      className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-16 bg-linear-to-t from-background via-background/60 to-transparent transition-opacity duration-200 lg:block ${canScrollDown ? "opacity-100" : "opacity-0"}`}
-     />
      </div>
      <div className="hidden shrink-0 justify-end border-t border-(--patmos-hairline) pt-3 lg:flex">
       <button

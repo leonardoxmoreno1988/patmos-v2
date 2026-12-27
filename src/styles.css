@@ -206,6 +206,30 @@
   --patmos-hairline: rgb(233 231 241 / 0.2);
 }
 
+/* The notes pane scrolls on desktop: text dissolves to nothing at an edge with more beyond it, so no
+   line is ever cut in half there. A mask (not an overlay) covers the pane's full width in any theme. */
+@media (min-width: 64rem) {
+  .notes-fade {
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 var(--fade-top),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+  }
+
+  .notes-fade[data-fade-top] {
+    --fade-top: 3rem;
+  }
+
+  .notes-fade[data-fade-bottom] {
+    --fade-bottom: 4rem;
+  }
+}
+
 .study-note b,
 .study-note strong {
   font-weight: 600;
