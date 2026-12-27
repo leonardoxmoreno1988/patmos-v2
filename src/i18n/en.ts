@@ -8,7 +8,7 @@ export const en: Dictionary = {
     explore: "Explore",
     study: "Study",
     account: "Account",
-    studyBible: "Study Bible",
+    studyBible: "Patmos Study Bible",
     preferences: "Preferences",
     open: "Open menu",
     language: "Language / Idioma",

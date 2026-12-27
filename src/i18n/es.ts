@@ -6,7 +6,7 @@ export const es = {
     explore: "Explorar",
     study: "Estudio",
     account: "Cuenta",
-    studyBible: "Biblia de estudio",
+    studyBible: "Biblia de Estudio Patmos",
     preferences: "Preferencias",
     open: "Abrir menú",
     // Bilingual on purpose: lets someone who can't read the current language find the switch.
