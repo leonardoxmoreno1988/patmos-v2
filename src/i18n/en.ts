@@ -107,7 +107,11 @@ export const en: Dictionary = {
   },
   funnel: {
     notesSubtitle: "Bible Commentary KJV · Patmos Research",
-    explore: "Explore this chapter",
+    explore: (ref: string) => `Explore ${ref}`,
+    askPlaceholder: "Ask about a verse, doctrine, or context...",
+    askPlaceholderShort: "Ask a question…",
+    askSubmit: "Ask",
+    chips: ["Doctrinal themes", "Typology & cross-refs", "Context"],
     pills: (book: string, chapter: number) => [
       `Key doctrinal themes in ${book} ${chapter}`,
       `Christological typology & cross-references in ${book} ${chapter}`,

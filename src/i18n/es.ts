@@ -106,7 +106,12 @@ export const es = {
   },
   funnel: {
     notesSubtitle: "Comentario Bíblico RV1865 · Patmos Research",
-    explore: "Profundiza en este capítulo",
+    explore: (ref: string) => `Profundiza en ${ref}`,
+    askPlaceholder: "Pregunta sobre un versículo, doctrina o contexto...",
+    askPlaceholderShort: "Haz tu pregunta…",
+    askSubmit: "Consultar",
+    /** Short labels for `pills`, in the same order. */
+    chips: ["Temas doctrinales", "Tipología y cruces", "Contexto"],
     pills: (book: string, chapter: number) => [
       `Temas doctrinales clave en ${book} ${chapter}`,
       `Tipología y referencias cruzadas en ${book} ${chapter}`,

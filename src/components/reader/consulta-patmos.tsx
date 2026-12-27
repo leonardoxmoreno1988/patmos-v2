@@ -53,6 +53,10 @@ interface Props {
   initialScope?: "passage" | "bible";
   /** Pre-fills the question box when the panel opens. */
   initialQuestion?: string;
+  /** Sends `initialQuestion` on opening instead of only filling the box. */
+  autoSend?: boolean;
+  /** Called once that question is on its way, so reopening the panel doesn't send it again. */
+  onAutoSent?: () => void;
   /** Translation of `chapterText`, when it differs from the interface language. */
   translation?: Lang;
 }
@@ -144,6 +148,8 @@ function ConsultaChat({
   initialView,
   initialScope,
   initialQuestion,
+  autoSend,
+  onAutoSent,
   translation,
 }: Props & { userId: string }) {
   const navigate = useNavigate();
@@ -350,6 +356,15 @@ function ConsultaChat({
       setPurging(false);
     }
   };
+
+  const autoSent = useRef(false);
+  useEffect(() => {
+    if (!autoSend || !initialQuestion || autoSent.current) return;
+    autoSent.current = true;
+    onAutoSent?.();
+    void send(initialQuestion);
+    // Once per opening: `send` is recreated on every render.
+  }, []);
 
   const openBilling = async () => {
     const win = window.open("", "_blank");
@@ -711,7 +726,7 @@ a{color:inherit}.meta{font-size:12px;color:#666}</style></head><body>
         <PromptInput onSubmit={({ text }) => void send(text)}>
           <PromptInputTextarea
             ref={textareaRef}
-            defaultValue={initialQuestion}
+            defaultValue={autoSend ? "" : initialQuestion}
             placeholder={t.consulta.inputPlaceholder}
             disabled={!hasCredits}
           />

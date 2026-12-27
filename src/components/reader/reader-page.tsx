@@ -14,6 +14,7 @@ import { Selector } from "@/components/reader/selector";
 import { SiteHeader } from "@/components/reader/site-header";
 import { StudyNoteCard } from "@/components/reader/study-note-card";
 import { EtsyArtCarousel } from "@/components/EtsyArtCarousel";
+import { AskPatmosCard } from "@/components/reader/ask-patmos-card";
 import { LazyConsultaPatmos, preloadConsulta } from "@/components/reader/consulta-patmos-lazy";
 import { adjacentChapters, notesToHtml } from "@/lib/bible-notes";
 import { bookIdOf, readerPath, type SlugLang } from "@/lib/bible-slugs";
@@ -211,6 +212,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
   // Ask Patmos: a question to pre-fill, and a key that remounts the panel to apply it.
   const [consultaQuestion, setConsultaQuestion] = useState("");
   const [consultaKey, setConsultaKey] = useState(0);
+  const [consultaAutoSend, setConsultaAutoSend] = useState(false);
   // Mobile only: which column is showing. Desktop shows both regardless.
   const [mobileTab, setMobileTab] = useState<"text" | "notes">("text");
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -291,14 +293,22 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     setConsultaQuestion("");
     setConsultaOpen((o) => !o);
   };
-  const askPatmos = (question: string) => {
-    if (blockedOffline()) return;
+  const askPatmos = (question: string, autoSend = false): boolean => {
+    if (blockedOffline()) return false;
     if (!userId) {
       openAuth("signup", t.funnel.askContext);
-      return;
+      return false;
     }
     setConsultaQuestion(question);
+    setConsultaAutoSend(autoSend);
     setConsultaKey((k) => k + 1);
+    setConsultaOpen(true);
+    return true;
+  };
+  const openConsultaForQuestion = () => {
+    if (blockedOffline()) return;
+    setConsultaQuestion("");
+    setConsultaAutoSend(false);
     setConsultaOpen(true);
   };
 
@@ -664,7 +674,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      </article>
 
     {/* One notes section for every breakpoint: stacked under the text on mobile, a sticky column beside it on lg+. */}
-     {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos below it. */}
+     {/* Notes are the main column on lg+: the text scrolls in its own box, with Ask Patmos at their end. */}
      <div className={`min-w-0 lg:sticky lg:top-[8rem] lg:flex lg:h-[calc(100vh-8rem)] lg:flex-col ${mobileTab === "notes" ? "block" : "hidden"}`}>
      <div className="relative min-h-0 lg:flex-1">
      <section
@@ -674,7 +684,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       data-fade-top={canScrollUp || undefined}
       data-fade-bottom={canScrollDown || undefined}
       aria-labelledby="study-notes-heading"
-      className="notes-fade scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-16 lg:pl-8 lg:pt-6 scrollbar-none"
+      className="notes-fade scroll-mt-[8rem] pt-0 lg:h-full lg:overflow-y-auto lg:pb-8 lg:pl-8 lg:pt-6 scrollbar-none"
      >
        <div className="mb-6 lg:flex lg:h-[4.5rem] lg:flex-col lg:justify-end lg:pb-3">
         <h2 id="study-notes-heading" className="hidden text-lg font-bold text-foreground lg:block lg:text-[20px]">
@@ -689,60 +699,46 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        >
         {renderNotes()}
        </div>
-       {hasNotes ? (
-        <div className="mt-10">
-         <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{t.funnel.explore}</p>
-         <div className="mt-3 flex flex-col items-start gap-2">
-          {t.funnel.pills(bookName(book, notesLang), chapter).map((question) => (
-           <button
-            key={question}
-            type="button"
-            onClick={() => askPatmos(question)}
-            className="rounded-full border border-black/15 bg-black/[0.02] px-3.5 py-1.5 text-left text-xs text-foreground/90 transition-colors hover:bg-black/[0.06] dark:border-white/15 dark:bg-white/[0.03] dark:hover:bg-white/[0.08]"
-           >
-            {question}
-           </button>
-          ))}
+       {/* Cards match the notes text width. Ask Patmos also shows on chapters without notes: it is the way in on desktop. */}
+       <div className="reader-scaled mt-10 [--reader-base:1rem] lg:pr-[max(0px,calc(100%-64ch))]">
+        <AskPatmosCard
+         key={`${bookId}-${chapter}`}
+         title={t.funnel.explore(`${bookName(book, notesLang)} ${chapter}`)}
+         placeholder={t.funnel.askPlaceholder}
+         shortPlaceholder={t.funnel.askPlaceholderShort}
+         submitLabel={t.funnel.askSubmit}
+         chips={t.funnel.pills(bookName(book, notesLang), chapter).map((prompt, i) => ({
+          label: t.funnel.chips[i] ?? prompt,
+          prompt,
+         }))}
+         onAsk={(question) => askPatmos(question, true)}
+         onOpen={openConsultaForQuestion}
+         onPreload={preloadConsultaOnline}
+        />
+        {hasNotes && !userId ? (
+         <div className="mt-8 rounded-xl bg-muted/70 p-5 sm:p-6 dark:bg-card">
+          <h3 className="text-lg font-semibold text-foreground" style={{ fontFamily: "Georgia, Charter, 'Times New Roman', serif" }}>
+           {t.funnel.conversionTitle}
+          </h3>
+          <ul className="mt-4 space-y-2 text-sm text-foreground/85">
+           {t.funnel.conversionPoints.map((point) => (
+            <li key={point} className="flex items-start gap-2">
+             <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+             <span>{point}</span>
+            </li>
+           ))}
+          </ul>
+          <button
+           type="button"
+           onClick={() => openAuth("signup")}
+           className="mt-5 w-full rounded-lg bg-foreground px-4 py-2.5 text-xs font-medium text-background transition-opacity hover:opacity-90 sm:w-auto"
+          >
+           {t.funnel.conversionCta}
+          </button>
          </div>
-        </div>
-       ) : null}
-       {hasNotes && !userId ? (
-        <div className="mt-8 rounded-xl border border-black/15 bg-black/[0.02] p-5 sm:p-6 dark:border-white/15 dark:bg-white/[0.02]">
-         <h3 className="text-lg font-semibold text-foreground" style={{ fontFamily: "Georgia, Charter, 'Times New Roman', serif" }}>
-          {t.funnel.conversionTitle}
-         </h3>
-         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-          {t.funnel.conversionPoints.map((point) => (
-           <li key={point} className="flex items-start gap-2">
-            <Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{point}</span>
-           </li>
-          ))}
-         </ul>
-         <button
-          type="button"
-          onClick={() => openAuth("signup")}
-          className="mt-5 w-full rounded-lg bg-foreground px-4 py-2.5 text-xs font-medium text-background transition-opacity hover:opacity-90 sm:w-auto"
-         >
-          {t.funnel.conversionCta}
-         </button>
-        </div>
-       ) : null}
+        ) : null}
+       </div>
      </section>
-     </div>
-     <div className="hidden shrink-0 justify-end border-t border-(--patmos-hairline) py-3 lg:flex">
-      <button
-       type="button"
-       data-consulta-fab=""
-       onPointerEnter={preloadConsultaOnline}
-       onFocus={preloadConsultaOnline}
-       onClick={openConsultaPanel}
-       aria-label={t.reader.openConsulta}
-       className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-fab px-4 py-2 text-sm font-medium text-fab-foreground transition-colors hover:bg-fab/90"
-      >
-       <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-       {t.reader.consulta}
-      </button>
      </div>
      </div>
    </main>
@@ -785,6 +781,11 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
    <LazyConsultaPatmos
     key={consultaKey}
     initialQuestion={consultaQuestion}
+    autoSend={consultaAutoSend}
+    onAutoSent={() => {
+     setConsultaAutoSend(false);
+     setConsultaQuestion("");
+    }}
     open={consultaOpen}
     onOpenChange={setConsultaOpen}
     userId={userId}
