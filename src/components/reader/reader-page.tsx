@@ -500,7 +500,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     className="sticky top-0 z-30 bg-background/95 py-2 backdrop-blur-md sm:top-[64px] sm:bg-background/70 lg:top-[68px]"
    >
     <nav className="mx-auto flex max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:relative lg:after:absolute lg:after:inset-x-6 lg:after:-bottom-2 lg:after:h-px lg:after:bg-(--patmos-hairline)">
-     <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+     <div className="flex min-w-0 items-center gap-1 sm:gap-2">
       <Selector
        label={t.reader.book}
        value={bookId}
@@ -514,8 +514,9 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        searchPlaceholder={t.reader.searchBook}
        emptyMessage={t.reader.noBooksFound}
        clearLabel={t.reader.clearSearch}
-       className="min-w-0 !shrink"
+       className="min-w-0 !shrink sm:-ml-3"
       />
+      <span aria-hidden="true" className="h-5 w-px shrink-0 bg-(--patmos-hairline)" />
       <Selector
        label={t.reader.chapter}
        value={chapter}
@@ -539,12 +540,13 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
       ) : null}
      </div>
 
-     <div className="flex shrink-0 items-center sm:gap-2">
+     <div className="flex shrink-0 items-center sm:gap-1">
+      <span aria-hidden="true" className="mr-1 h-5 w-px shrink-0 bg-(--patmos-hairline) sm:mr-2" />
       <button
        type="button"
        onClick={prev}
        aria-label={t.reader.prevChapter}
-       className="grid h-11 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:w-11"
+       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10"
       >
        <ChevronLeft className="h-[18px] w-[18px]" />
       </button>
@@ -552,7 +554,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
        type="button"
        onClick={next}
        aria-label={t.reader.nextChapter}
-       className="grid h-11 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:w-11"
+       className="grid h-11 w-9 cursor-pointer place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:w-10"
       >
        <ChevronRight className="h-[18px] w-[18px]" />
       </button>

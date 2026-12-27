@@ -132,7 +132,7 @@ export function Selector({
       <PopoverTrigger asChild>
         <button
           type="button"
-          className={`flex h-11 shrink-0 max-w-[120px] items-center gap-2 rounded-full border border-[#000f37]/30 bg-transparent px-3 py-2.5 text-sm font-medium text-[#000f37] shadow-none transition-colors hover:bg-accent sm:max-w-none sm:px-5 dark:border-[#7c7b82]/60 dark:bg-transparent dark:text-white ${className}`}
+          className={`flex h-11 shrink-0 max-w-[170px] cursor-pointer items-center gap-1.5 rounded-md bg-transparent px-2 text-sm font-medium text-[#000f37] outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-[state=open]:bg-accent sm:max-w-none sm:gap-2 sm:px-3 dark:text-white ${className}`}
         >
           <span className="hidden text-xs font-normal uppercase tracking-wide text-muted-foreground sm:inline">
             {label}
