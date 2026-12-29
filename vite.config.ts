@@ -16,6 +16,8 @@ const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(file
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  // NEXT_PUBLIC_LEMON_* (public checkout links) reaches the browser along with the usual VITE_*.
+  envPrefix: ['VITE_', 'NEXT_PUBLIC_LEMON_'],
   plugins: [sitemapPlugin(), redirectsPlugin(), estudiosPlugin(), tanstackStart(), offlineShellPlugin(), viteReact(), tsconfigPaths(), tailwindcss()],
   test: {
     projects: [{
