@@ -227,7 +227,7 @@ export const en: Dictionary = {
     printHeading: "Patmos Consultations · Exegetical Analysis",
     thinking: "Consulting the exegetical sources...",
     limitTitle: "You've reached the query limit",
-    limitBody: "Subscribe to Patmos to continue your Exegetical Analysis without limits.",
+    limitBody: "Subscribe to Consulta Patmos ($9/month) to continue your Exegetical Analysis without limits. Reading and study notes remain free.",
     upgrade: "Get more queries",
     externalTitle: "Open external link?",
     externalBody: (host?: string) =>

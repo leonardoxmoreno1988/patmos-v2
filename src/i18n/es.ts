@@ -227,7 +227,7 @@ export const es = {
     printHeading: "Consultas Patmos · Análisis Exegético",
     thinking: "Consultando las fuentes exegéticas...",
     limitTitle: "Has alcanzado el límite de consultas",
-    limitBody: "Suscríbete a Patmos para continuar con tu Análisis Exegético sin límites.",
+    limitBody: "Suscríbete a Consulta Patmos ($9/mes) para continuar con tu Análisis Exegético sin límites. La lectura y las notas de estudio siguen siendo gratuitas.",
     upgrade: "Ampliar consultas",
     externalTitle: "¿Abrir enlace externo?",
     externalBody: (host?: string) =>

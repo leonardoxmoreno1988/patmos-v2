@@ -1,7 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from 'react';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import { createClient } from '@supabase/supabase-js';
 
 // Importaciones necesarias para SEO y configuración de página
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_NAME, SITE_URL, seoHead } from "@/lib/seo";
@@ -18,18 +17,21 @@ declare global {
   }
 }
 
-// Inicialización de Supabase adaptada para Vite
-const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] || '';
-const supabaseKey = import.meta.env['VITE_SUPABASE_ANON_KEY'] || '';
-const supabase = createClient(supabaseUrl, supabaseKey);
+// Voluntary "pay what you want" checkout, separate from the Consulta Patmos subscription.
+// The support card's button is disabled while the variable is unset.
+const DONATION_URL: string = import.meta.env['NEXT_PUBLIC_LEMON_DONATION_URL'] || '';
+
+// Amount chips only mark a choice: the checkout link can't prefill it, so it is entered there.
+const GIFT_AMOUNTS = ["$2", "$5", "$10", "$25", "custom"] as const;
+type GiftAmount = (typeof GIFT_AMOUNTS)[number];
 
 function HomePage() {
   // Shared language state: follows the saved choice or, on a first visit, the browser language.
   const { t, lang, setLang } = useI18n();
-  const [userId, setUserId] = useState<string | null>(null);
   const { user: authUser, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [authOpen, setAuthOpen] = useState(false);
+  const [giftAmount, setGiftAmount] = useState<GiftAmount | null>(null);
   const wantsDashboard = useRef(false);
 
   // Signed in from the header modal (email or already-confirmed account): continue to the dashboard.
@@ -69,36 +71,6 @@ function HomePage() {
       if (existing) existing.remove();
     };
   }, []);
-
-  // Browser-only work stays in effects so the page itself renders on the server: the session lookup
-  // only feeds handleCheckout, and Lemon Squeezy is set up above. (Inter is loaded by __root.)
-  useEffect(() => {
-    const checkUser = async () => {
-      if (!supabaseUrl || !supabaseKey) return;
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) setUserId(user.id);
-      } catch (e) {
-        console.error("Error auth", e);
-      }
-    };
-    checkUser();
-  }, []);
-
-  const handleCheckout = () => {
-    if (!userId) {
-      window.location.href = '/dashboard'; // El dashboard forzará el login modal
-      return;
-    }
-
-    const CHECKOUT_URL = `https://patmos.lemonsqueezy.com/checkout/buy/4beafe1a-6811-457e-b7b5-02e216f8aeef?checkout[custom][user_id]=${userId}&embed=1`;
-
-    if (window.LemonSqueezy?.Url) {
-      window.LemonSqueezy.Url.open(CHECKOUT_URL);
-    } else {
-      window.open(CHECKOUT_URL, '_blank', 'noopener,noreferrer');
-    }
-  };
 
   return (
     <div className="min-h-screen bg-[#f9fafb] text-[#000f37] flex flex-col items-center justify-between antialiased px-6 md:px-0 dark:bg-background dark:text-foreground" style={{ fontFamily: '"Inter", sans-serif' }}>
@@ -174,7 +146,7 @@ function HomePage() {
         </div>
 
         <p className="text-sm text-gray-500 mt-4 dark:text-muted-foreground">
-          {lang === 'es' ? "Texto bíblico y notas de estudio 100 % gratuitos • Herramientas avanzadas por $9/mes" : "100% free Bible text and study notes • Advanced tools for $9/mo"}
+          {lang === 'es' ? "Texto bíblico y notas de estudio 100 % gratuitos • Consultas ampliadas en Consulta Patmos por $9/mes" : "100% free Bible text and study notes • More Consulta Patmos queries for $9/mo"}
         </p>
 
         <div className="w-full mt-8 mb-0 rounded-xl overflow-hidden border border-[#e5e7eb] shadow-sm dark:border-border">
@@ -307,7 +279,7 @@ function HomePage() {
        {/* PRICING SECTION */}
 <section className="mt-20 border-t border-[#e5e7eb] pt-12 dark:border-border">
   <h3 className="text-xs font-bold uppercase tracking-widest text-[#6b7280] mb-8 dark:text-muted-foreground">
-    {lang === 'es' ? "Seleccione su Acceso" : "Choose Your Access"}
+    {lang === 'es' ? "Acceso y Apoyo" : "Access & Support"}
   </h3>
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -320,7 +292,7 @@ function HomePage() {
           <span className="ml-2 text-gray-500 dark:text-muted-foreground">{lang === 'es' ? "/ para siempre" : "/ forever"}</span>
         </div>
         <p className="mt-4 text-sm leading-relaxed text-[#4b5563] dark:text-muted-foreground">
-          {lang === 'es' ? "Acceso completo a la Reina Valera 1865, KJV y todas las notas de estudio exegéticas publicadas, con límite en consultas asistidas y apuntes personales." : "Full access to the King James Version, Reina Valera 1865, and every published exegetical study note, with limits on assisted questions and personal notes."}
+          {lang === 'es' ? "Acceso completo a la Reina Valera 1865, KJV y todas las notas de estudio exegéticas publicadas, con límite en las consultas asistidas." : "Full access to the King James Version, Reina Valera 1865, and every published exegetical study note, with a limit on assisted questions."}
         </p>
       </div>
       {/* Reducido mt-10 a mt-8 y py-4 a py-2.5 con text-sm */}
@@ -329,28 +301,47 @@ function HomePage() {
       </a>
     </div>
 
-    {/* Pro Plan */}
+    {/* Voluntary support: a one-off payment that unlocks nothing */}
     <div className="bg-white border-2 border-[#000f37] p-8 rounded-xl relative flex flex-col dark:bg-card dark:border-foreground/70">
       <div className="absolute -top-3 right-6 bg-[#2d65f6] text-white text-xs px-3 py-1 rounded-sm font-medium">
-        {lang === 'es' ? "PATMOS PRO" : "PATMOS PRO"}
+        {lang === 'es' ? "DONACIÓN LIBRE" : "MINISTRY GIFT"}
       </div>
-      
+
       <div className="mb-8">
-        <h4 className="text-xl font-semibold">{lang === 'es' ? "Apoya Patmos" : "Support Patmos"}</h4>
-        <div className="mt-4 flex items-baseline">
-          <span className="text-5xl font-bold">$9</span>
-          <span className="ml-2 text-gray-500 dark:text-muted-foreground">{lang === 'es' ? "/ mes" : "/ month"}</span>
+        <h4 className="text-xl font-semibold">{lang === 'es' ? "Apoyo y Donación" : "Support & Donation"}</h4>
+        <p className="mt-2 text-sm text-gray-500 dark:text-muted-foreground">
+          {lang === 'es' ? "Desde $2 · aporte único" : "From $2 · one-time gift"}
+        </p>
+        <div role="group" aria-label={lang === 'es' ? "Monto del aporte" : "Gift amount"} className="mt-4 flex flex-wrap gap-2">
+          {GIFT_AMOUNTS.map((amount) => (
+            <button
+              key={amount}
+              type="button"
+              aria-pressed={giftAmount === amount}
+              onClick={() => setGiftAmount(amount)}
+              className="cursor-pointer rounded-full border border-[#cbd5e1] px-3 py-1.5 text-sm font-semibold transition-colors hover:border-[#000f37] aria-pressed:border-[#000f37] aria-pressed:bg-[#000f37] aria-pressed:text-white dark:border-border dark:hover:border-foreground dark:aria-pressed:border-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900"
+            >
+              {amount === "custom" ? (lang === 'es' ? "Libre" : "Custom") : amount}
+            </button>
+          ))}
         </div>
-        
+        <p className="mt-2 text-xs text-gray-500 dark:text-muted-foreground">
+          {lang === 'es' ? "El monto se ingresa en la página de pago." : "You enter the amount on the checkout page."}
+        </p>
         <p className="mt-4 text-sm leading-relaxed text-[#4b5563] dark:text-muted-foreground">
-          {lang === 'es' ? "Desbloquea consultas doctrinales y apuntes personales ilimitados mientras apoyas la investigación bíblica y el desarrollo continuo del comentario independiente de Patmos." : "Unlock unlimited doctrinal questions and personal notes while supporting Bible research and the ongoing development of Patmos's independent commentary."}
+          {lang === 'es' ? "Una ofrenda voluntaria, de pago único, para sostener la investigación bíblica y el desarrollo del comentario independiente de Patmos. No es una suscripción y la lectura sigue siendo gratuita." : "A voluntary, one-time gift to sustain Bible research and the development of Patmos's independent commentary. It is not a subscription, and reading stays free."}
         </p>
       </div>
-      
-      {/* Reducido mt-10 a mt-8 y py-4 a py-2.5 con text-sm */}
-      <button onClick={handleCheckout} className="block w-full text-center mt-auto bg-[#000f37] text-white py-2.5 text-sm font-semibold rounded-lg hover:bg-black border-none cursor-pointer outline-none transition-all shadow-md dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100">
-        {lang === 'es' ? "Obtener Acceso Ilimitado" : "Unlock Unlimited Access"}
-      </button>
+
+      {DONATION_URL ? (
+        <a href={DONATION_URL} target="_blank" rel="noopener noreferrer" className="lemonsqueezy-button block w-full text-center mt-auto bg-[#000f37] text-white py-2.5 text-sm font-semibold rounded-lg transition-all shadow-md dark:bg-white dark:text-slate-900 hover:bg-black dark:hover:bg-slate-100">
+          {lang === 'es' ? "Apoyar ahora" : "Support Patmos"}
+        </a>
+      ) : (
+        <button type="button" disabled className="block w-full text-center mt-auto bg-[#000f37] text-white py-2.5 text-sm font-semibold rounded-lg transition-all shadow-md dark:bg-white dark:text-slate-900 border-none opacity-50 cursor-not-allowed">
+          {lang === 'es' ? "Apoyar ahora" : "Support Patmos"}
+        </button>
+      )}
     </div>
   </div>
 </section>
