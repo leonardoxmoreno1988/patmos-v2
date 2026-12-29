@@ -5,7 +5,7 @@ import { en } from "./en";
 
 export type Lang = "es" | "en";
 
-export const LANGS: readonly Lang[] = ["es", "en"];
+export const LANGS: readonly Lang[] = ["en", "es"];
 export const DEFAULT_LANG: Lang = "es";
 const KEY = "patmos:lang";
 const DICTIONARIES: Record<Lang, Dictionary> = { es, en };

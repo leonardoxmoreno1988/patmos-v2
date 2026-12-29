@@ -65,8 +65,8 @@ export function ReaderOptions({
             label={t.reader.translation}
             value={lang}
             options={[
-              { value: "es", label: TRANSLATIONS.es },
               { value: "en", label: TRANSLATIONS.en },
+              { value: "es", label: TRANSLATIONS.es },
             ]}
             onChange={(next) => {
               if (next === lang) return;
