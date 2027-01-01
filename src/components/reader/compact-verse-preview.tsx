@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { X } from "lucide-react";
 
+import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerTitle } from "@/components/ui/drawer";
 import { useI18n, type Lang } from "@/i18n";
 import { useVerseText, VerseExcerpt, type PreviewTarget } from "./verse-preview";
 
-/**
- * The referenced verses in a small bar at the bottom, below the tabs breakpoint. It isn't modal:
- * no backdrop or scroll lock, the commentary stays readable and another reference replaces it.
- */
+/** The referenced verses in a bottom sheet with a backdrop, below the tabs breakpoint. */
 export function CompactVersePreview({
   target,
   lang,
@@ -21,68 +19,57 @@ export function CompactVersePreview({
 }) {
   const { t } = useI18n();
   const { verses, message, label } = useVerseText(target, lang, Number.POSITIVE_INFINITY);
-  const panelRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    const panel = panelRef.current;
-    if (!panel) return;
-    const observer = new ResizeObserver(() => setHeight(panel.offsetHeight));
-    observer.observe(panel);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  // Keep the tapped reference, and so the reader's place, above the panel.
-  useEffect(() => {
-    const origin = target.originId ? document.getElementById(target.originId) : null;
-    if (!height || !origin) return;
-    const covered = origin.getBoundingClientRect().bottom - (window.innerHeight - height) + 16;
-    if (covered > 0) window.scrollBy({ top: covered, behavior: "smooth" });
-  }, [height, target.originId]);
+  const [open, setOpen] = useState(true);
+  const goToChapter = useRef(false);
 
   return (
-    <>
-      {/* Room to scroll the last lines of the notes clear of the panel. */}
-      <div aria-hidden="true" style={{ height }} />
-      <div
-        ref={panelRef}
+    <Drawer
+      open={open}
+      onOpenChange={setOpen}
+      // The parent unmounts the sheet, so wait for it to slide out and unlock scrolling first.
+      onAnimationEnd={(isOpen) => {
+        if (isOpen) return;
+        if (goToChapter.current) onGoToChapter();
+        else onClose();
+      }}
+      shouldScaleBackground={false}
+      autoFocus
+    >
+      <DrawerContent
         data-verse-preview=""
-        role="dialog"
-        aria-label={label}
-        className="fixed inset-x-0 bottom-0 z-40 flex max-h-[34dvh] flex-col rounded-t-2xl border-t border-border bg-popover text-popover-foreground shadow-[0_-6px_24px_rgba(0,0,0,0.18)] lg:hidden"
+        className="max-h-[85dvh] border-0 border-t border-border bg-popover text-popover-foreground outline-none"
+        // Back to the tapped reference, without moving the reader's place.
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          if (target.originId) document.getElementById(target.originId)?.focus({ preventScroll: true });
+        }}
       >
-        <div className="flex shrink-0 items-center gap-3 pl-4 pr-1">
-          <p className="min-w-0 flex-1 truncate text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+        <div className="mt-2 flex shrink-0 items-center gap-3 pl-4 pr-1">
+          <DrawerTitle className="min-w-0 flex-1 truncate text-[11px] font-semibold uppercase leading-normal tracking-wide text-muted-foreground">
             {label}
-          </p>
-          <button
-            type="button"
-            onClick={onGoToChapter}
-            className="h-11 shrink-0 cursor-pointer text-xs font-medium text-foreground underline underline-offset-4"
-          >
-            {t.verse.goToChapter}
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
+          </DrawerTitle>
+          <DrawerDescription className="sr-only">{label}</DrawerDescription>
+          <DrawerClose
             aria-label={t.verse.close}
             className="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+          </DrawerClose>
         </div>
-        <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-4 py-1">
           <VerseExcerpt verses={verses} message={message} />
         </div>
-      </div>
-    </>
+        <div className="shrink-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+          <DrawerClose
+            onClick={() => {
+              goToChapter.current = true;
+            }}
+            className="flex h-12 w-full cursor-pointer items-center justify-center rounded-lg bg-foreground text-sm font-medium text-background"
+          >
+            {t.verse.goToChapter}
+          </DrawerClose>
+        </div>
+      </DrawerContent>
+    </Drawer>
   );
 }
