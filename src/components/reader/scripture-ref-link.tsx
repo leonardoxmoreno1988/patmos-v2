@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 
 import { HoverCard, HoverCardContent, HoverCardPortal, HoverCardTrigger } from "@/components/ui/hover-card";
+import { trackCitationOpen } from "@/lib/analytics";
 import { slugifyBook } from "@/lib/bible";
 import type { ScriptureRef } from "@/lib/scripture-refs";
 import { useI18n, type Lang } from "@/i18n";
@@ -44,6 +45,12 @@ const TOOLBAR_GAP = 8;
 const toolbarBottom = () =>
   document.querySelector("[data-reader-toolbar]")?.getBoundingClientRect().bottom ?? 0;
 
+const citationKey = ({ book, chapter, verse, verseEnd }: ScriptureRef) =>
+  `${book} ${chapter}:${verse}-${verseEnd ?? verse}`;
+
+/** A hover preview must stay open this long to count, so sweeping the cursor over text doesn't. */
+const HOVER_INTENT_MS = 500;
+
 /** Desktop: HoverCard preview over a real reader Link. */
 export function DesktopRefLink({
   token,
@@ -61,6 +68,13 @@ export function DesktopRefLink({
   const [topInset, setTopInset] = useState(0);
 
   const contentRef = useRef<HTMLDivElement>(null);
+  const reference = citationKey(token);
+
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setTimeout(() => trackCitationOpen(reference, "hover", i18nLang), HOVER_INTENT_MS);
+    return () => window.clearTimeout(timer);
+  }, [open, reference, i18nLang]);
 
   // A fixed preview would drift from its link or linger over the toolbar, so scrolling the page or
   // the notes pane dismisses it. Scrolling inside the preview itself does not.
@@ -97,14 +111,15 @@ export function DesktopRefLink({
           data-ref-book={token.book}
           data-ref-chapter={String(token.chapter)}
           data-ref-verse={String(token.verse)}
-          onClick={() =>
+          onClick={() => {
+            trackCitationOpen(reference, "click", i18nLang);
             onRefClick?.({
               book: token.book,
               chapter: token.chapter,
               verse: token.verse,
               originId: token.id,
-            })
-          }
+            });
+          }}
         >
           {token.label}
         </Link>
@@ -138,20 +153,22 @@ export function MobileRefButton({
   token: ScriptureRefToken;
   onOpen: (t: PreviewTarget) => void;
 }) {
+  const { lang } = useI18n();
   return (
     <button
       type="button"
       id={token.id}
       className={SCRIPTURE_REF_LINK_CLASS}
-      onClick={() =>
+      onClick={() => {
+        trackCitationOpen(citationKey(token), "click", lang);
         onOpen({
           book: token.book,
           chapter: token.chapter,
           verse: token.verse,
           ...(token.verseEnd !== undefined ? { verseEnd: token.verseEnd } : {}),
           originId: token.id,
-        })
-      }
+        });
+      }}
     >
       {token.label}
     </button>

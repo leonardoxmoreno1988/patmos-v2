@@ -10,6 +10,9 @@ import { AuthorBox } from "@/components/estudios/author-box";
 import { ComicPdfViewer } from "@/components/estudios/comic-pdf";
 import { PatmosCta } from "@/components/estudios/patmos-cta";
 import { Button } from "@/components/ui/button";
+import { useReadEngagement } from "@/hooks/use-read-engagement";
+import { useI18n } from "@/i18n";
+import { trackStudyToReader } from "@/lib/analytics";
 import { HOUSE_AUTHOR, formatEstudioDate, type Estudio } from "@/lib/estudios";
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, brandTitle, seoHead } from "@/lib/seo";
 
@@ -77,6 +80,22 @@ export const Route = createFileRoute("/estudios/$slug")({
 function EstudioPage() {
   const post = Route.useLoaderData();
   const articleRef = useRef<HTMLElement>(null);
+  const { lang } = useI18n();
+  useReadEngagement({
+    viewKey: post.slug,
+    section: "estudios",
+    uiLang: lang,
+    containers: () => ({ content: articleRef.current }),
+  });
+  // Delegated, so it also covers previews rendered in portals outside the article.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (link) trackStudyToReader(link.getAttribute("href")!);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">

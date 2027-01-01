@@ -7,6 +7,7 @@ import {
 } from "@/components/reader/scripture-ref-link";
 import { VerseSheet, type PreviewTarget } from "@/components/reader/verse-preview";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { trackStudyToReader } from "@/lib/analytics";
 import { slugifyBook } from "@/lib/bible";
 import type { Lang } from "@/i18n";
 import { readerPathForSlug } from "@/lib/bible-slugs";
@@ -194,7 +195,9 @@ export function EstudioProse({ html, className }: { html: string; className?: st
           onGoToChapter={() => {
             const ref = sheet;
             setSheet(null);
-            void navigate({ href: readerPathForSlug(STUDY_LANG, slugifyBook(ref.book), ref.chapter, ref.verse) });
+            const href = readerPathForSlug(STUDY_LANG, slugifyBook(ref.book), ref.chapter, ref.verse);
+            trackStudyToReader(href);
+            void navigate({ href });
           }}
         />
       ) : null}

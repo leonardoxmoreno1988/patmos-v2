@@ -20,6 +20,8 @@ import { adjacentChapters, notesToHtml } from "@/lib/bible-notes";
 import { bookIdOf, readerPath, type SlugLang } from "@/lib/bible-slugs";
 import { readerChapterQuery, type ReaderChapter } from "@/lib/reader-chapter";
 import { useI18n } from "@/i18n";
+import { useReadEngagement } from "@/hooks/use-read-engagement";
+import { trackEvent, type AskOrigin } from "@/lib/analytics";
 import { ReaderOptions } from "@/components/reader/reader-options";
 import { saveTranslation } from "@/hooks/use-translation";
 import { useOnline } from "@/hooks/use-online";
@@ -27,6 +29,9 @@ import { useReaderScale } from "@/hooks/use-reader-scale";
 import { toast } from "sonner";
 import { plainText } from "@/lib/seo";
 import { recordReadChapter } from "@/lib/reading-progress";
+
+/** The card's suggested questions, in the order of `t.funnel.chips`. */
+const CHIP_KEYS = ["doctrinal", "typology", "context"] as const;
 
 function truncateWords(text: string, maxWords: number) {
  const clean = text.replace(/\s+/g, " ").trim();
@@ -175,6 +180,15 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
   // notes follow the interface language: when they differ, the notes are fetched separately.
   const { t, lang: notesLang } = useI18n();
   const readerScale = useReaderScale();
+  useReadEngagement({
+    viewKey: `${lang}:${bookId}:${cap}`,
+    section: "reader",
+    uiLang: notesLang,
+    containers: () => ({
+      content: document.getElementById("reader-content"),
+      pane: document.getElementById("study-notes"),
+    }),
+  });
   const verses = page.verses;
   const sameLang = notesLang === lang;
   const parallel = useQuery({ ...readerChapterQuery(bookId, cap, lang, notesLang), enabled: !sameLang });
@@ -213,6 +227,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
   const [consultaQuestion, setConsultaQuestion] = useState("");
   const [consultaKey, setConsultaKey] = useState(0);
   const [consultaAutoSend, setConsultaAutoSend] = useState(false);
+  const [consultaOrigin, setConsultaOrigin] = useState<AskOrigin | null>(null);
   // Mobile only: which column is showing. Desktop shows both regardless.
   const [mobileTab, setMobileTab] = useState<"text" | "notes">("text");
   const toolbarRef = useRef<HTMLDivElement>(null);
@@ -240,6 +255,9 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     setMobileTab(landedFromSearch ? "notes" : "text");
   }, [bookId, chapter, hasNotes, notesPending]);
   const selectMobileTab = (tab: "text" | "notes") => {
+    if (tab !== mobileTab) {
+      trackEvent("reader_tab_switch", { tab: tab === "text" ? "bible" : "notes", ui_lang: notesLang });
+    }
     if (tab === "notes") setSelectedVerses([]);
     setMobileTab(tab);
     // Scrolled into the other tab's text: return to the start of the content, below the toolbar.
@@ -287,28 +305,42 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
   const preloadConsultaOnline = () => {
     if (online) preloadConsulta();
   };
+  const trackAskOpen = (source: "card_empty" | "verse_toolbar" | "mobile_tab" | "signed_out_gate") =>
+    trackEvent("ask_patmos_open", { source, ui_lang: notesLang, signed_in: Boolean(userId) });
   // Signed-out readers are asked to create an account first; signed-in readers get the panel.
   const openConsultaPanel = () => {
-    if (!consultaOpen && blockedOffline()) return;
+    if (!consultaOpen) {
+      if (blockedOffline()) return;
+      trackEvent("reader_tab_switch", { tab: "ask", ui_lang: notesLang });
+      trackAskOpen("mobile_tab");
+    }
     setConsultaQuestion("");
+    setConsultaOrigin(null);
     setConsultaOpen((o) => !o);
   };
-  const askPatmos = (question: string, autoSend = false): boolean => {
+  // A prefilled question waits in the box (verse toolbar); the card's questions are sent at once.
+  const askPatmos = (question: string, origin: AskOrigin): boolean => {
     if (blockedOffline()) return false;
     if (!userId) {
+      trackAskOpen("signed_out_gate");
       openAuth("signup", t.funnel.askContext);
       return false;
     }
+    const prefill = origin.source === "verse_toolbar_prefill";
+    if (prefill) trackAskOpen("verse_toolbar");
     setConsultaQuestion(question);
-    setConsultaAutoSend(autoSend);
+    setConsultaAutoSend(!prefill);
+    setConsultaOrigin(origin);
     setConsultaKey((k) => k + 1);
     setConsultaOpen(true);
     return true;
   };
   const openConsultaForQuestion = () => {
     if (blockedOffline()) return;
+    trackAskOpen("card_empty");
     setConsultaQuestion("");
     setConsultaAutoSend(false);
+    setConsultaOrigin(null);
     setConsultaOpen(true);
   };
 
@@ -711,7 +743,10 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
           label: t.funnel.chips[i] ?? prompt,
           prompt,
          }))}
-         onAsk={(question) => askPatmos(question, true)}
+         onAsk={(question, chipIndex) => {
+          const chip = chipIndex === undefined ? undefined : CHIP_KEYS[chipIndex];
+          return askPatmos(question, chip ? { source: "card_chip", chip } : { source: "card_input" });
+         }}
          onOpen={openConsultaForQuestion}
          onPreload={preloadConsultaOnline}
         />
@@ -772,7 +807,9 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
      }}
      onRequireAuth={() => openAuth("signin")}
      onAsk={() =>
-      askPatmos(t.funnel.verseQuestion(bookName(book, notesLang), chapter + ":" + formatVerseList(selectedVerses)))
+      askPatmos(t.funnel.verseQuestion(bookName(book, notesLang), chapter + ":" + formatVerseList(selectedVerses)), {
+        source: "verse_toolbar_prefill",
+      })
      }
     />
    ) : null}
@@ -782,6 +819,7 @@ export function ReaderPage({ page }: { page: ReaderPageData }) {
     key={consultaKey}
     initialQuestion={consultaQuestion}
     autoSend={consultaAutoSend}
+    origin={consultaOrigin}
     onAutoSent={() => {
      setConsultaAutoSend(false);
      setConsultaQuestion("");

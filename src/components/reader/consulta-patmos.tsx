@@ -28,6 +28,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { supabase } from "@/lib/supabase";
+import { trackEvent, type AskOrigin } from "@/lib/analytics";
 import { linkifyScriptureMarkdown } from "@/lib/scripture-refs";
 import { TRANSLATIONS, localizeBookName } from "@/lib/bible";
 import { useTranslationLang } from "@/hooks/use-translation";
@@ -59,6 +60,8 @@ interface Props {
   onAutoSent?: () => void;
   /** Translation of `chapterText`, when it differs from the interface language. */
   translation?: Lang;
+  /** Where `initialQuestion` came from, for analytics. */
+  origin?: AskOrigin | null;
 }
 
 type Status = "ready" | "submitted" | "streaming" | "error";
@@ -151,6 +154,7 @@ function ConsultaChat({
   autoSend,
   onAutoSent,
   translation,
+  origin,
 }: Props & { userId: string }) {
   const navigate = useNavigate();
   const { t, lang } = useI18n();
@@ -259,10 +263,15 @@ function ConsultaChat({
       ? `<ACTIVE_READER_CONTEXT>\n[Book: ${localizeBookName(book, "en")} | Chapter: ${chapter}]\n\n=== CURRENT CHAPTER BIBLE TEXT (${textName}) ===\n${chapterText || "(not available)"}\n\n=== STUDY NOTES SHOWN ON SCREEN ===\n${chapterNotes || "(no notes for this chapter)"}\n</ACTIVE_READER_CONTEXT>`
       : `<ACTIVE_READER_CONTEXT>\n[Libro: ${book} | Capítulo: ${chapter}]\n\n=== TEXTO BÍBLICO DEL CAPÍTULO ACTUAL (${textName}) ===\n${chapterText || "(no disponible)"}\n\n=== NOTAS DE ESTUDIO VISIBLES EN PANTALLA ===\n${chapterNotes || "(sin notas para este capítulo)"}\n</ACTIVE_READER_CONTEXT>`;
 
-  const send = async (text: string) => {
+  // True until the question the verse toolbar prefilled has been sent.
+  const prefilled = useRef(origin?.source === "verse_toolbar_prefill");
+
+  const send = async (text: string, from: AskOrigin = { source: "drawer_input" }) => {
     const query = text.trim();
     if (!query || busy) return;
     if (!hasCredits) return;
+    prefilled.current = false;
+    trackEvent("ask_patmos_submit", { ...from, ui_lang: lang, translation: textName, signed_in: true });
     setError(null);
     const userMsg: ChatMsg = { id: crypto.randomUUID(), role: "user", text: query };
     const asstId = crypto.randomUUID();
@@ -362,7 +371,7 @@ function ConsultaChat({
     if (!autoSend || !initialQuestion || autoSent.current) return;
     autoSent.current = true;
     onAutoSent?.();
-    void send(initialQuestion);
+    void send(initialQuestion, origin ?? undefined);
     // Once per opening: `send` is recreated on every render.
   }, []);
 
@@ -723,7 +732,7 @@ a{color:inherit}.meta{font-size:12px;color:#666}</style></head><body>
       </Conversation>
 
       <div className="border-t border-border p-3 sm:p-4">
-        <PromptInput onSubmit={({ text }) => void send(text)}>
+        <PromptInput onSubmit={({ text }) => void send(text, prefilled.current && origin ? origin : undefined)}>
           <PromptInputTextarea
             ref={textareaRef}
             defaultValue={autoSend ? "" : initialQuestion}

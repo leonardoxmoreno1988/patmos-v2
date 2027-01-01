@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, BookOpen, Compass, Flame, MessageSquare, ScrollText, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -68,7 +69,7 @@ const FEATURED = [
 ] as const satisfies readonly { key: "newTestament" | "genesis" | "isaiah" | "daniel"; Icon: LucideIcon; slug: string; count: number }[];
 
 function Home() {
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { t, lang } = useI18n();
   const translation = useTranslationLang();
   const dailyVerse = getDailyVerse(new Date(), lang);
@@ -124,6 +125,12 @@ function Home() {
       setConsultaOpen(true);
     }
   }, [search.consulta]);
+
+  // Once per opening of the chat, after the session is known so `signed_in` is right.
+  useEffect(() => {
+    if (!consultaOpen || consultaView !== "chat" || authLoading) return;
+    trackEvent("ask_patmos_open", { source: "other", ui_lang: lang, signed_in: Boolean(user) });
+  }, [consultaOpen, consultaKey, authLoading]);
 
   const lastBook = bookName(bookFromSlug(last.libro) ?? BOOKS[0]!, lang);
 

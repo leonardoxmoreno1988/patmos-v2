@@ -38,7 +38,7 @@ export function AskPatmosCard({
   submitLabel: string;
   chips: AskPatmosChip[];
   /** Sends a question; returns false when it couldn't be sent, so the typed text is kept. */
-  onAsk: (question: string) => boolean;
+  onAsk: (question: string, chipIndex?: number) => boolean;
   /** Opens the panel without a question. */
   onOpen: () => void;
   onPreload: () => void;
@@ -86,11 +86,11 @@ export function AskPatmosCard({
         </button>
       </form>
       <div className="mt-3 flex flex-wrap gap-2">
-        {chips.map((chip) => (
+        {chips.map((chip, index) => (
           <button
             key={chip.prompt}
             type="button"
-            onClick={() => onAsk(chip.prompt)}
+            onClick={() => onAsk(chip.prompt, index)}
             className="group inline-flex min-h-10 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-card px-3.5 text-xs text-foreground/90 outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:min-h-8 dark:bg-accent dark:ring-1 dark:ring-white/10 dark:hover:bg-foreground/20 dark:focus-visible:ring-2 dark:focus-visible:ring-ring"
           >
             {chip.label}
