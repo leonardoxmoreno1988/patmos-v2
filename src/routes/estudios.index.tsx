@@ -5,13 +5,12 @@ import estudios from "virtual:estudios";
 
 import { SiteHeader } from "@/components/reader/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { EstudioCard } from "@/components/estudios/estudio-card";
 import { PatmosCta } from "@/components/estudios/patmos-cta";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  HOUSE_AUTHOR,
   formatEstudioDateFeatured,
-  formatEstudioDateShort,
   normalizeSearch,
   type EstudioSummary,
 } from "@/lib/estudios";
@@ -286,34 +285,6 @@ function FeaturedEstudio({ post }: { post: EstudioSummary }) {
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </span>
       </div>
-    </Link>
-  );
-}
-
-function EstudioCard({ post }: { post: EstudioSummary }) {
-  return (
-    <Link
-      to="/estudios/$slug"
-      params={{ slug: post.slug }}
-      className="group flex h-full flex-col rounded-lg border border-border p-5 transition-colors hover:border-foreground/25"
-    >
-      <h2 className="text-base font-semibold leading-snug text-foreground/85 transition-colors duration-150 group-hover:text-foreground">
-        {post.title}
-      </h2>
-      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-        {post.description}
-      </p>
-      <p className="mt-auto pt-4 text-xs text-muted-foreground">
-        {post.author !== HOUSE_AUTHOR ? (
-          <>
-            <span className="font-medium text-foreground/80">{post.author}</span>
-            {" · "}
-          </>
-        ) : null}
-        <time dateTime={post.date}>{formatEstudioDateShort(post.date)}</time>
-        {" · "}
-        {post.readingMinutes} min de lectura
-      </p>
     </Link>
   );
 }

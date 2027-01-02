@@ -1,136 +1,57 @@
 ---
-title: "Preterismo y la aceptación del jinete blanco"
+title: "Preterismo y el jinete blanco del libro de Revelación"
 date: "2021-11-12"
 updated: "2026-01-13"
 author: "Leonardo Moreno"
 slug: "preterismo-anticristo"
 redirectFrom: "/2021/11/preterismo-anticristo.html"
-description: "El preterismo enseña que el Anticristo fue el emperador Tito. Según el autor, esta doctrina facilitaría la aceptación del jinete blanco de Revelación."
+description: "Qué enseña el preterismo sobre el Anticristo, Tito, Nerón y el 70 d. C., y por qué su lectura del jinete blanco de Apocalipsis preocupa en escatología."
 tags: ["Falsas Doctrinas", "Apologética", "Preterismo", "Anticristo"]
 ---
 
-Estimado lector,
+La falsa doctrina del preterismo enseña que el Anticristo fue el emperador Tito (39-81 d. C.), quien habría traído la Gran Tribulación con la destrucción del Templo de Jerusalén en el año 70 d. C. Según las iglesias preteristas, el Anticristo no será una persona en particular, sino un espíritu presente de forma invisible. ¿Qué está en juego en la profecía bíblica cuando se afirma que el apocalipsis ya ocurrió?
 
-  
+## Mateo 24:34 y el argumento central del preterismo
 
-La falsa doctrina del preterismo enseña que el Anticristo fue el emperador Tito (39-81 d. C.), que trajo la Gran Tribulación en la forma de la destrucción del Templo de Jerusalén en el año 70 d. C.
+El principal argumento teológico del preterismo es Mateo 24:34, donde Cristo parece sugerir que los eventos del fin ocurrirían con la generación que lo escuchaba. La teología preterista vincula ese pasaje con la visión de Juan en el [Libro de Revelación](/leer/revelacion/1) para sostener que todo se cumplió con la caída de Jerusalén y la destrucción del Templo en el 70 d. C. a manos de Roma, integrando allí las profecías de Daniel.
 
-  
+[![Caída de Jerusalén y destrucción del Templo en el año 70 d. C.](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzu6IWIC6eBAnzYzftOyqfjqTYj7yqa3M68rD21TKI5xZa55H9KvoEHDLxTchDsnztYnf55_Jz3w22MnTaYWqQBNLO1pwMJfeZBb9WYT4bGuntbpdnkkVxUW3PR_bO8PdKozEo8NdNvT0/w640-h390/caida.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzu6IWIC6eBAnzYzftOyqfjqTYj7yqa3M68rD21TKI5xZa55H9KvoEHDLxTchDsnztYnf55_Jz3w22MnTaYWqQBNLO1pwMJfeZBb9WYT4bGuntbpdnkkVxUW3PR_bO8PdKozEo8NdNvT0/s500/caida.jpg)
 
-Según las iglesias preteristas, el Anticristo no será una persona en particular, sino solo un espíritu que siempre ha estado en el mundo de forma no visible. ¿Qué está en juego en la profecía bíblica cuando aseguramos que el apocalipsis ya ocurrió?
+Un estudio serio muestra que el preterismo choca con pasajes bíblicos, pactos abrahámicos y profecías aún pendientes, incluso dentro de [Mateo 24](/leer/mateo/24). En su lectura contextual, Jesús no se limita a su generación contemporánea, sino a la generación futura que verá las señales previas a la Segunda Venida de Cristo.
 
-  
+## Preterismo parcial, preterismo completo y la marca de la Bestia
 
-El principal argumento teológico del preterismo es Mateo 24:34, donde Cristo parece sugerir que los eventos del final de los tiempos ocurrirán con aquella generación que lo estaba escuchando.
+Las ramas del preterismo se dividen en preterismo parcial y preterismo completo. El preterismo completo es más radical y lleva todo cumplimiento profético al pasado —incluida la Segunda Venida y la resurrección—, mientras ambas posturas anclan en el 70 d. C. la Gran Tribulación, el Anticristo y la marca de la Bestia, en contraste con el futurismo.
 
-  
+Dado que este artículo no busca refutar cada argumento exegético —[otros estudiosos](https://www.vidaeterna.org/index.php/es/escatologia-1252/4-preterismo/396-la-segunda-venida-y-el-pretersimo) ya lo han trabajado—, conviene examinar las implicaciones prácticas de esta enseñanza frente al engaño del fin de los tiempos.
 
-La teología preterista une aquel pasaje con la visión de Juan en el [Libro de Revelación](/leer/revelacion/1) para asegurar que tales eventos se cumplieron con la caída de Jerusalén y la destrucción del Templo en 70 d. C. en manos de los romanos. Debido a que esto ocurrió durante la generación que vio a Cristo, ellos unen todos estos eventos, incluyendo las profecías de Daniel.  
+Si alguien duda sobre aceptar un microchip en la frente o en la mano, el preterismo suele restarle urgencia tecnológica al identificar la marca de [Revelación 13:16](/leer/revelacion/13) con las monedas acuñadas por el César. También se suele asociar «la Bestia» con Nerón (emperador del 54 al 68 d. C.) mediante cálculos de gematría sobre su nombre en hebreo. Aunque Nerón funcionó como un tipo histórico de oposición, cerrar allí la profecía ignora textos que apuntan a un cumplimiento futuro.
 
-  
+En su vertiente más alegórica, el preterismo reduce la marca de la Bestia a una metáfora de lealtad (mente y obras), diluyendo el carácter literal del texto.
 
-[![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzu6IWIC6eBAnzYzftOyqfjqTYj7yqa3M68rD21TKI5xZa55H9KvoEHDLxTchDsnztYnf55_Jz3w22MnTaYWqQBNLO1pwMJfeZBb9WYT4bGuntbpdnkkVxUW3PR_bO8PdKozEo8NdNvT0/w640-h390/caida.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzu6IWIC6eBAnzYzftOyqfjqTYj7yqa3M68rD21TKI5xZa55H9KvoEHDLxTchDsnztYnf55_Jz3w22MnTaYWqQBNLO1pwMJfeZBb9WYT4bGuntbpdnkkVxUW3PR_bO8PdKozEo8NdNvT0/s500/caida.jpg)
+## El jinete blanco de Revelación: ¿Anticristo o Cristo?
 
-  
-Pero un estudio serio demuestra que el preterismo debe luchar contra muchos pasajes bíblicos, pactos abrahámicos y profecías que aún no se han cumplido, incluso algunas dentro del mismo capítulo de Mateo 24. La interpretación correcta y bíblica del versículo 34 es que Jesús no se refería a su generación contemporánea, sino a la generación futura, que vería las señales del fin y poco tiempo después, la Segunda Venida de Cristo.
+Buena parte del preterismo no solo rechaza un Anticristo futuro, sino que invierte la lectura del primer jinete de Apocalipsis. Mientras el futurismo identifica al jinete del caballo blanco con un líder engañoso que ofrece paz aparente, el preterismo suele verlo como Cristo avanzando por el mundo.
 
-  
+[![Los cuatro jinetes del Apocalipsis en la interpretación profética](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh64Nu6P0dOK4w5qBZZe_O29cahIbvzVZLvXbXxN9N50SEYFen0nqBmbmODIhjt1iuiKfe25YSgNq358X9Va-_nSmGHRnm99XbveG-E0XDNjye-KixHZzXRhZFFgQ5K4mWzRLvtTPWZADo/w640-h435/jinetes.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh64Nu6P0dOK4w5qBZZe_O29cahIbvzVZLvXbXxN9N50SEYFen0nqBmbmODIhjt1iuiKfe25YSgNq358X9Va-_nSmGHRnm99XbveG-E0XDNjye-KixHZzXRhZFFgQ5K4mWzRLvtTPWZADo/s900/jinetes.jpg)
 
-Las ramas del preterismo se dividen en preterismo parcial y preterismo completo. Aunque este último es más radical, llevando el cumplimiento de todas las profecías al pasado (incluyendo la Segunda Venida de Cristo y la resurrección de los muertos), ambas según ellos, sujetas a los acontecimientos del 70 d. C., como también la realización de la Gran Tribulación, la manifestación del Anticristo y la marca de la Bestia. La posición contraria al preterismo es denominada como 'futurismo'.  
-  
-Dado que no es mi intención utilizar este artículo para refutar los argumentos de esta posición ([otros estudiosos](https://www.vidaeterna.org/index.php/es/escatologia-1252/4-preterismo/396-la-segunda-venida-y-el-pretersimo) ya lo han hecho), creo importante mencionar las implicaciones de esta falsa enseñanza y cómo su infiltración en el cristianismo puede cumplir más bien una serie de profecías sobre el engaño del fin de los tiempos.
+Comparativa resumida de los cuatro jinetes:
 
-  
-Si usted consideraba no colocarse un microchip en la frente o la mano, el preterismo enseña que no hay que temer a ninguna tecnología de este tipo, ya que la marca de la Bestia de Revelación 13:16 fueron las monedas acuñadas por el César.
+* **Futurismo (literal y cronológico):** 1. Caballo blanco: **Anticristo** · 2. Caballo rojo: Guerra · 3. Caballo negro: Hambre · 4. Caballo pálido: Muerte.
+* **Preterismo (alegórico):** 1. Caballo blanco: **Cristo** · 2. Caballo rojo: Guerra · 3. Caballo negro: Hambre · 4. Caballo pálido: Muerte.
 
-  
+Al descartar un engaño futuro de esa magnitud, estas lecturas tienden a minimizar el sistema espiritual que opera en el mundo (véase [2 Corintios 4:4](/leer/2-corintios/4)) y, en la práctica, muchas congregaciones evitan enseñar escatología avanzada.
 
-Ellos aseguran que La Bestia simplemente significa 'Emperador de Roma', que en este caso es Nerón. Si se escribe el nombre en hebreo de Nerón César, quien fue emperador del Imperio romano desde el año 54 d. C. hasta el 68 d. C., los números que corresponden a cada letra son: 50 + 200 + 6 + 50 y 100 + 60 + 200. Y la suma es 666.  
-  
-Esto es un error. Si bien Nerón fue un tipo de anticristo, como lo ha habido en toda la Biblia y la historia, cerrar la profecía bíblica con este personaje es ignorar muchos pasajes de las Escrituras.
+## Origen histórico y doctrinas asociadas
 
-  
+Al asumir que casi todo ya ocurrió, se prioriza una visión de conquista del mundo sin tribulación literal de siete años. En la historia de la interpretación, el preterismo suele vincularse a la obra *Vestigatio arcani sensus en Apocalypsi* (1614) del jesuita Luis de Alcázar, y más tarde a su difusión protestante con *La Parusía* de J. Stuart Russell en el siglo XIX. Esa tensión histórica conecta con el testimonio de Alberto Rivera sobre la infiltración doctrinal, documentado en [este estudio sobre Alberto Rivera](/estudios/alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-1).
 
-Pero el preterismo lleva esto más lejos de su significado literal, alegorizando la enseñanza completamente e interpretando la marca de la Bestia, que se menciona, irá en la frente o en la mano, como solo un símbolo del Dios que sigues (Satanás o Dios), es decir, en la frente como un símbolo de los pensamientos y en la mano representando las obras.
+[![Ilustración vinculada al testimonio de Alberto Rivera sobre el preterismo](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha_1sJ0Y0PUuqr5jBQJI7RTTgIAjleMKQdgWC55inFdhss9c27FBzF2tXKN95Un4Lwf22Q68Irxp6z1AWvuhtNCHBI0FOgohW1Y0kgo8tg-F9-2V6N63bsN0joGL0ZK4leI8_CAwa8n1I/w640-h285/alberto.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha_1sJ0Y0PUuqr5jBQJI7RTTgIAjleMKQdgWC55inFdhss9c27FBzF2tXKN95Un4Lwf22Q68Irxp6z1AWvuhtNCHBI0FOgohW1Y0kgo8tg-F9-2V6N63bsN0joGL0ZK4leI8_CAwa8n1I/s700/alberto.jpg)
 
-  
-Un gran porcentaje del cristianismo preterista no solo niega la futura llegada del Anticristo, sino que también aplican una interpretación particular de los cuatro jinetes de Revelación, especialmente el primer jinete, el caballo blanco.
+Entre las doctrinas que suelen acompañar al preterismo destacan:
 
-  
+* **Teología del reemplazo:** sostener que Israel ya no tiene un rol profético futuro y transferir sus promesas a la iglesia.
+* **Amilenialismo y postmilenialismo:** leer [Revelación 20:4](/leer/revelacion/20) como un reinado ya en curso o previo al regreso de Cristo, cargando sobre los creyentes la tarea de transformar el mundo.
+* **Teología del Reino:** enfocar la misión en tomar instituciones o «siete montes» culturales en lugar de discernir el engaño descrito en [Mateo 24:24](/leer/mateo/24).
 
-Mientras que la doctrina futurista describe al caballo blanco como el Anticristo, llegando en forma de un falso líder que traerá la paz (símbolo del arco sin flechas), los preteristas prefieren ver aquí a Jesucristo, llegando en un caballo blanco que simboliza la propagación mundial del cristianismo. Los graves peligros de tal inversión llegan a ser obvios si hablamos de los eventos que están por venir.   
-
-  
-
-[![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh64Nu6P0dOK4w5qBZZe_O29cahIbvzVZLvXbXxN9N50SEYFen0nqBmbmODIhjt1iuiKfe25YSgNq358X9Va-_nSmGHRnm99XbveG-E0XDNjye-KixHZzXRhZFFgQ5K4mWzRLvtTPWZADo/w640-h435/jinetes.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh64Nu6P0dOK4w5qBZZe_O29cahIbvzVZLvXbXxN9N50SEYFen0nqBmbmODIhjt1iuiKfe25YSgNq358X9Va-_nSmGHRnm99XbveG-E0XDNjye-KixHZzXRhZFFgQ5K4mWzRLvtTPWZADo/s900/jinetes.jpg)
-
-  
-
-Mientras que la interpretación futurista (cronológica y literal) de los cuatro jinetes se expone de esta forma:  
-
-1.  Caballo blanco: **Anticristo**
-2.  Caballo rojo: Guerra
-3.  Caballo negro: Hambre
-4.  Caballo pálido: Muerte
-
-La doctrina del preterismo, alegorizando el libro de Revelación, expone lo siguiente:  
-  
-
-1.  Caballo blanco: **Cristo**
-2.  Caballo rojo: Guerra
-3.  Caballo negro: Hambre
-4.  Caballo pálido: Muerte
-
-Al no considerar la llegada literal de un descendiente físico de Satanás, un hombre con poder político y religioso que cumplirá las profecías de Revelación, tales congregaciones no temen pintar una imagen engañosa de los tiempos presentes y futuros, donde el cristianismo no necesita preocuparse por algún engaño de Satanás, que está, según ellos, "atado", otorgando una especie de licencia para subestimar el satanismo secreto que gobierna el mundo (2 Corintios 4:4).  
-  
-Aún más interesante, es que las iglesias con una posición preterista no se describen de esta manera, sino que evitan usar términos escatológicos, de hecho, evitan enseñar cualquier cosa relacionada con la profecía bíblica avanzada.
-
-  
-
-Debido a que para ellos todas estas cosas ya sucedieron, el cristianismo visualiza el avance del evangelio para lograr "ganar el mundo" para Cristo, sin una tribulación literal de siete años a gran escala. Si se está preguntando de dónde salió esta idea de un futuro no apocalíptico, no será difícil encontrar el consenso histórico de que el preterismo tuvo su origen en la Iglesia Católica Romana, y se le atribuye principalmente al jesuita Luis de Alcázar.
-
-  
-
-Alcázar en su obra _Vestigatio arcani sensus en Apocalypsi_ (1614) planteó que todo en Revelación, excepto los tres capítulos finales, se refiere a eventos que ya habían sucedido.
-
-  
-
-El preterismo luego fue introducido a la iglesia protestante por el libro titulado _La Parusía_ de J. Stuart Russell en el siglo XIX. La evidencia de que los Jesuitas hayan tenido el poder de crear una variante de interpretación profética, y con grandes repercusiones hasta nuestros días, nos recuerda el testimonio revelador de Alberto Rivera, un ex jesuita español que relató los diversos planes que la Iglesia Católica tenía para destruir el protestantismo y devolverlos a la "iglesia madre".
-
-  
-
-El testimonio de Alberto Rivera está documentado en una serie de cómics de la editorial cristiana Chick Publications, disponible en [este enlace](/estudios/alberto-rivera-ex-jesuita-y-su-historia-sobre-el-vaticano-parte-1).
-
-  
-
-[![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha_1sJ0Y0PUuqr5jBQJI7RTTgIAjleMKQdgWC55inFdhss9c27FBzF2tXKN95Un4Lwf22Q68Irxp6z1AWvuhtNCHBI0FOgohW1Y0kgo8tg-F9-2V6N63bsN0joGL0ZK4leI8_CAwa8n1I/w640-h285/alberto.jpg)](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEha_1sJ0Y0PUuqr5jBQJI7RTTgIAjleMKQdgWC55inFdhss9c27FBzF2tXKN95Un4Lwf22Q68Irxp6z1AWvuhtNCHBI0FOgohW1Y0kgo8tg-F9-2V6N63bsN0joGL0ZK4leI8_CAwa8n1I/s700/alberto.jpg)
-
-  
-
-En la historieta #1, Alberto Rivera detalla la infiltración de los Jesuitas en las iglesias protestantes, una hazaña que les permitiría introducir el catolicismo en los púlpitos protestantes, en un nivel sutil pero suficiente para intoxicar creencias importantes en el cristianismo.
-
-  
-
-Entre estos se encuentran las enseñanzas sobre los eventos del fin, la nación de Israel, el Anticristo, el milenio y la Segunda Venida de Cristo, corrompiendo el verdadero significado de las profecías bíblicas y otros libros relevantes como Daniel, Ezequiel e Isaías. El preterismo es en muchos sentidos otro acercamiento oculto de las iglesias protestantes hacia el catolicismo romano.
-
-  
-El preterismo mayormente viene acompañado de otras falsas doctrinas, doctrinas que parecen estar diseñadas para quitar la vista de Jesucristo y colocarla en la iglesia. Entre las enseñanzas que las iglesias preteristas promueven, se encuentran:  
-
-  
-
--   La idea de que la nación de Israel ya no tiene parte en las profecías ni el plan de Dios para el futuro. Esta teología denominada del "reemplazo", ubica a la iglesia en el lugar de Israel.
--   El amilenialismo y postmilenialismo, que enseñan que el milenio mencionado en Revelación 20:4 se está cumpliendo ahora o se cumplirá antes de la Segunda Venida de Cristo. Esto implica que los cristianos son responsables de ganar el mundo para Cristo.
--   En relación a lo último, está la "Teología del Reino", o la idea de que Dios quiere que su pueblo se haga cargo de las instituciones de la tierra, como el gobierno, la industria financiera y en total siete montes que ellos han definido.
-
-Todas estas ideas solo son posibles si se elimina el sentido literal, visible y físico del libro de Revelación y las profecías del fin de los tiempos, asegurando que todos estos eventos ya ocurrieron en el pasado. Un creyente bajo este esquema de interpretación estará condicionado a caer bajo el poder engañoso y a no identificar las obras del diablo. Una filosofía diseñada para engañar incluso a los elegidos (Mateo 24:24).
-
-  
-La enseñanza de que el libro de Revelación es un libro obsoleto para nuestros tiempos, es un reflejo de la infiltración del catolicismo. El plan Jesuita de engaño se evidencia en los tiempos de apostasía que estamos viviendo, donde varias denominaciones cristianas son solo una variante católica con una fachada bíblica.
-
-  
-
-Hablamos de lobos vestidos de oveja con un interés en el mundo terrenal, el cual enseña la Biblia, pronto será del Anticristo. No dejemos que nadie quite nuestros ojos de Jesucristo. Él es el premio y el único refugio en un mundo turbulento.  
-  
-No olvide compartir el material con sus familiares y cercanos.  
-  
-Leonardo M.
+Eliminar el sentido literal y físico de Apocalipsis deja al lector menos preparado frente al engaño doctrinal. Mantener la mirada en Jesucristo sigue siendo el eje de toda lectura profética.

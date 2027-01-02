@@ -109,3 +109,16 @@ export function splitAfterOpening(html: string): [string, string] {
   }
   return [html, ""];
 }
+
+/** Other posts by the same author: most shared tags first, then newest. `all` is newest first. */
+export function relatedByAuthor(
+  post: Pick<EstudioSummary, "slug" | "author" | "tags">,
+  all: EstudioSummary[],
+  limit = 3,
+): EstudioSummary[] {
+  const shared = (other: EstudioSummary) => other.tags.filter((tag) => post.tags.includes(tag)).length;
+  return all
+    .filter((other) => other.author === post.author && other.slug !== post.slug)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, limit);
+}

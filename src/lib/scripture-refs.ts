@@ -243,23 +243,37 @@ const escapeAttr = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /**
+ * The verse a hand-written chapter link names in its text ("Génesis 6:1-4" -> `/leer/genesis/6`),
+ * or undefined when the text names none, or another book or chapter than the link.
+ */
+function verseFromLabel(book: string, chapter: string, label: string): string | undefined {
+  const [match] = label.matchAll(REF_RE);
+  if (!match) return undefined;
+  const [, , name, labelChapter, , verse] = match;
+  const target = refTarget(canonicalBook(name!), labelChapter!, verse);
+  return canonicalBook(name!) === book && target.chapter === chapter ? target.verse : undefined;
+}
+
+/**
  * Adds `data-ref-*` (and the shared underline class when missing) to static `/leer/...`
  * anchors so client hydration can attach the verse HoverCard / sheet. Spanish RV1865 only.
  */
 export function annotateScriptureAnchors(html: string): string {
   return html.replace(/<a(\s+)href="(\/leer\/[^"]+)"([^>]*)>([^<]*)<\/a>/gi, (full, sp, href, rest, label: string) => {
     if (/\bdata-ref-book=/.test(rest)) return full;
-    // Only links to a verse get the preview; chapter-level links are plain navigation.
-    const m = /^\/leer\/([^/#]+)\/(\d+)#verse-(\d+)$/.exec(href);
+    // Only links to a verse get the preview; chapter-level links are plain navigation unless their
+    // text names the verse.
+    const m = /^\/leer\/([^/#]+)\/(\d+)(?:#verse-(\d+))?$/.exec(href);
     if (!m) return full;
     const book = bookFromSlug(m[1]!);
     if (!book) return full;
     const chapter = m[2]!;
-    const verse = m[3] ?? "1";
-    const end = m[3] ? rangeEndOf(label) : undefined;
+    const verse = m[3] ?? verseFromLabel(book.name, chapter, label);
+    if (!verse) return full;
+    const end = rangeEndOf(label);
     const endAttr = end !== undefined && end > Number(verse) ? ` data-ref-verse-end="${end}"` : "";
     const attrs = /\bclass=/.test(rest) ? rest : ` class="${LINK_CLASS}"${rest}`;
-    return `<a${sp}href="${href}" data-ref-book="${escapeAttr(book.name)}" data-ref-chapter="${chapter}" data-ref-verse="${verse}"${endAttr}${attrs}>${label}</a>`;
+    return `<a${sp}href="${m[3] ? href : `${href}#verse-${verse}`}" data-ref-book="${escapeAttr(book.name)}" data-ref-chapter="${chapter}" data-ref-verse="${verse}"${endAttr}${attrs}>${label}</a>`;
   });
 }
 
@@ -311,4 +325,14 @@ export function markScriptureQuotes(html: string): string {
     out = out.slice(0, start) + '<blockquote class="scripture-quote">' + inner + out.slice(end);
   }
   return out;
+}
+
+/**
+ * Headings stay plain text: unwraps the reader links inside h1-h4, so they get no underline or
+ * verse preview. Run after markScriptureQuotes, which looks for references.
+ */
+export function unlinkHeadingRefs(html: string): string {
+  return html.replace(/<h([1-4])(?=[\s>])[^>]*>[\s\S]*?<\/h\1>/g, (heading) =>
+    heading.replace(/<a\s[^>]*href="\/leer\/[^>]*>([\s\S]*?)<\/a>/g, "$1"),
+  );
 }

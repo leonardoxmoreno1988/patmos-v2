@@ -7,13 +7,14 @@ import { SiteHeader } from "@/components/reader/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { EstudioProse } from "@/components/estudios/estudio-prose";
 import { AuthorBox } from "@/components/estudios/author-box";
+import { EstudioCard } from "@/components/estudios/estudio-card";
 import { ComicPdfViewer } from "@/components/estudios/comic-pdf";
 import { PatmosCta } from "@/components/estudios/patmos-cta";
 import { Button } from "@/components/ui/button";
 import { useReadEngagement } from "@/hooks/use-read-engagement";
 import { useI18n } from "@/i18n";
 import { trackStudyToReader } from "@/lib/analytics";
-import { HOUSE_AUTHOR, formatEstudioDate, splitAfterOpening, type Estudio } from "@/lib/estudios";
+import { HOUSE_AUTHOR, formatEstudioDate, relatedByAuthor, splitAfterOpening, type Estudio } from "@/lib/estudios";
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, brandTitle, seoHead } from "@/lib/seo";
 
 // One lazily loaded module per post, compiled from Markdown at build time (src/lib/estudios-plugin.ts).
@@ -25,7 +26,14 @@ export const Route = createFileRoute("/estudios/$slug")({
   loader: async ({ params }) => {
     const load = posts[`../content/estudios/${params.slug}.md`];
     if (!load) throw notFound();
-    return load();
+    const post = await load();
+    // Chosen here so a direct visit gets three summaries, not the whole listing. Only posts with
+    // the author card (house author) show them.
+    const related =
+      post.author === HOUSE_AUTHOR
+        ? relatedByAuthor(post, (await import("virtual:estudios")).default)
+        : [];
+    return { ...post, related };
   },
   head: ({ loaderData: post }) => {
     if (!post) return {};
@@ -151,6 +159,26 @@ function EstudioPage() {
           <div className="mt-14">
             <AuthorBox />
           </div>
+        ) : null}
+
+        {post.related.length > 0 ? (
+          <section aria-labelledby="more-by-author" className="mt-14">
+            <h2 id="more-by-author" className="text-xl font-bold tracking-tight text-foreground">
+              Más sobre el autor
+            </h2>
+            <ul className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-3">
+              {post.related.map((other) => (
+                <li key={other.slug}>
+                  <EstudioCard
+                    post={other}
+                    heading="h3"
+                    // Narrow columns from sm up need more lines to say as much as a phone's two.
+                    excerptClassName="line-clamp-2 sm:line-clamp-5"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
         ) : null}
       </main>
 

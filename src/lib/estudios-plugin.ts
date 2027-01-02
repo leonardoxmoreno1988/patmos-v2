@@ -4,7 +4,12 @@ import type { Plugin } from "vite";
 import { ESTUDIOS_DIR, estudioFiles, readEstudioFile } from "./estudios-build.ts";
 import { HOUSE_AUTHOR, normalizeSearch, type Estudio, type EstudioFaq, type EstudioSummary } from "./estudios.ts";
 import { buildRedirects } from "./redirects-build.ts";
-import { annotateScriptureAnchors, linkifyScriptureMarkdown, markScriptureQuotes } from "./scripture-refs.ts";
+import {
+  annotateScriptureAnchors,
+  linkifyScriptureMarkdown,
+  markScriptureQuotes,
+  unlinkHeadingRefs,
+} from "./scripture-refs.ts";
 import { SITE_URL } from "./seo.ts";
 
 const LIST_ID = "virtual:estudios";
@@ -113,7 +118,9 @@ function compile(
 ): { post: Estudio; text: string } {
   const { meta, body } = readEstudioFile(file);
   // Spanish RV1865 citations → static `/leer/...` anchors (SEO), then data-ref-* for hydration.
-  const html = markScriptureQuotes(annotateScriptureAnchors(render(linkifyScriptureMarkdown(body))));
+  const html = unlinkHeadingRefs(
+    markScriptureQuotes(annotateScriptureAnchors(render(linkifyScriptureMarkdown(body)))),
+  );
   const text = plainText(html);
   const image = /<img src="([^"]+)"/.exec(html)?.[1]?.replace(/&amp;/g, "&");
   const faq = extractFaq(html);
