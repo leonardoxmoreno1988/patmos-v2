@@ -347,7 +347,7 @@
     font-weight: 600;
   }
   /* Other quotations (press, films, authors): Literata Regular italic in the reading ink, with a
-     subtle accent bar. Scripture quotes below are bold and brighter, so the two stay distinct. */
+     subtle accent bar. Scripture quotes below are bold, upright and brighter, so the two stay distinct. */
   & blockquote {
     border-left: 3px solid color-mix(in oklab, var(--color-foreground) 30%, transparent);
     padding-left: 1em;
@@ -359,11 +359,16 @@
   & blockquote > * + * {
     margin-top: 0.75em;
   }
-  /* Scripture quotations (marked at build time by markScriptureQuotes): Literata Bold. */
+  /* Scripture quotations (marked at build time by markScriptureQuotes): Literata Bold, upright. */
   & blockquote.scripture-quote {
     font-family: var(--font-literata);
     font-weight: 700;
+    font-style: normal;
     color: var(--color-foreground);
+  }
+  /* Some posts also wrap the whole quote in *asterisks*. */
+  & blockquote.scripture-quote :is(em, i) {
+    font-style: normal;
   }
   /* Dark mode hierarchy: Scripture in pure white, prose softened beneath it, headings unchanged. */
   .dark & {

@@ -71,14 +71,24 @@ export function NewsletterForm({ className = "mt-3" }: { className?: string }) {
 }
 
 /** Author bio paragraph, shared by the study footer card and /newsletter. */
-export function AuthorBio() {
+export function AuthorBio({ linkNewsletter = false }: { linkNewsletter?: boolean }) {
   return (
     <p className="text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
       <strong className="font-semibold text-zinc-950 dark:text-white">Leonardo Moreno</strong> es
       teólogo graduado con un Bachelor of Divinity por The Bible Doctrine Institute (TBDI), con un
-      diplomado en escatología por el Instituto Teológico Internacional (ITI). A través de su
-      newsletter, comparte análisis bíblicos, exégesis y estudio profético orientados al
-      entendimiento de las Escrituras.
+      diplomado en escatología por el Instituto Teológico Internacional (ITI). A través de su{" "}
+      {linkNewsletter ? (
+        <Link
+          to="/newsletter"
+          className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+        >
+          newsletter
+        </Link>
+      ) : (
+        "newsletter"
+      )}
+      , comparte análisis bíblicos, exégesis y estudio profético orientados al entendimiento de las
+      Escrituras.
     </p>
   );
 }
@@ -89,7 +99,7 @@ export function AuthorBox() {
     <aside className="mt-8 rounded-xl bg-muted/40 px-5 py-6 sm:px-7 md:p-8">
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:gap-6">
         <img
-          src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqEX3Ykv5bd2B31M5dsKH5XWIUaYIPcsbeeKKcsx-RgA1R4aSjK6y5SOxXeWW_XVmh0EmvyfSdNPW2I0eNf_C6s3vzVwMoFD2wV_M9EMtHPzM0MRRByfkblJaV_jCyRp2E9HFRwGBwEJZhUSpTdvsHbgeQkN7KOKexKuoUz_KKD678KOH5ZavnrWvSGUk/s1600/me-rp.png"
+          src="/resources/me-rp.png"
           alt="Leonardo Moreno"
           width={80}
           height={80}
@@ -98,15 +108,9 @@ export function AuthorBox() {
         />
 
         <div className="min-w-0 flex-1">
-          <AuthorBio />
+          <AuthorBio linkNewsletter />
           <p className="mt-4 text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
-            Recibe mis estudios semanales directamente en tu correo.{" "}
-            <Link
-              to="/newsletter"
-              className="whitespace-nowrap text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-            >
-              Ver reseñas →
-            </Link>
+            Recibe mis estudios semanales directamente en tu correo.
           </p>
           <NewsletterForm />
         </div>

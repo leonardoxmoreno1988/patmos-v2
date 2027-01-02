@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { useReadEngagement } from "@/hooks/use-read-engagement";
 import { useI18n } from "@/i18n";
 import { trackStudyToReader } from "@/lib/analytics";
-import { HOUSE_AUTHOR, formatEstudioDate, type Estudio } from "@/lib/estudios";
+import { HOUSE_AUTHOR, formatEstudioDate, splitAfterOpening, type Estudio } from "@/lib/estudios";
 import { ORGANIZATION, PUBLIC_PAGE_HEADERS, SITE_URL, brandTitle, seoHead } from "@/lib/seo";
 
 // One lazily loaded module per post, compiled from Markdown at build time (src/lib/estudios-plugin.ts).
@@ -80,6 +80,7 @@ export const Route = createFileRoute("/estudios/$slug")({
 function EstudioPage() {
   const post = Route.useLoaderData();
   const articleRef = useRef<HTMLElement>(null);
+  const [intro, rest] = splitAfterOpening(post.html);
   const { lang } = useI18n();
   useReadEngagement({
     viewKey: post.slug,
@@ -135,18 +136,22 @@ function EstudioPage() {
           </header>
 
           {post.comicPdf ? <ComicPdfViewer src={post.comicPdf} title={post.title} /> : null}
-          <EstudioProse className="estudio-prose mt-8" html={post.html} />
+          <EstudioProse className="estudio-prose mt-8" html={intro} />
+          <div className="my-8 sm:my-10">
+            <PatmosCta
+              title="Sigue estudiando en la Biblia de Estudio"
+              description="La Reina-Valera 1865 completa, con notas de estudio capítulo por capítulo y referencias cruzadas."
+              showIcon
+            />
+          </div>
+          {rest.trim() ? <EstudioProse className="estudio-prose" html={rest} /> : null}
         </article>
 
-        <div className="mt-14">
-          <PatmosCta
-            title="Sigue estudiando en la Biblia de Estudio"
-            description="La Reina-Valera 1865 completa, con notas de estudio capítulo por capítulo y referencias cruzadas."
-            showIcon
-          />
-        </div>
-
-        {post.author === HOUSE_AUTHOR ? <AuthorBox /> : null}
+        {post.author === HOUSE_AUTHOR ? (
+          <div className="mt-14">
+            <AuthorBox />
+          </div>
+        ) : null}
       </main>
 
       <SiteFooter />

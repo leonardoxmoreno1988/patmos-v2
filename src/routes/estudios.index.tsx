@@ -268,10 +268,7 @@ function FeaturedEstudio({ post }: { post: EstudioSummary }) {
       <div
         className={`flex flex-col justify-center p-6 sm:p-10 lg:p-12 ${post.image ? "" : "md:col-span-2"}`}
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          Último artículo
-        </p>
-        <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-foreground/85 transition-colors duration-150 group-hover:text-foreground sm:text-3xl">
+        <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground/85 transition-colors duration-150 group-hover:text-foreground sm:text-3xl">
           {post.title}
         </h2>
         <p className="mt-4 max-w-prose text-base leading-relaxed text-muted-foreground">
@@ -300,7 +297,7 @@ function EstudioCard({ post }: { post: EstudioSummary }) {
       params={{ slug: post.slug }}
       className="group flex h-full flex-col rounded-lg border border-border p-5 transition-colors hover:border-foreground/25"
     >
-      <h2 className="text-lg font-semibold leading-snug text-foreground/85 transition-colors duration-150 group-hover:text-foreground">
+      <h2 className="text-base font-semibold leading-snug text-foreground/85 transition-colors duration-150 group-hover:text-foreground">
         {post.title}
       </h2>
       <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">

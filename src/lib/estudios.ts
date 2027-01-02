@@ -65,3 +65,47 @@ export const formatEstudioDateShort = (date: string) =>
 /** Lowercase without accents, for accent-insensitive search ("Revelación" matches "revelacion"). */
 export const normalizeSearch = (value: string) =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+const VOID_ELEMENTS = new Set(["br", "hr", "img", "input", "source", "col", "wbr"]);
+
+/** Shorter paragraphs are greetings, sign-offs or labels rather than the article's opening. */
+const MIN_PARAGRAPH_LENGTH = 60;
+/** Subscription pitches, which many posts open with. */
+const PROMO = /newsletter|suscr[ií]b[ae](te|se)|suscripci[oó]n|>>/i;
+
+const isSubstantial = (paragraph: string) => {
+  const text = paragraph
+    .replace(/<[^>]*>/g, "")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#?\w+;/g, "_")
+    .replace(/\s+/g, " ")
+    .trim();
+  return text.length >= MIN_PARAGRAPH_LENGTH && !PROMO.test(text);
+};
+
+/**
+ * Splits compiled post HTML after its first substantial top-level paragraph (not one inside a quote
+ * or list). Without one, everything is in the first part.
+ */
+export function splitAfterOpening(html: string): [string, string] {
+  let depth = 0;
+  let paragraphStart = -1;
+  for (const tag of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*?(\/?)>/gi)) {
+    const [markup, closing, rawName, selfClosing] = tag;
+    const name = rawName!.toLowerCase();
+    if (VOID_ELEMENTS.has(name) || selfClosing) continue;
+    if (!closing) {
+      if (depth === 0 && name === "p") paragraphStart = tag.index;
+      depth += 1;
+      continue;
+    }
+    depth -= 1;
+    if (depth !== 0 || name !== "p" || paragraphStart < 0) continue;
+    const end = tag.index + markup.length;
+    if (isSubstantial(html.slice(paragraphStart, end))) {
+      return [html.slice(0, end), html.slice(end)];
+    }
+  }
+  return [html, ""];
+}
